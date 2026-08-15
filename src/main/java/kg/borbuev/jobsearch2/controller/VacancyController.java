@@ -1,6 +1,5 @@
 package kg.borbuev.jobsearch2.controller;
 
-import kg.borbuev.jobsearch2.dto.ResumeDto;
 import kg.borbuev.jobsearch2.dto.VacancyDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
