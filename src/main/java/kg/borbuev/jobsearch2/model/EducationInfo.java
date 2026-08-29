@@ -17,6 +17,6 @@ public class EducationInfo {
     private String institution;
     private String program;
     private String degree;
-    private LocalDate startedDate;
-    private LocalDate endedDate;
+    private LocalDate startDate;
+    private LocalDate endDate;
 }

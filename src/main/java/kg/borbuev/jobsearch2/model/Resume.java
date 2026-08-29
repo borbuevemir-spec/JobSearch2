@@ -15,9 +15,13 @@ public class Resume {
     private Long id;
     private Long categoryId;
     private Long applicantId;
-    private String name;
-    private Float salary;
+    private String title;
+    private String description;
+    private String city;
+    private Integer salaryFrom;
+    private Integer salaryTo;
     private Boolean isActive;
+    private String experience;
     private LocalDateTime createdDate;
     private LocalDateTime updatedTime;
 }

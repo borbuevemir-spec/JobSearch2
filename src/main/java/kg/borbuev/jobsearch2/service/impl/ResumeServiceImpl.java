@@ -1,0 +1,100 @@
+package kg.borbuev.jobsearch2.service.impl;
+
+import kg.borbuev.jobsearch2.dao.ResumeDao;
+import kg.borbuev.jobsearch2.dto.ResumeDto;
+import kg.borbuev.jobsearch2.model.Resume;
+import kg.borbuev.jobsearch2.service.ResumeService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+
+public class ResumeServiceImpl implements ResumeService {
+
+    private final ResumeDao resumeDao;
+
+    @Override
+    public List<ResumeDto> getResumesList() {
+        return resumeDao.findAll().stream()
+                .map(this::mapToDto)
+                .toList();
+    }
+
+    @Override
+    public ResumeDto getById(Long id) {
+        Resume resume = resumeDao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Resume with id " + id + " not found"));
+        return mapToDto(resume);
+    }
+
+    @Override
+    public List<ResumeDto> getByCategory(Long categoryId) {
+        return resumeDao.findByCategory(categoryId).stream()
+                .map(this::mapToDto)
+                .toList();
+    }
+
+    @Override
+    public List<ResumeDto> getByApplicant(Long applicantId) {
+        return resumeDao.findByApplicant(applicantId).stream()
+                .map(this::mapToDto)
+                .toList();
+    }
+
+    @Override
+    public ResumeDto createResume(Long categoryId, Long applicantId, ResumeDto resumeDto) {
+        Resume resume = new Resume();
+        resume.setCategoryId(categoryId);
+        resume.setApplicantId(applicantId);
+        resume.setTitle(resumeDto.getTitle());
+        resume.setDescription(resumeDto.getDescription());
+        resume.setCity(resumeDto.getCity());
+        resume.setSalaryFrom(resumeDto.getSalaryFrom());
+        resume.setSalaryTo(resumeDto.getSalaryTo());
+        resume.setExperience(resumeDto.getExperience());
+
+        resumeDao.save(resume);
+        return mapToDto(resume);
+    }
+
+    @Override
+    public ResumeDto editResume(Long id, ResumeDto resumeDto) {
+        Resume resume = resumeDao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Resume with id " + id + " not found"));
+
+
+        resume.setTitle(resumeDto.getTitle());
+        resume.setDescription(resumeDto.getDescription());
+        resume.setCity(resumeDto.getCity());
+        resume.setSalaryFrom(resumeDto.getSalaryFrom());
+        resume.setSalaryTo(resumeDto.getSalaryTo());
+        resume.setExperience(resumeDto.getExperience());
+
+        resumeDao.update(resume);
+        return mapToDto(resume);
+    }
+
+    @Override
+    public void deleteResume(Long id) {
+        resumeDao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Resume with id " + id + " not found"));
+
+        resumeDao.deleteById(id);
+    }
+
+    private ResumeDto mapToDto(Resume resume) {
+        return ResumeDto.builder()
+                .id(resume.getId())
+                .title(resume.getTitle())
+                .description(resume.getDescription())
+                .city(resume.getCity())
+                .salaryFrom(resume.getSalaryFrom())
+                .salaryTo(resume.getSalaryTo())
+                .isActive(resume.getIsActive())
+                .experience(resume.getExperience())
+                .build();
+    }
+}

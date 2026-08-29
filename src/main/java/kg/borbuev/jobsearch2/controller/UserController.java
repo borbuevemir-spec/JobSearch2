@@ -1,13 +1,13 @@
 package kg.borbuev.jobsearch2.controller;
 
 import kg.borbuev.jobsearch2.dto.UserDto;
+import kg.borbuev.jobsearch2.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -15,23 +15,59 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UserController {
 
+    private final UserService userService;
+
     @PostMapping
     public ResponseEntity<UserDto> register(@RequestBody UserDto userDto) {
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        UserDto createdUser = userService.register(userDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
     }
 
-    @GetMapping("/applicants")
-    public ResponseEntity<List<UserDto>> getApplicants(@RequestParam(name = "query") String query) {
-        return ResponseEntity.status(HttpStatus.OK).body(new ArrayList<>());
+    @PutMapping("/{id}")
+    public ResponseEntity<UserDto> editUser(@PathVariable Long id, @RequestBody UserDto userDto) {
+        return ResponseEntity.ok(userService.editUser(id, userDto));
     }
 
-    @GetMapping("/employers")
-    public ResponseEntity<List<UserDto>> getEmployers(@RequestParam(name = "query") String query) {
-        return ResponseEntity.status(HttpStatus.OK).body(new ArrayList<>());
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/avatar")
     public ResponseEntity<Void> uploadAvatar(@RequestParam("file") MultipartFile file) {
         return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+    @GetMapping
+    public ResponseEntity<List<UserDto>> getAll() {
+        return ResponseEntity.ok(userService.getUsersList());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UserDto> getById(@PathVariable Long id) {
+        UserDto userDto = userService.getById(id);
+        return ResponseEntity.ok(userDto);
+    }
+
+    @GetMapping("/search-by-name")
+    public ResponseEntity<List<UserDto>> getByName(@RequestParam String name) {
+        return ResponseEntity.ok(userService.getByName(name));
+    }
+
+    @GetMapping("/search-by-phone")
+    public ResponseEntity<List<UserDto>> getByPhoneNumber(@RequestParam String phoneNumber) {
+        return ResponseEntity.ok(userService.getByPhoneNumber(phoneNumber));
+    }
+
+    @GetMapping("/search-by-email")
+    public ResponseEntity<UserDto> getByEmail(@RequestParam String email) {
+        return ResponseEntity.ok(userService.getByEmail(email));
+    }
+
+    @GetMapping("/exists")
+    public ResponseEntity<Boolean> existsByEmail(@RequestParam String email) {
+        boolean exists = userService.existsByEmail(email);
+        return ResponseEntity.ok(exists);
     }
 }

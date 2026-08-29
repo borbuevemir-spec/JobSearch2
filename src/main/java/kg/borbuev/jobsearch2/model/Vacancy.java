@@ -17,7 +17,9 @@ public class Vacancy {
     private Long authorId;
     private String name;
     private String description;
-    private Float salary;
+    private String city;
+    private Integer salaryFrom;
+    private Integer salaryTo;
     private Integer expFrom;
     private Integer expTo;
     private Boolean isActive;
