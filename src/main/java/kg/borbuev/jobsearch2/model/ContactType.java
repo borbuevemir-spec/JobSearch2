@@ -11,5 +11,5 @@ import lombok.Setter;
 @AllArgsConstructor
 public class ContactType {
     private Long id;
-    private String type;
+    private String name;
 }
