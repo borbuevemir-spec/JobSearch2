@@ -17,7 +17,7 @@ public class UserController {
 
     private final UserService userService;
 
-    @PostMapping
+    @PostMapping("/register")
     public ResponseEntity<UserDto> register(@RequestBody UserDto userDto) {
         UserDto createdUser = userService.register(userDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
@@ -34,8 +34,8 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
-    @PostMapping("/avatar")
-    public ResponseEntity<Void> uploadAvatar(@RequestParam("file") MultipartFile file) {
+    @PostMapping("/{id}/avatar")
+    public ResponseEntity<Void> uploadAvatar(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 

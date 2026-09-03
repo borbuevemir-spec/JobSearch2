@@ -31,3 +31,5 @@ build/
 
 ### VS Code ###
 .vscode/
+/db/test.mv.db
+/db/test.trace.db

@@ -72,4 +72,33 @@ public class ResponseServiceImpl implements ResponseService {
                 .vacancyId(respondedApplicant.getVacancyId())
                 .build();
     }
+
+    @Override
+    public ResponseDto getById(Long id) {
+        RespondedApplicant response = responseDao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Отклик с id " + id + " не найден"));
+        return mapToDto(response);
+    }
+
+    @Override
+    public List<ResponseDto> getByVacancyId(Long vacancyId) {
+        return responseDao.findByVacancyId(vacancyId).stream()
+                .map(this::mapToDto)
+                .toList();
+    }
+
+    @Override
+    public void deleteResponse(Long id) {
+        responseDao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Отклик с id " + id + " не найден"));
+        responseDao.deleteById(id);
+    }
+
+    private ResponseDto mapToDto(RespondedApplicant respondedApplicant) {
+        return ResponseDto.builder()
+                .id(respondedApplicant.getId())
+                .resumeId(respondedApplicant.getResumeId())
+                .vacancyId(respondedApplicant.getVacancyId())
+                .build();
+    }
 }

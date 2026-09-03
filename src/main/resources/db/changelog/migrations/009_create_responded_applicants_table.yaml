@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 009
+      author: Emir Borbuev
+      changes:
+        - createTable:
+            tableName: responded_applicants
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: resume_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_responded_applicants_resume_id
+                    references: resumes(id)
+              - column:
+                  name: vacancy_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_responded_applicants_vacancy_id
+                    references: vacancies(id)
+              - column:
+                  name: confirmation
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false

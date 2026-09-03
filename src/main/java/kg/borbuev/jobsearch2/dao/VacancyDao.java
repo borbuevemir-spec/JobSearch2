@@ -55,8 +55,10 @@ public class VacancyDao {
 
     public void save(Vacancy vacancy) {
         String sql = "insert into vacancies " +
-                "(category_id, author_id, name, description, city, salary_from, salary_to, exp_from, exp_to, is_active, created_time, updated_time)" +
-                "values (:category_id, :author_id, :name, :description, :city, :salary_from, :salary_to, :exp_from, :exp_to, :is_active, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);";
+                "(category_id, author_id, name, description, city, " +
+                "salary_from, salary_to, exp_from, exp_to, is_active, created_time, updated_time)" +
+                "values (:category_id, :author_id, :name, :description, :city, " +
+                ":salary_from, :salary_to, :exp_from, :exp_to, :is_active, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);";
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
         MapSqlParameterSource params = new MapSqlParameterSource()

@@ -16,5 +16,8 @@ public class VacancyDto {
     private String city;
     private Integer salaryFrom;
     private Integer salaryTo;
+    private Integer expFrom;
+    private Integer expTo;
+    private Boolean isActive;
     private String experience;
 }

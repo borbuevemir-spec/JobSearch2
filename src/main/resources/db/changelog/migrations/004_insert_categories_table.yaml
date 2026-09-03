@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004
+      author: Emir Borbuev
+      changes:
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: name
+                  value: 'IT and development'
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: name
+                  value: 'Java development'
+              - column:
+                  name: parent_id
+                  valueComputed: "(select id from categories where name = 'IT and development' and parent_id is null)"
+        - insert:
+            tableName: categories
+            columns:
+              - column:
+                  name: name
+                  value: 'Project management'
+              - column:
+                  name: parent_id
+                  valueComputed: "(select id from categories where name = 'IT and development' and parent_id is null)"

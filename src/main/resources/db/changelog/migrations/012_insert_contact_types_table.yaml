@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 012
+      author: Emir Borbuev
+      changes:
+        - insert:
+            tableName: contact_types
+            columns:
+              - column:
+                  name: name
+                  value: 'Phone'
+        - insert:
+            tableName: contact_types
+            columns:
+              - column:
+                  name: name
+                  value: 'Telegram'
+        - insert:
+            tableName: contact_types
+            columns:
+              - column:
+                  name: name
+                  value: 'Email'

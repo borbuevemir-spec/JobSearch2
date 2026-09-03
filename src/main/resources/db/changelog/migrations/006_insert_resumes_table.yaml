@@ -1,0 +1,71 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006
+      author: Emir Borbuev
+      changes:
+        - insert:
+            tableName: resumes
+            columns:
+              - column:
+                  name: category_id
+                  valueComputed: "(select id from categories where name = 'Java development')"
+              - column:
+                  name: applicant_id
+                  valueComputed: "(select id from users where email = 'alex@gmail.com')"
+              - column:
+                  name: title
+                  value: 'Junior Java developer'
+              - column:
+                  name: description
+                  value: 'I am looking for a Junior Java developer position'
+              - column:
+                  name: city
+                  value: 'Bishkek'
+              - column:
+                  name: salary_from
+                  valueNumeric: '60000'
+              - column:
+                  name: salary_to
+                  valueNumeric: '80000'
+              - column:
+                  name: is_active
+                  valueBoolean: 'true'
+              - column:
+                  name: created_date
+                  valueComputed: "NOW()"
+              - column:
+                  name: updated_time
+                  valueComputed: "NOW()"
+        - insert:
+            tableName: resumes
+            columns:
+              - column:
+                  name: category_id
+                  valueComputed: "(select id from categories where name = 'Project management')"
+              - column:
+                  name: applicant_id
+                  valueComputed: "(select id from users where email = 'alex@gmail.com')"
+              - column:
+                  name: title
+                  value: 'Middle Project manager'
+              - column:
+                  name: description
+                  value: 'I am looking for a Middle Project manager position'
+              - column:
+                  name: city
+                  value: 'Bishkek'
+              - column:
+                  name: salary_from
+                  valueNumeric: '80000'
+              - column:
+                  name: salary_to
+                  valueNumeric: '100000'
+              - column:
+                  name: is_active
+                  valueBoolean: 'true'
+              - column:
+                  name: created_date
+                  valueComputed: "NOW()"
+              - column:
+                  name: updated_time
+                  valueComputed: "NOW()"

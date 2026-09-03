@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 017
+      author: Emir Borbuev
+      changes:
+        - createTable:
+            tableName: work_experience_infos
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: resume_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_work_experience_infos_resume_id
+                    references: resumes(id)
+              - column:
+                  name: years
+                  type: int
+              - column:
+                  name: company_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: position
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: responsibilities
+                  type: text

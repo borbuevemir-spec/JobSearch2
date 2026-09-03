@@ -19,6 +19,7 @@ public class ResumeServiceImpl implements ResumeService {
     @Override
     public List<ResumeDto> getResumesList() {
         return resumeDao.findAll().stream()
+                .map(resume -> resumeDao.findById(resume.getId()).orElse(resume))
                 .map(this::mapToDto)
                 .toList();
     }
@@ -33,6 +34,7 @@ public class ResumeServiceImpl implements ResumeService {
     @Override
     public List<ResumeDto> getByCategory(Long categoryId) {
         return resumeDao.findByCategory(categoryId).stream()
+                .map(resume -> resumeDao.findById(resume.getId()).orElse(resume))
                 .map(this::mapToDto)
                 .toList();
     }
@@ -40,6 +42,7 @@ public class ResumeServiceImpl implements ResumeService {
     @Override
     public List<ResumeDto> getByApplicant(Long applicantId) {
         return resumeDao.findByApplicant(applicantId).stream()
+                .map(resume -> resumeDao.findById(resume.getId()).orElse(resume))
                 .map(this::mapToDto)
                 .toList();
     }
@@ -54,7 +57,8 @@ public class ResumeServiceImpl implements ResumeService {
         resume.setCity(resumeDto.getCity());
         resume.setSalaryFrom(resumeDto.getSalaryFrom());
         resume.setSalaryTo(resumeDto.getSalaryTo());
-        resume.setExperience(resumeDto.getExperience());
+        resume.setExperiences(resumeDto.getExperiences());
+        resume.setEducations(resumeDto.getEducations());
 
         resumeDao.save(resume);
         return mapToDto(resume);
@@ -71,7 +75,8 @@ public class ResumeServiceImpl implements ResumeService {
         resume.setCity(resumeDto.getCity());
         resume.setSalaryFrom(resumeDto.getSalaryFrom());
         resume.setSalaryTo(resumeDto.getSalaryTo());
-        resume.setExperience(resumeDto.getExperience());
+        resume.setExperiences(resumeDto.getExperiences());
+        resume.setEducations(resumeDto.getEducations());
 
         resumeDao.update(resume);
         return mapToDto(resume);
@@ -94,7 +99,8 @@ public class ResumeServiceImpl implements ResumeService {
                 .salaryFrom(resume.getSalaryFrom())
                 .salaryTo(resume.getSalaryTo())
                 .isActive(resume.getIsActive())
-                .experience(resume.getExperience())
+                .experiences(resume.getExperiences())
+                .educations(resume.getEducations())
                 .build();
     }
 }

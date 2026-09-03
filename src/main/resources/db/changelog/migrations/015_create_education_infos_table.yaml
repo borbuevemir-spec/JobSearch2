@@ -1,0 +1,45 @@
+databaseChangeLog:
+  - changeSet:
+      id: 015
+      author: Emir Borbuev
+      changes:
+        - createTable:
+            tableName: education_infos
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: resume_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_education_infos_resume_id
+                    references: resumes(id)
+              - column:
+                  name: institution
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: program
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: degree
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: start_date
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: end_date
+                  type: date
