@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -21,7 +22,8 @@ public class Resume {
     private Integer salaryFrom;
     private Integer salaryTo;
     private Boolean isActive;
-    private String experience;
     private LocalDateTime createdDate;
     private LocalDateTime updatedTime;
+    private List<WorkExperienceInfo> experiences;
+    private List<EducationInfo> educations;
 }

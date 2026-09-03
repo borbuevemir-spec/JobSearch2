@@ -1,9 +1,10 @@
 package kg.borbuev.jobsearch2.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import kg.borbuev.jobsearch2.model.EducationInfo;
+import kg.borbuev.jobsearch2.model.WorkExperienceInfo;
+import lombok.*;
+
+import java.util.List;
 
 @Data
 @Builder
@@ -17,5 +18,6 @@ public class ResumeDto {
     private Integer salaryFrom;
     private Integer salaryTo;
     private Boolean isActive;
-    private String experience;
+    private List<WorkExperienceInfo> experiences;
+    private List<EducationInfo> educations;
 }
