@@ -55,8 +55,8 @@ public class VacancyServiceImpl implements VacancyService {
         vacancy.setCity(vacancyDto.getCity());
         vacancy.setSalaryFrom(vacancyDto.getSalaryFrom());
         vacancy.setSalaryTo(vacancyDto.getSalaryTo());
-        vacancy.setExpFrom(null);
-        vacancy.setExpTo(null);
+        vacancy.setExpFrom(vacancyDto.getExpFrom());
+        vacancy.setExpTo(vacancyDto.getExpTo());
         vacancy.setIsActive(true);
 
         vacancyDao.save(vacancy);
@@ -67,13 +67,15 @@ public class VacancyServiceImpl implements VacancyService {
     @Override
     public VacancyDto editVacancy(Long id, VacancyDto vacancyDto) {
         Vacancy vacancy = vacancyDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Вакансия с id " + id + " не найдена"));
+                .orElseThrow(() -> new RuntimeException("Vacancy not found with id: " + id));
 
         vacancy.setName(vacancyDto.getTitle());
         vacancy.setDescription(vacancyDto.getDescription());
         vacancy.setCity(vacancyDto.getCity());
         vacancy.setSalaryFrom(vacancyDto.getSalaryFrom());
         vacancy.setSalaryTo(vacancyDto.getSalaryTo());
+        vacancy.setExpFrom(vacancyDto.getExpFrom());
+        vacancy.setExpTo(vacancyDto.getExpTo());
 
         vacancyDao.update(vacancy);
 
@@ -82,6 +84,9 @@ public class VacancyServiceImpl implements VacancyService {
 
     @Override
     public void deleteVacancy(Long id) {
+        vacancyDao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Vacancy not found with id: " + id));
+
         vacancyDao.deleteById(id);
     }
 
@@ -93,23 +98,27 @@ public class VacancyServiceImpl implements VacancyService {
                 .city(vacancy.getCity())
                 .salaryFrom(vacancy.getSalaryFrom())
                 .salaryTo(vacancy.getSalaryTo())
+                .expFrom(vacancy.getExpFrom())
+                .expTo(vacancy.getExpTo())
+                .isActive(vacancy.getIsActive())
                 .experience(formatExperience(vacancy.getExpFrom(), vacancy.getExpTo()))
                 .build();
     }
 
+    @Override
     public String formatExperience(Integer from, Integer to) {
         if (from == null && to == null) {
-            return "Без опыта работы";
+            return "Without work experience";
         }
         if (from != null && from == 0 && to == null) {
-            return "Без опыта работы";
+            return "Without work experience";
         }
         if (from != null && to != null) {
-            return "Опыт работы от " + from + " до " + to + " лет";
+            return "Work experience from " + from + " to " + to + " years";
         }
         if (from != null) {
-            return "Опыт работы от " + from + " лет";
+            return "Work experience from " + from + " years";
         }
-        return "Опыт работы до " + to + " лет";
+        return "Work experience to " + to + " years";
     }
 }

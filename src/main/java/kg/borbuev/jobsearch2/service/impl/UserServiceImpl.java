@@ -41,10 +41,8 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto editUser(Long id, UserDto userDto) {
-        userDao.findById(id).orElseThrow(UserNotFoundException::new);
+        User user = userDao.findById(id).orElseThrow(UserNotFoundException::new);
 
-        User user = new User();
-        user.setId(id);
         user.setName(userDto.getName());
         user.setSurname(userDto.getSurname());
         user.setEmail(userDto.getEmail());

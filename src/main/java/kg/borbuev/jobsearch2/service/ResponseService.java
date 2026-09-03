@@ -13,4 +13,10 @@ public interface ResponseService {
     List<UserDto> getApplicantsByVacancyId(Long vacancyId);
 
     ResponseDto respondToVacancy(ResponseDto responseDto);
+
+    ResponseDto getById(Long id);
+
+    List<ResponseDto> getByVacancyId(Long vacancyId);
+
+    void deleteResponse(Long id);
 }
