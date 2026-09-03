@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 020
+      author: Emir Borbuev
+      changes:
+        - insert:
+            tableName: messages
+            columns:
+              - column:
+                  name: responded_applicant_id
+                  valueComputed: "(select id from responded_applicants 
+                  where resume_id = (select id from resumes where title = 'Junior Java developer' 
+                  and applicant_id = (select id from users where email = 'alex@gmail.com'))
+                  and vacancy_id = (select id from vacancies where name = 'Java developer position'))"
+              - column:
+                  name: content
+                  value: 'Hello! I am very interested in your vacancy. Will be glad to receive a feedback!'
+              - column:
+                  name: sent_at
+                  valueComputed: "NOW()"

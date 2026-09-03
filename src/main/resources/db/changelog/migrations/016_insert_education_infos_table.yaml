@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 016
+      author: Emir Borbuev
+      changes:
+        - insert:
+            tableName: education_infos
+            columns:
+              - column:
+                  name: resume_id
+                  valueComputed: "(select id from resumes where title = 'Junior Java developer' 
+                  and applicant_id = (select id from users where email = 'alex@gmail.com'))"
+              - column:
+                  name: institution
+                  value: 'Kyrgyz State Technical University'
+              - column:
+                  name: program
+                  value: 'Computer science'
+              - column:
+                  name: degree
+                  value: 'Bachelor'
+              - column:
+                  name: start_date
+                  valueDate: '2020-09-01'
+              - column:
+                  name: end_date
+                  valueDate: '2025-06-30'

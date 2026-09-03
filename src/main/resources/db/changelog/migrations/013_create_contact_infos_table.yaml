@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 013
+      author: Emir Borbuev
+      changes:
+        - createTable:
+            tableName: contact_infos
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: type_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_contact_infos_type_id
+                    references: contact_types(id)
+              - column:
+                  name: resume_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_contact_infos_resume_id
+                    references: resumes(id)
+              - column:
+                  name: contact_value
+                  type: varchar(255)
+                  constraints:
+                    nullable: false

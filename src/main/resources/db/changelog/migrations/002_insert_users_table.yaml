@@ -1,0 +1,59 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002
+      author: Emir Borbuev
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: name
+                  value: 'Alex'
+              - column:
+                  name: surname
+                  value: 'Doe'
+              - column:
+                  name: age
+                  valueNumeric: '25'
+              - column:
+                  name: email
+                  value: 'alex@gmail.com'
+              - column:
+                  name: password
+                  value: '123456'
+              - column:
+                  name: phone_number
+                  value: '+996555111222'
+              - column:
+                  name: avatar
+                  value: 'avatar.png'
+              - column:
+                  name: account_type
+                  value: 'APPLICANT'
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: name
+                  value: 'Mary'
+              - column:
+                  name: surname
+                  value: 'Rig'
+              - column:
+                  name: age
+                  valueNumeric: '28'
+              - column:
+                  name: email
+                  value: 'mary@gmail.com'
+              - column:
+                  name: password
+                  value: 'qwerty'
+              - column:
+                  name: phone_number
+                  value: '+996555333444'
+              - column:
+                  name: avatar
+                  value: 'avatar.png'
+              - column:
+                  name: account_type
+                  value: 'EMPLOYER'

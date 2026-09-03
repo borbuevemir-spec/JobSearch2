@@ -1,0 +1,83 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008
+      author: Emir Borbuev
+      changes:
+        - insert:
+            tableName: vacancies
+            columns:
+              - column:
+                  name: category_id
+                  valueComputed: "(select id from categories where name = 'Java development')"
+              - column:
+                  name: author_id
+                  valueComputed: "(select id from users where email = 'mary@gmail.com')"
+              - column:
+                  name: name
+                  value: 'Java developer position'
+              - column:
+                  name: description
+                  value: 'We are looking for a Junior Java developer'
+              - column:
+                  name: city
+                  value: 'Bishkek'
+              - column:
+                  name: salary_from
+                  valueNumeric: '50000'
+              - column:
+                  name: salary_to
+                  valueNumeric: '70000'
+              - column:
+                  name: exp_from
+                  valueNumeric: '1'
+              - column:
+                  name: exp_to
+                  valueNumeric: '3'
+              - column:
+                  name: is_active
+                  valueBoolean: 'true'
+              - column:
+                  name: created_time
+                  valueComputed: "NOW()"
+              - column:
+                  name: updated_time
+                  valueComputed: "NOW()"
+        - insert:
+            tableName: vacancies
+            columns:
+              - column:
+                  name: category_id
+                  valueComputed: "(select id from categories where name = 'Project management')"
+              - column:
+                  name: author_id
+                  valueComputed: "(select id from users where email = 'mary@gmail.com')"
+              - column:
+                  name: name
+                  value: 'Project manager position'
+              - column:
+                  name: description
+                  value: 'We are looking for a Middle Project manager'
+              - column:
+                  name: city
+                  value: 'Bishkek'
+              - column:
+                  name: salary_from
+                  valueNumeric: '70000'
+              - column:
+                  name: salary_to
+                  valueNumeric: '90000'
+              - column:
+                  name: exp_from
+                  valueNumeric: '3'
+              - column:
+                  name: exp_to
+                  valueNumeric: '5'
+              - column:
+                  name: is_active
+                  valueBoolean: 'true'
+              - column:
+                  name: created_time
+                  valueComputed: "NOW()"
+              - column:
+                  name: updated_time
+                  valueComputed: "NOW()"
