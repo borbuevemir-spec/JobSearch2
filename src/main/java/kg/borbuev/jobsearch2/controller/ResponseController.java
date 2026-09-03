@@ -24,7 +24,7 @@ public class ResponseController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @GetMapping("/vacancy/{userId}")
+    @GetMapping("/user/{userId}")
     public ResponseEntity<List<VacancyDto>> getRespondedVacanciesByUserId(@PathVariable Long userId) {
         return ResponseEntity.ok(responseService.getRespondedByUserId(userId));
     }
@@ -32,5 +32,21 @@ public class ResponseController {
     @GetMapping("/vacancy/{vacancyId}/applicants")
     public ResponseEntity<List<UserDto>> getApplicantsByVacancyId(@PathVariable Long vacancyId) {
         return ResponseEntity.ok(responseService.getApplicantsByVacancyId(vacancyId));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ResponseDto> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(responseService.getById(id));
+    }
+
+    @GetMapping("/vacancy/{vacancyId}")
+    public ResponseEntity<List<ResponseDto>> getResponsesByVacancyId(@PathVariable Long vacancyId) {
+        return ResponseEntity.ok(responseService.getByVacancyId(vacancyId));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteResponse(@PathVariable Long id) {
+        responseService.deleteResponse(id);
+        return ResponseEntity.noContent().build();
     }
 }
