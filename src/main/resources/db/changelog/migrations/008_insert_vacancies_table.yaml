@@ -13,7 +13,7 @@ databaseChangeLog:
                   name: author_id
                   valueComputed: "(select id from users where email = 'mary@gmail.com')"
               - column:
-                  name: name
+                  name: title
                   value: 'Java developer position'
               - column:
                   name: description
@@ -52,7 +52,7 @@ databaseChangeLog:
                   name: author_id
                   valueComputed: "(select id from users where email = 'mary@gmail.com')"
               - column:
-                  name: name
+                  name: title
                   value: 'Project manager position'
               - column:
                   name: description

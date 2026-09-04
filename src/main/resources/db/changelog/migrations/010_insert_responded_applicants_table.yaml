@@ -12,7 +12,7 @@ databaseChangeLog:
                   and applicant_id = (select id from users where email = 'alex@gmail.com'))"
               - column:
                   name: vacancy_id
-                  valueComputed: "(select id from vacancies where name = 'Java developer position')"
+                  valueComputed: "(select id from vacancies where title = 'Java developer position')"
               - column:
                   name: confirmation
                   valueBoolean: 'true'

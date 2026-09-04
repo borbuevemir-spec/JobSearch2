@@ -29,7 +29,7 @@ databaseChangeLog:
                     references: users(id)
               - column:
                   name: title
-                  type: varchar(255)
+                  type: varchar(100)
                   constraints:
                     nullable: false
               - column:
