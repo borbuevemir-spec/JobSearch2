@@ -1,10 +1,12 @@
 package kg.borbuev.jobsearch2.controller;
 
+import jakarta.validation.Valid;
 import kg.borbuev.jobsearch2.dto.ResumeDto;
 import kg.borbuev.jobsearch2.service.ResumeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,18 +14,19 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/resumes")
 @RequiredArgsConstructor
+@Validated
 public class ResumeController {
 
     private final ResumeService resumeService;
 
     @PostMapping
-    public ResponseEntity<ResumeDto> create(@RequestParam Long categoryId, @RequestParam Long applicantId, @RequestBody ResumeDto resumeDto) {
+    public ResponseEntity<ResumeDto> create(@RequestParam Long categoryId, @RequestParam Long applicantId, @Valid @RequestBody ResumeDto resumeDto) {
         ResumeDto createdResume = resumeService.createResume(categoryId, applicantId, resumeDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdResume);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ResumeDto> edit(@PathVariable Long id, @RequestBody ResumeDto resumeDto) {
+    public ResponseEntity<ResumeDto> edit(@PathVariable Long id, @Valid @RequestBody ResumeDto resumeDto) {
         return ResponseEntity.ok(resumeService.editResume(id, resumeDto));
     }
 
