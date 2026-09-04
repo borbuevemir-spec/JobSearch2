@@ -2,13 +2,21 @@ package kg.borbuev.jobsearch2.service.impl;
 
 import kg.borbuev.jobsearch2.dao.UserDao;
 import kg.borbuev.jobsearch2.dto.UserDto;
+import kg.borbuev.jobsearch2.exception.EmailUniquenessException;
 import kg.borbuev.jobsearch2.exception.UserNotFoundException;
 import kg.borbuev.jobsearch2.model.User;
 import kg.borbuev.jobsearch2.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -25,6 +33,11 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto register(UserDto userDto) {
+
+        if (existsByEmail(userDto.getEmail())) {
+            throw new EmailUniquenessException();
+        }
+
         User user = new User();
 
         user.setName(userDto.getName());
@@ -76,6 +89,15 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserDto> getByPhoneNumber(String phoneNumber) {
+        if (phoneNumber != null) {
+
+            if (phoneNumber.startsWith(" ")) {
+                phoneNumber = "+" + phoneNumber.trim();
+            }
+
+            phoneNumber = phoneNumber.replaceAll("[\\s\\-()]", "");
+        }
+
         return userDao.findByPhoneNumber(phoneNumber).stream()
                 .map(this::mapToDto)
                 .toList();
@@ -90,6 +112,42 @@ public class UserServiceImpl implements UserService {
     @Override
     public boolean existsByEmail(String email) {
         return userDao.findByEmail(email).isPresent();
+    }
+
+    @Override
+    public void uploadAvatar(Long id, MultipartFile file) {
+        if (file.isEmpty()) {
+            throw new IllegalArgumentException("file: Uploaded file cannot be empty");
+        }
+
+        User user = userDao.findById(id).orElseThrow(UserNotFoundException::new);
+
+        try {
+            String uploadDir = "uploads/avatars/";
+            Path uploadPath = Paths.get(uploadDir);
+
+            if (!Files.exists(uploadPath)) {
+                Files.createDirectories(uploadPath);
+            }
+
+            String originalFilename = file.getOriginalFilename();
+            String fileExtension = "";
+            if (originalFilename != null && originalFilename.contains(".")) {
+                fileExtension = originalFilename.substring(originalFilename.lastIndexOf("."));
+            }
+            String uniqueFilename = UUID.randomUUID() + fileExtension;
+
+            Path filePath = uploadPath.resolve(uniqueFilename);
+
+            Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
+
+            String avatarUrl = "/uploads/avatars/" + uniqueFilename;
+            user.setAvatar(avatarUrl);
+
+            userDao.update(user);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to upload avatar file on the server. Reason: " + e.getMessage());
+        }
     }
 
     private UserDto mapToDto(User user) {
