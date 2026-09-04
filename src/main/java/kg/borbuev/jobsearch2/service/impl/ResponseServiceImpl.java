@@ -6,6 +6,7 @@ import kg.borbuev.jobsearch2.dao.VacancyDao;
 import kg.borbuev.jobsearch2.dto.ResponseDto;
 import kg.borbuev.jobsearch2.dto.UserDto;
 import kg.borbuev.jobsearch2.dto.VacancyDto;
+import kg.borbuev.jobsearch2.exception.ResourceNotFoundException;
 import kg.borbuev.jobsearch2.model.RespondedApplicant;
 import kg.borbuev.jobsearch2.service.ResponseService;
 import kg.borbuev.jobsearch2.service.VacancyService;
@@ -16,7 +17,6 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-
 public class ResponseServiceImpl implements ResponseService {
 
     private final VacancyDao vacancyDao;
@@ -29,7 +29,7 @@ public class ResponseServiceImpl implements ResponseService {
         return vacancyDao.findRespondedByUserId(userId).stream()
                 .map(e -> VacancyDto.builder()
                         .id(e.getId())
-                        .title(e.getName())
+                        .title(e.getTitle())
                         .description(e.getDescription())
                         .city(e.getCity())
                         .salaryFrom(e.getSalaryFrom())
@@ -62,7 +62,7 @@ public class ResponseServiceImpl implements ResponseService {
 
         respondedApplicant.setResumeId(responseDto.getResumeId());
         respondedApplicant.setVacancyId(responseDto.getVacancyId());
-        respondedApplicant.setConfirmation(true);
+        respondedApplicant.setConfirmation(null);
 
         responseDao.save(respondedApplicant);
 
@@ -75,8 +75,7 @@ public class ResponseServiceImpl implements ResponseService {
 
     @Override
     public ResponseDto getById(Long id) {
-        RespondedApplicant response = responseDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Отклик с id " + id + " не найден"));
+        RespondedApplicant response = responseDao.findById(id).orElseThrow(ResourceNotFoundException::new);
         return mapToDto(response);
     }
 
@@ -89,8 +88,7 @@ public class ResponseServiceImpl implements ResponseService {
 
     @Override
     public void deleteResponse(Long id) {
-        responseDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Отклик с id " + id + " не найден"));
+        responseDao.findById(id).orElseThrow(ResourceNotFoundException::new);
         responseDao.deleteById(id);
     }
 

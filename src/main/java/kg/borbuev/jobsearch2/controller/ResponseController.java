@@ -1,5 +1,6 @@
 package kg.borbuev.jobsearch2.controller;
 
+import jakarta.validation.Valid;
 import kg.borbuev.jobsearch2.dto.ResponseDto;
 import kg.borbuev.jobsearch2.dto.UserDto;
 import kg.borbuev.jobsearch2.dto.VacancyDto;
@@ -7,6 +8,7 @@ import kg.borbuev.jobsearch2.service.ResponseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,12 +16,13 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/responses")
 @RequiredArgsConstructor
+@Validated
 public class ResponseController {
 
     private final ResponseService responseService;
 
     @PostMapping
-    public ResponseEntity<ResponseDto> respondToVacancy(@RequestBody ResponseDto responseDto) {
+    public ResponseEntity<ResponseDto> respondToVacancy(@Valid @RequestBody ResponseDto responseDto) {
         ResponseDto response = responseService.respondToVacancy(responseDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }

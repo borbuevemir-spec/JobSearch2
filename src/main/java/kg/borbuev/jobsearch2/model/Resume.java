@@ -26,4 +26,5 @@ public class Resume {
     private LocalDateTime updatedTime;
     private List<WorkExperienceInfo> experiences;
     private List<EducationInfo> educations;
+    private List<ContactInfo> contacts;
 }

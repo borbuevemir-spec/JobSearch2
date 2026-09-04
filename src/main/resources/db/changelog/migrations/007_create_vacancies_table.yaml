@@ -28,8 +28,8 @@ databaseChangeLog:
                     foreignKeyName: fk_vacancies_author_id
                     references: users(id)
               - column:
-                  name: name
-                  type: varchar(255)
+                  name: title
+                  type: varchar(100)
                   constraints:
                     nullable: false
               - column:

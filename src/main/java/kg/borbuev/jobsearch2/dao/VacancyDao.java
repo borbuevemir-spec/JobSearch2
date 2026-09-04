@@ -55,16 +55,16 @@ public class VacancyDao {
 
     public void save(Vacancy vacancy) {
         String sql = "insert into vacancies " +
-                "(category_id, author_id, name, description, city, " +
+                "(category_id, author_id, title, description, city, " +
                 "salary_from, salary_to, exp_from, exp_to, is_active, created_time, updated_time)" +
-                "values (:category_id, :author_id, :name, :description, :city, " +
+                "values (:category_id, :author_id, :title, :description, :city, " +
                 ":salary_from, :salary_to, :exp_from, :exp_to, :is_active, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);";
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("category_id", vacancy.getCategoryId())
                 .addValue("author_id", vacancy.getAuthorId())
-                .addValue("name", vacancy.getName())
+                .addValue("title", vacancy.getTitle())
                 .addValue("description", vacancy.getDescription())
                 .addValue("city", vacancy.getCity())
                 .addValue("salary_from", vacancy.getSalaryFrom())
@@ -75,16 +75,22 @@ public class VacancyDao {
 
         namedParameterJdbcTemplate.update(sql, params, keyHolder);
 
-        if (keyHolder.getKey() != null) {
-            vacancy.setId(keyHolder.getKey().longValue());
+        if (keyHolder.getKeys() != null) {
+            Number idNumber = (Number) keyHolder.getKeys().get("id");
+            if (idNumber == null) {
+                idNumber = (Number) keyHolder.getKeys().get("ID");
+            }
+            if (idNumber != null) {
+                vacancy.setId(idNumber.longValue());
+            }
         }
     }
 
     public void update(Vacancy vacancy) {
-        String sql = "UPDATE vacancies SET category_id = ?, name = ?, description = ?, city = ?, " +
+        String sql = "UPDATE vacancies SET category_id = ?, title = ?, description = ?, city = ?, " +
                 "salary_from = ?, salary_to = ?, exp_from = ?, exp_to = ?, is_active = ?, updated_time = CURRENT_TIMESTAMP " +
                 "WHERE id = ?;";
-        jdbcTemplate.update(sql, vacancy.getCategoryId(), vacancy.getName(), vacancy.getDescription(), vacancy.getCity(),
+        jdbcTemplate.update(sql, vacancy.getCategoryId(), vacancy.getTitle(), vacancy.getDescription(), vacancy.getCity(),
                 vacancy.getSalaryFrom(), vacancy.getSalaryTo(), vacancy.getExpFrom(), vacancy.getExpTo(), vacancy.getIsActive(), vacancy.getId());
     }
 

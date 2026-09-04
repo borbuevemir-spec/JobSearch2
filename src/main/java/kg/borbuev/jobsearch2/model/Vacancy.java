@@ -15,7 +15,7 @@ public class Vacancy {
     private Long id;
     private Long categoryId;
     private Long authorId;
-    private String name;
+    private String title;
     private String description;
     private String city;
     private Integer salaryFrom;

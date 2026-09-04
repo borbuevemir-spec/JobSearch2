@@ -1,11 +1,13 @@
 package kg.borbuev.jobsearch2.controller;
 
+import jakarta.validation.Valid;
 import kg.borbuev.jobsearch2.dto.VacancyDto;
 import kg.borbuev.jobsearch2.service.ResponseService;
 import kg.borbuev.jobsearch2.service.VacancyService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,19 +15,20 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/vacancies")
 @RequiredArgsConstructor
+@Validated
 public class VacancyController {
 
     private final VacancyService vacancyService;
     private final ResponseService responseService;
 
     @PostMapping
-    public ResponseEntity<VacancyDto> create(@RequestParam Long categoryId, @RequestParam Long authorId, @RequestBody VacancyDto vacancyDto) {
+    public ResponseEntity<VacancyDto> create(@RequestParam Long categoryId, @RequestParam Long authorId, @Valid @RequestBody VacancyDto vacancyDto) {
         VacancyDto createdVacancy = vacancyService.createVacancy(categoryId, authorId, vacancyDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdVacancy);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<VacancyDto> edit(@PathVariable Long id, @RequestBody VacancyDto vacancyDto) {
+    public ResponseEntity<VacancyDto> edit(@PathVariable Long id, @Valid @RequestBody VacancyDto vacancyDto) {
         return ResponseEntity.ok(vacancyService.editVacancy(id, vacancyDto));
     }
 
