@@ -105,7 +105,40 @@ public class UserDao {
     }
 
     public void deleteById(Long id) {
-        String sql = "delete from users where id = ?;";
-        jdbcTemplate.update(sql, id);
+        String deleteEmployerMessagesSql = "DELETE FROM messages WHERE responded_applicant_id IN " +
+                "(SELECT id FROM responded_applicants WHERE vacancy_id IN " +
+                "(SELECT id FROM vacancies WHERE author_id = ?));";
+        jdbcTemplate.update(deleteEmployerMessagesSql, id);
+
+        String deleteEmployerResponsesSql = "DELETE FROM responded_applicants WHERE vacancy_id IN " +
+                "(SELECT id FROM vacancies WHERE author_id = ?);";
+        jdbcTemplate.update(deleteEmployerResponsesSql, id);
+
+        String deleteVacanciesSql = "DELETE FROM vacancies WHERE author_id = ?;";
+        jdbcTemplate.update(deleteVacanciesSql, id);
+
+        String deleteApplicantMessagesSql = "DELETE FROM messages WHERE responded_applicant_id IN " +
+                "(SELECT id FROM responded_applicants WHERE resume_id IN " +
+                "(SELECT id FROM resumes WHERE applicant_id = ?));";
+        jdbcTemplate.update(deleteApplicantMessagesSql, id);
+
+        String deleteApplicantResponsesSql = "DELETE FROM responded_applicants WHERE resume_id IN " +
+                "(SELECT id FROM resumes WHERE applicant_id = ?);";
+        jdbcTemplate.update(deleteApplicantResponsesSql, id);
+
+        String deleteExpSql = "DELETE FROM work_experience_infos WHERE resume_id IN (SELECT id FROM resumes WHERE applicant_id = ?);";
+        jdbcTemplate.update(deleteExpSql, id);
+
+        String deleteEduSql = "DELETE FROM education_infos WHERE resume_id IN (SELECT id FROM resumes WHERE applicant_id = ?);";
+        jdbcTemplate.update(deleteEduSql, id);
+
+        String deleteContactsSql = "DELETE FROM contact_infos WHERE resume_id IN (SELECT id FROM resumes WHERE applicant_id = ?);";
+        jdbcTemplate.update(deleteContactsSql, id);
+
+        String deleteResumesSql = "DELETE FROM resumes WHERE applicant_id = ?;";
+        jdbcTemplate.update(deleteResumesSql, id);
+
+        String deleteUserSql = "DELETE FROM users WHERE id = ?;";
+        jdbcTemplate.update(deleteUserSql, id);
     }
 }

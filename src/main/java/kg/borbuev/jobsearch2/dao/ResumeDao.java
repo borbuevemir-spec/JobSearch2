@@ -1,5 +1,6 @@
 package kg.borbuev.jobsearch2.dao;
 
+import kg.borbuev.jobsearch2.model.ContactInfo;
 import kg.borbuev.jobsearch2.model.EducationInfo;
 import kg.borbuev.jobsearch2.model.Resume;
 import kg.borbuev.jobsearch2.model.WorkExperienceInfo;
@@ -50,6 +51,11 @@ public class ResumeDao {
                 jdbcTemplate.query(eduSql, new BeanPropertyRowMapper<>(EducationInfo.class), id);
         resume.setEducations(educations);
 
+        String contactSql = "select * from contact_infos where resume_id = ?;";
+        List<ContactInfo> contacts =
+                jdbcTemplate.query(contactSql, new BeanPropertyRowMapper<>(ContactInfo.class), id);
+        resume.setContacts(contacts);
+
         return Optional.of(resume);
     }
 
@@ -85,9 +91,15 @@ public class ResumeDao {
         namedParameterJdbcTemplate.update(sql, params, keyHolder);
 
         Long generatedId = null;
-        if (keyHolder.getKey() != null) {
-            generatedId = keyHolder.getKey().longValue();
-            resume.setId(generatedId);
+        if (keyHolder.getKeys() != null) {
+            Number idNumber = (Number) keyHolder.getKeys().get("id");
+            if (idNumber == null) {
+                idNumber = (Number) keyHolder.getKeys().get("ID");
+            }
+            if (idNumber != null) {
+                generatedId = idNumber.longValue();
+                resume.setId(generatedId);
+            }
         }
 
         if (generatedId != null) {
@@ -97,12 +109,14 @@ public class ResumeDao {
                         "(resume_id, years, company_name, position, responsibilities) " +
                         "values (?, ?, ?, ?, ?);";
                 for (WorkExperienceInfo exp : resume.getExperiences()) {
-                    jdbcTemplate.update(insertExpSql,
+                    jdbcTemplate.update(
+                            insertExpSql,
                             generatedId,
                             exp.getYears(),
                             exp.getCompanyName(),
                             exp.getPosition(),
-                            exp.getResponsibilities());
+                            exp.getResponsibilities()
+                    );
                 }
             }
 
@@ -118,6 +132,19 @@ public class ResumeDao {
                             edu.getDegree(),
                             edu.getStartDate(),
                             edu.getEndDate());
+                }
+            }
+
+            if (resume.getContacts() != null && !resume.getContacts().isEmpty()) {
+                String insertContactSql = "insert into contact_infos (type_id, resume_id, contact_value) " +
+                        "values (?, ?, ?);";
+                for (ContactInfo contact : resume.getContacts()) {
+                    jdbcTemplate.update(
+                            insertContactSql,
+                            contact.getTypeId(),
+                            generatedId,
+                            contact.getContactValue()
+                    );
                 }
             }
         }
@@ -167,6 +194,20 @@ public class ResumeDao {
                         edu.getEndDate());
             }
         }
+
+        String deleteContactSql = "delete from contact_infos where resume_id = ?;";
+        jdbcTemplate.update(deleteContactSql, resumeId);
+
+        if (resume.getContacts() != null && !resume.getContacts().isEmpty()) {
+            String insertContactSql = "insert into contact_infos (type_id, resume_id, contact_value) " +
+                    "values (?, ?, ?);";
+            for (ContactInfo contact : resume.getContacts()) {
+                jdbcTemplate.update(insertContactSql,
+                        contact.getTypeId(),
+                        resumeId,
+                        contact.getContactValue());
+            }
+        }
     }
 
     @Transactional
@@ -176,6 +217,16 @@ public class ResumeDao {
 
         String deleteEduSql = "delete from education_infos where resume_id = ?;";
         jdbcTemplate.update(deleteEduSql, id);
+
+        String deleteContactsSql = "delete from contact_infos where resume_id = ?;";
+        jdbcTemplate.update(deleteContactsSql, id);
+
+        String deleteMessagesSql = "delete from messages where responded_applicant_id in " +
+                "(select id from responded_applicants where resume_id = ?);";
+        jdbcTemplate.update(deleteMessagesSql, id);
+
+        String deleteResponsesSql = "delete from responded_applicants where resume_id = ?;";
+        jdbcTemplate.update(deleteResponsesSql, id);
 
         String deleteResumeSql = "delete from resumes where id = ?;";
         jdbcTemplate.update(deleteResumeSql, id);
