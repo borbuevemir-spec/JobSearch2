@@ -1,9 +1,7 @@
 package kg.borbuev.jobsearch2.dto;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
+import kg.borbuev.jobsearch2.enums.AccountType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -39,8 +37,8 @@ public class UserDto {
             message = "Invalid phone number format")
     private String phone;
 
-    @NotBlank(message = "Account type is required")
-    private String accountType;
+    @NotNull(message = "Account type is required")
+    private AccountType accountType;
 
     @URL(message = "Avatar URL must be a valid web link")
     private String avatarUrl;

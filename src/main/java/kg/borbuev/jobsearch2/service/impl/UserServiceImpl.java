@@ -3,10 +3,12 @@ package kg.borbuev.jobsearch2.service.impl;
 import kg.borbuev.jobsearch2.dao.UserDao;
 import kg.borbuev.jobsearch2.dto.UserDto;
 import kg.borbuev.jobsearch2.exception.EmailUniquenessException;
+import kg.borbuev.jobsearch2.exception.PhoneNumberUniquenessException;
 import kg.borbuev.jobsearch2.exception.UserNotFoundException;
 import kg.borbuev.jobsearch2.model.User;
 import kg.borbuev.jobsearch2.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -21,7 +23,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
-
+    private final PasswordEncoder encoder;
     private final UserDao userDao;
 
     @Override
@@ -38,15 +40,26 @@ public class UserServiceImpl implements UserService {
             throw new EmailUniquenessException();
         }
 
+        if (!userDao.findByPhoneNumber(userDto.getPhone()).isEmpty()) {
+            throw new PhoneNumberUniquenessException();
+        }
+
         User user = new User();
 
         user.setName(userDto.getName());
         user.setSurname(userDto.getSurname());
-        user.setPassword(userDto.getPassword());
+        user.setPassword(encoder.encode(userDto.getPassword()));
         user.setEmail(userDto.getEmail());
         user.setPhoneNumber(userDto.getPhone());
         user.setAccountType(userDto.getAccountType());
         user.setAvatar(userDto.getAvatarUrl());
+        user.setIsEnabled(Boolean.TRUE);
+
+        switch (userDto.getAccountType()) {
+            case EMPLOYER -> user.setRoleId(3L);
+            case ADMIN -> user.setRoleId(1L);
+            default -> user.setRoleId(2L);
+        }
 
         userDao.save(user);
         return mapToDto(user);
