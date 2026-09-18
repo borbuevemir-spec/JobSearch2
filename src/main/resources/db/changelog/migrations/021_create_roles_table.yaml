@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: 021
+      author: Emir Borbuev
+      changes:
+        - createTable:
+            tableName: roles
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: role
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: role
+                  value: 'ADMIN'
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: role
+                  value: 'APPLICANT'
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: role
+                  value: 'EMPLOYER'

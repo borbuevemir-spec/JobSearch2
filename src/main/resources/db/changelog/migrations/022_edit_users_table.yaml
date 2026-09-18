@@ -1,0 +1,46 @@
+databaseChangeLog:
+    - changeSet:
+          id: 022_add_role_to_users
+          author: Emir Borbuev
+          changes:
+            - addColumn:
+                tableName: users
+                columns:
+                    - column:
+                        name: is_enabled
+                        type: boolean
+                        defaultValueBoolean: true
+                        constraints:
+                            nullable: false
+                    - column:
+                        name: role_id
+                        type: bigint
+                        constraints:
+                            nullable: true
+                            foreignKeyName: fk_users_role_id
+                            references: roles(id)
+            - update:
+                tableName: users
+                columns:
+                    - column:
+                        name: role_id
+                        valueComputed: "(SELECT id FROM roles WHERE role = 'APPLICANT')"
+                where: "account_type = 'APPLICANT' OR account_type IS NULL"
+            - update:
+                tableName: users
+                columns:
+                    - column:
+                        name: role_id
+                        valueComputed: "(SELECT id FROM roles WHERE role = 'EMPLOYER')"
+                where: "account_type = 'EMPLOYER'"
+            - update:
+                tableName: users
+                columns:
+                    - column:
+                        name: role_id
+                        valueComputed: "(SELECT id FROM roles WHERE role = 'ADMIN')"
+                where: "account_type = 'ADMIN'"
+            - addNotNullConstraint:
+                tableName: users
+                columnName: role_id
+                columnDataType: bigint
