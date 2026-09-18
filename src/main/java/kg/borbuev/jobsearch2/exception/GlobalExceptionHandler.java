@@ -49,4 +49,9 @@ public class GlobalExceptionHandler {
     private ResponseEntity<ErrorResponseBody> handleEmailUniquenessException(EmailUniquenessException e) {
         return new ResponseEntity<>(errorService.makeResponse(e), HttpStatus.CONFLICT);
     }
+
+    @ExceptionHandler(PhoneNumberUniquenessException.class)
+    private ResponseEntity<ErrorResponseBody> handlePhoneNumberUniquenessException(PhoneNumberUniquenessException e) {
+        return new ResponseEntity<>(errorService.makeResponse(e), HttpStatus.CONFLICT);
+    }
 }
