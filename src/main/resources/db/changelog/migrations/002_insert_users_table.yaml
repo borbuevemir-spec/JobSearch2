@@ -20,7 +20,7 @@ databaseChangeLog:
                   value: 'alex@gmail.com'
               - column:
                   name: password
-                  value: '123456'
+                  value: '\$2a\$10\$t3Xh.g98Ssc62P7UvE8tIex2HlyF8YpXj0l8VlbyY3B4tIid86D7e'
               - column:
                   name: phone_number
                   value: '+996555111222'
@@ -47,7 +47,7 @@ databaseChangeLog:
                   value: 'mary@gmail.com'
               - column:
                   name: password
-                  value: 'qwerty'
+                  value: '$2a$10$U6UomZlywU8m63C7mOaYnOxUv3kX15I6x74g6K/ZlFwreG5q0vFay'
               - column:
                   name: phone_number
                   value: '+996555333444'

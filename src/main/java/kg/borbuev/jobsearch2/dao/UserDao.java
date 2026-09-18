@@ -64,8 +64,8 @@ public class UserDao {
 
     public void save(User user) {
         String sql = "insert into users " +
-                "(name, surname, age, email, password, phone_number, avatar, account_type) " +
-                "values (:name, :surname, :age, :email, :password, :phone_number, :avatar, :account_type);";
+                "(name, surname, age, email, password, phone_number, avatar, account_type, is_enabled, role_id) " +
+                "values (:name, :surname, :age, :email, :password, :phone_number, :avatar, :account_type, :is_enabled, :role_id);";
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
@@ -77,7 +77,9 @@ public class UserDao {
                 .addValue("password", user.getPassword())
                 .addValue("phone_number", user.getPhoneNumber())
                 .addValue("avatar", user.getAvatar())
-                .addValue("account_type", user.getAccountType());
+                .addValue("account_type", user.getAccountType() != null ? user.getAccountType().name() : null)
+                .addValue("is_enabled", user.getIsEnabled())
+                .addValue("role_id", user.getRoleId());
 
         namedParameterJdbcTemplate.update(sql, params, keyHolder);
 
@@ -100,7 +102,7 @@ public class UserDao {
                 .addValue("password", user.getPassword())
                 .addValue("phone_number", user.getPhoneNumber())
                 .addValue("avatar", user.getAvatar())
-                .addValue("account_type", user.getAccountType())
+                .addValue("account_type", user.getAccountType() != null ? user.getAccountType().name() : null)
         );
     }
 
