@@ -3,6 +3,7 @@ package kg.borbuev.jobsearch2.service.impl;
 import kg.borbuev.jobsearch2.dao.UserDao;
 import kg.borbuev.jobsearch2.dao.VacancyDao;
 import kg.borbuev.jobsearch2.dto.VacancyDto;
+import kg.borbuev.jobsearch2.enums.AccountType;
 import kg.borbuev.jobsearch2.exception.BusinessValidationException;
 import kg.borbuev.jobsearch2.exception.ResourceNotFoundException;
 import kg.borbuev.jobsearch2.exception.UserNotFoundException;
@@ -134,7 +135,7 @@ public class VacancyServiceImpl implements VacancyService {
         User author = userDao.findById(authorId)
                 .orElseThrow(UserNotFoundException::new);
 
-        if (!"EMPLOYER".equalsIgnoreCase(author.getAccountType())) {
+        if (author.getAccountType() != AccountType.EMPLOYER) {
             throw new BusinessValidationException
                     ("authorId", "Only users with EMPLOYER account type can create vacancies");
         }

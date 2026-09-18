@@ -1,5 +1,6 @@
 package kg.borbuev.jobsearch2.model;
 
+import kg.borbuev.jobsearch2.enums.AccountType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,5 +19,7 @@ public class User {
     private String password;
     private String phoneNumber;
     private String avatar;
-    private String accountType;
+    private AccountType accountType;
+    private Boolean isEnabled;
+    private Long roleId;
 }

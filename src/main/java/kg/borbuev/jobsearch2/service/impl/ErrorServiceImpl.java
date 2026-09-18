@@ -4,6 +4,7 @@ import jakarta.validation.ConstraintViolation;
 import kg.borbuev.jobsearch2.exception.BusinessValidationException;
 import kg.borbuev.jobsearch2.exception.EmailUniquenessException;
 import kg.borbuev.jobsearch2.exception.ErrorResponseBody;
+import kg.borbuev.jobsearch2.exception.PhoneNumberUniquenessException;
 import kg.borbuev.jobsearch2.service.ErrorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -62,6 +63,10 @@ public class ErrorServiceImpl implements ErrorService {
         } else if (e instanceof EmailUniquenessException) {
             title = "Unique Constraint Error";
             reasons.put("email", List.of(e.getMessage()));
+
+        } else if (e instanceof PhoneNumberUniquenessException) {
+            title = "Unique Constraint Error";
+            reasons.put("phone", List.of(e.getMessage()));
 
         } else if (e.getMessage() != null && e.getMessage().contains(":")) {
             String[] parts = e.getMessage().split(":", 2);

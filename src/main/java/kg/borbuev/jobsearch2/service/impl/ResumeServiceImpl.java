@@ -3,6 +3,7 @@ package kg.borbuev.jobsearch2.service.impl;
 import kg.borbuev.jobsearch2.dao.ResumeDao;
 import kg.borbuev.jobsearch2.dao.UserDao;
 import kg.borbuev.jobsearch2.dto.ResumeDto;
+import kg.borbuev.jobsearch2.enums.AccountType;
 import kg.borbuev.jobsearch2.exception.BusinessValidationException;
 import kg.borbuev.jobsearch2.exception.ResourceNotFoundException;
 import kg.borbuev.jobsearch2.exception.UserNotFoundException;
@@ -114,7 +115,7 @@ public class ResumeServiceImpl implements ResumeService {
         User applicant = userDao.findById(applicantId)
                 .orElseThrow(UserNotFoundException::new);
 
-        if (!"APPLICANT".equalsIgnoreCase(applicant.getAccountType())) {
+        if (applicant.getAccountType() != AccountType.APPLICANT) {
             throw new BusinessValidationException
                     ("applicantId", "Only users with APPLICANT account type can create resumes");
         }
