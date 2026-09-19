@@ -108,6 +108,7 @@ public class ResumeServiceImpl implements ResumeService {
                 .experiences(resume.getExperiences())
                 .educations(resume.getEducations())
                 .contacts(resume.getContacts())
+                .updatedTime(resume.getUpdatedTime())
                 .build();
     }
 

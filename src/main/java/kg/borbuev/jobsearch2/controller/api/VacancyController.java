@@ -1,4 +1,4 @@
-package kg.borbuev.jobsearch2.controller;
+package kg.borbuev.jobsearch2.controller.api;
 
 import jakarta.validation.Valid;
 import kg.borbuev.jobsearch2.dto.VacancyDto;
