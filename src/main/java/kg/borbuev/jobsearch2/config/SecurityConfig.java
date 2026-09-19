@@ -41,14 +41,20 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.
-                sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
                 .httpBasic(Customizer.withDefaults())
                 .formLogin(AbstractHttpConfigurer::disable)
                 .logout(AbstractHttpConfigurer::disable)
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/").permitAll()
+                        .requestMatchers("/profile").authenticated()
+                        .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/index").permitAll()
                         .requestMatchers("/api/users/register").permitAll()
                         .requestMatchers("/api/users/exists").permitAll()
+                        .requestMatchers("/profile").authenticated()
+                        .requestMatchers("/profile/edit").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/vacancies").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/vacancies/active").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/vacancies/category/{id}").permitAll()
