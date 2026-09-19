@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 @Getter
@@ -22,8 +22,8 @@ public class Resume {
     private Integer salaryFrom;
     private Integer salaryTo;
     private Boolean isActive;
-    private LocalDateTime createdDate;
-    private LocalDateTime updatedTime;
+    private LocalDate createdDate;
+    private LocalDate updatedTime;
     private List<WorkExperienceInfo> experiences;
     private List<EducationInfo> educations;
     private List<ContactInfo> contacts;
