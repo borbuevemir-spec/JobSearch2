@@ -42,4 +42,9 @@ public class UserDto {
 
     @URL(message = "Avatar URL must be a valid web link")
     private String avatarUrl;
+
+    @NotNull(message = "Age is required")
+    @Min(value = 14, message = "Age must be at least 14")
+    @Max(value = 100, message = "Age must be less than 100")
+    private Integer age;
 }
