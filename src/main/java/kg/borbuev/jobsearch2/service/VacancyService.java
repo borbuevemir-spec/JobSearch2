@@ -20,5 +20,7 @@ public interface VacancyService {
 
     List<VacancyDto> getByCategory(Long categoryId);
 
+    List<VacancyDto> getByAuthorId(Long authorId);
+
     String formatExperience(Integer from, Integer to);
 }

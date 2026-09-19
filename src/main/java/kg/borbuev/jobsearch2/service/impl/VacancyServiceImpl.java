@@ -44,6 +44,14 @@ public class VacancyServiceImpl implements VacancyService {
     }
 
     @Override
+    public List<VacancyDto> getByAuthorId(Long authorId) {
+        List<Vacancy> vacancies = vacancyDao.findByAuthorId(authorId);
+        return vacancies.stream()
+                .map(this::mapToDto)
+                .toList();
+    }
+
+    @Override
     public VacancyDto getById(Long id) {
         Vacancy vacancy = vacancyDao.findById(id).orElseThrow(ResourceNotFoundException::new);
         return mapToDto(vacancy);

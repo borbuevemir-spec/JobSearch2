@@ -53,6 +53,11 @@ public class VacancyDao {
         return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), userId);
     }
 
+    public List<Vacancy> findByAuthorId(Long authorId) {
+        String sql = "select * from vacancies where author_id = ?;";
+        return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Vacancy.class), authorId);
+    }
+
     public void save(Vacancy vacancy) {
         String sql = "insert into vacancies " +
                 "(category_id, author_id, title, description, city, " +

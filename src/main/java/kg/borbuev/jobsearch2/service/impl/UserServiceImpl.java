@@ -76,6 +76,7 @@ public class UserServiceImpl implements UserService {
         user.setPhoneNumber(userDto.getPhone());
         user.setAccountType(userDto.getAccountType());
         user.setAvatar(userDto.getAvatarUrl());
+        user.setAge(userDto.getAge());
 
         userDao.update(user);
         return mapToDto(user);
@@ -173,6 +174,7 @@ public class UserServiceImpl implements UserService {
                 .phone(user.getPhoneNumber())
                 .accountType(user.getAccountType())
                 .avatarUrl(user.getAvatar())
+                .age(user.getAge())
                 .build();
     }
 }

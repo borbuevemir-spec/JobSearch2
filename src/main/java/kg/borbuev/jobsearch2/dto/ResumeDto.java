@@ -10,6 +10,7 @@ import kg.borbuev.jobsearch2.model.EducationInfo;
 import kg.borbuev.jobsearch2.model.WorkExperienceInfo;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Data
@@ -46,4 +47,6 @@ public class ResumeDto {
     @Valid
     @NotEmpty(message = "At least one contact method is required")
     private List<ContactInfo> contacts;
+
+    private LocalDate updatedTime;
 }
