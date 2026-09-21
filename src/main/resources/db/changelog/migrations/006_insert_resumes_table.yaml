@@ -6,66 +6,195 @@ databaseChangeLog:
         - insert:
             tableName: resumes
             columns:
-              - column:
-                  name: category_id
-                  valueComputed: "(select id from categories where name = 'Java development')"
-              - column:
-                  name: applicant_id
-                  valueComputed: "(select id from users where email = 'alex@gmail.com')"
-              - column:
-                  name: title
-                  value: 'Junior Java developer'
-              - column:
-                  name: description
-                  value: 'I am looking for a Junior Java developer position'
-              - column:
-                  name: city
-                  value: 'Bishkek'
-              - column:
-                  name: salary_from
-                  valueNumeric: '60000'
-              - column:
-                  name: salary_to
-                  valueNumeric: '80000'
-              - column:
-                  name: is_active
-                  valueBoolean: 'true'
-              - column:
-                  name: created_date
-                  valueComputed: "NOW()"
-              - column:
-                  name: updated_time
-                  valueComputed: "NOW()"
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Java development')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'azamat@mail.ru')" }
+              - column: { name: title, value: 'Junior Java Разработчик' }
+              - column: { name: description, value: 'Начинающий backend разработчик. Знаю основы Java SE, Spring Boot, Git и Postgres. Ищу стажировку.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '25000' }
+              - column: { name: salary_to, valueNumeric: '45000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
         - insert:
             tableName: resumes
             columns:
-              - column:
-                  name: category_id
-                  valueComputed: "(select id from categories where name = 'Project management')"
-              - column:
-                  name: applicant_id
-                  valueComputed: "(select id from users where email = 'alex@gmail.com')"
-              - column:
-                  name: title
-                  value: 'Middle Project manager'
-              - column:
-                  name: description
-                  value: 'I am looking for a Middle Project manager position'
-              - column:
-                  name: city
-                  value: 'Bishkek'
-              - column:
-                  name: salary_from
-                  valueNumeric: '80000'
-              - column:
-                  name: salary_to
-                  valueNumeric: '100000'
-              - column:
-                  name: is_active
-                  valueBoolean: 'true'
-              - column:
-                  name: created_date
-                  valueComputed: "NOW()"
-              - column:
-                  name: updated_time
-                  valueComputed: "NOW()"
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Project management')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'aiperi@mail.ru')" }
+              - column: { name: title, value: 'Системный аналитик' }
+              - column: { name: description, value: 'Опыт работы 2 года. Умею собирать требования бизнеса, писать ТЗ, описывать логику в BPMN и UML.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '50000' }
+              - column: { name: salary_to, valueNumeric: '80000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Java development')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'bakyt@mail.ru')" }
+              - column: { name: title, value: 'Сетевой инженер CCNA' }
+              - column: { name: description, value: 'Настройка и администрирование корпоративного сетевого оборудования, коммутаторов и маршрутизаторов Cisco.' }
+              - column: { name: city, value: 'Ош' }
+              - column: { name: salary_from, valueNumeric: '45000' }
+              - column: { name: salary_to, valueNumeric: '70000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Project management')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'gulnaz@mail.ru')" }
+              - column: { name: title, value: 'Frontend-разработчик (HTML/CSS/JS)' }
+              - column: { name: description, value: 'Верстка адаптивных, отзывчивых сайтов. Базовые навыки работы с фреймворком React и TypeScript.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '30000' }
+              - column: { name: salary_to, valueNumeric: '60000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Java development')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'daniyar@mail.ru')" }
+              - column: { name: title, value: 'Middle Android Developer' }
+              - column: { name: description, value: 'Разработка коммерческих мобильных приложений на Kotlin под Android. Знание MVVM, Coroutines, Room.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '80000' }
+              - column: { name: salary_to, valueNumeric: '130000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Project management')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'elena@mail.ru')" }
+              - column: { name: title, value: 'Менеджер по работе с клиентами' }
+              - column: { name: description, value: 'Опыт работы в продажах B2B более года. Грамотная речь, высокая стрессоустойчивость, ведение переговоров.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '25000' }
+              - column: { name: salary_to, valueNumeric: '60000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Project management')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'ilim@mail.ru')" }
+              - column: { name: title, value: 'Руководитель филиала' }
+              - column: { name: description, value: 'Большой опыт управления розничными сетями. Оптимизация операционных расходов компании, мотивация персонала.' }
+              - column: { name: city, value: 'Каракол' }
+              - column: { name: salary_from, valueNumeric: '50000' }
+              - column: { name: salary_to, valueNumeric: '90000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Java development')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'kanykei@mail.ru')" }
+              - column: { name: title, value: 'Помощник инженера-проектировщика' }
+              - column: { name: description, value: 'Выпускница КРСУ архитектурного факультета. Знаю AutoCAD, Revit, умею читать технические чертежи.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '20000' }
+              - column: { name: salary_to, valueNumeric: '35000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Project management')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'mirlan@mail.ru')" }
+              - column: { name: title, value: 'Специалист службы поддержки' }
+              - column: { name: description, value: 'Опыт работы в контакт-центрах. Быстрая обучаемость, грамотная устная речь, высокая скорость печати.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '25000' }
+              - column: { name: salary_to, valueNumeric: '35000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Java development')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'nurbek@mail.ru')" }
+              - column: { name: title, value: 'Стюардесса / Бортпроводник' }
+              - column: { name: description, value: 'Опыт работы в сфере обслуживания. Свободный разговорный английский язык, действующая медкнижка.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '40000' }
+              - column: { name: salary_to, valueNumeric: '70000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Java development')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'olga@mail.ru')" }
+              - column: { name: title, value: 'DevOps-инженер' }
+              - column: { name: description, value: 'Администрирование серверов Linux (Ubuntu, CentOS). Настройка веб-серверов Nginx, контейнеров Docker.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '70000' }
+              - column: { name: salary_to, valueNumeric: '120000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Project management')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'ruslan@mail.ru')" }
+              - column: { name: title, value: 'Графический дизайнер' }
+              - column: { name: description, value: 'Разработка брендбуков, логотипов, полиграфии, веб-баннеров и интерфейсов в Figma и Photoshop.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '40000' }
+              - column: { name: salary_to, valueNumeric: '70000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Java development')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'sultan@mail.ru')" }
+              - column: { name: title, value: 'Тестировщик ПО (QA manual)' }
+              - column: { name: description, value: 'Понимание теории тестирования, составление тест-кейсов, баг-репортов. Опыт работы с Jira.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '30000' }
+              - column: { name: salary_to, valueNumeric: '50000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Project management')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'talay@mail.ru')" }
+              - column: { name: title, value: 'Старший Бариста' }
+              - column: { name: description, value: 'Профессиональное приготовление кофе, знание латте-арт, контроль кассы, проведение инвентаризации.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '30000' }
+              - column: { name: salary_to, valueNumeric: '45000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }
+        - insert:
+            tableName: resumes
+            columns:
+              - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Java development')" }
+              - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'ulan@mail.ru')" }
+              - column: { name: title, value: 'Копирайтер / Content creator' }
+              - column: { name: description, value: 'Написание текстов для соцсетей, блогов и продающих лендингов. Базовые навыки SEO-оптимизации.' }
+              - column: { name: city, value: 'Бишкек' }
+              - column: { name: salary_from, valueNumeric: '35000' }
+              - column: { name: salary_to, valueNumeric: '60000' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_date, valueComputed: 'CURRENT_DATE' }
+              - column: { name: updated_time, valueComputed: 'CURRENT_DATE' }

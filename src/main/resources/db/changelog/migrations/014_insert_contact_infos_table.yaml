@@ -11,11 +11,10 @@ databaseChangeLog:
                   valueComputed: "(select id from contact_types where name = 'Telegram')"
               - column:
                   name: resume_id
-                  valueComputed: "(select id from resumes where title = 'Junior Java developer' 
-                  and applicant_id = (select id from users where email = 'alex@gmail.com'))"
+                  valueComputed: "(select id from resumes where title = 'Junior Java Разработчик' and applicant_id = (select id from users where email = 'azamat@mail.ru'))"
               - column:
                   name: contact_value
-                  value: '@alex_dev'
+                  value: '@azamat_dev'
         - insert:
             tableName: contact_infos
             columns:
@@ -24,8 +23,31 @@ databaseChangeLog:
                   valueComputed: "(select id from contact_types where name = 'Phone')"
               - column:
                   name: resume_id
-                  valueComputed: "(select id from resumes where title = 'Junior Java developer' 
-                  and applicant_id = (select id from users where email = 'alex@gmail.com'))"
+                  valueComputed: "(select id from resumes where title = 'Junior Java Разработчик' and applicant_id = (select id from users where email = 'azamat@mail.ru'))"
               - column:
                   name: contact_value
-                  value: '+996555123123'
+                  value: '+996700111222'
+        - insert:
+            tableName: contact_infos
+            columns:
+              - column:
+                  name: type_id
+                  valueComputed: "(select id from contact_types where name = 'Telegram')"
+              - column:
+                  name: resume_id
+                  valueComputed: "(select id from resumes where title = 'Системный аналитик' and applicant_id = (select id from users where email = 'aiperi@mail.ru'))"
+              - column:
+                  name: contact_value
+                  value: '@aiperi_pm'
+        - insert:
+            tableName: contact_infos
+            columns:
+              - column:
+                  name: type_id
+                  valueComputed: "(select id from contact_types where name = 'Telegram')"
+              - column:
+                  name: resume_id
+                  valueComputed: "(select id from resumes where title = 'Сетевой инженер CCNA' and applicant_id = (select id from users where email = 'bakyt@mail.ru'))"
+              - column:
+                  name: contact_value
+                  value: '@bakyt_net'
