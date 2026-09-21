@@ -7,17 +7,14 @@
                 <div class="card-body">
                     <h3 class="card-title fw-bold text-center mb-4">Редактирование профиля</h3>
                     <form action="/profile/edit" method="POST">
-
                         <input type="hidden" name="id" value="${(user.id)!'0'}">
                         <input type="hidden" name="accountType" value="${(user.accountType)!''}">
-
                         <div class="mb-3">
                             <label for="name" class="form-label small fw-semibold text-secondary">
                                 ${((user.accountType!'') == "EMPLOYER")?then("Название компании", "Имя")}
                             </label>
                             <input type="text" class="form-control px-3" id="name" name="name" value="${user.name!''}" required>
                         </div>
-
                         <#if user.accountType != "EMPLOYER">
                             <div class="mb-3">
                                 <label for="surname" class="form-label small fw-semibold text-secondary">Фамилия</label>
@@ -30,22 +27,18 @@
                         <#else>
                             <input type="hidden" name="surname" value="Company">
                         </#if>
-
                         <div class="mb-3">
                             <label for="email" class="form-label small fw-semibold text-secondary">Электронная почта</label>
                             <input type="email" class="form-control px-3 bg-white" id="email" name="email" value="${user.email!''}" readonly>
                         </div>
-
                         <div class="mb-3">
                             <label for="phone" class="form-label small fw-semibold text-secondary">Номер телефона</label>
                             <input type="tel" class="form-control px-3" id="phone" name="phone" value="${user.phone!''}" required>
                         </div>
-
                         <div class="mb-4">
                             <label for="avatarUrl" class="form-label small fw-semibold text-secondary">Ссылка на аватар</label>
                             <input type="url" class="form-control px-3" id="avatarUrl" name="avatarUrl" value="${user.avatarUrl!'https://example.com'}" required>
                         </div>
-
                         <div class="d-flex gap-2">
                             <a href="/profile" class="btn btn-outline-secondary w-50 py-2 fw-semibold">Отмена</a>
                             <button type="submit" class="btn btn-success w-50 py-2 fw-bold shadow-sm">Сохранить</button>

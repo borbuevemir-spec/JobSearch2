@@ -47,17 +47,20 @@ public class ProfileViewController {
         UserDto user = userService.getByEmail(currentEmail);
 
         model.addAttribute("user", user);
-        return "edit_profile";
+        return "profile_edit";
     }
 
     @PostMapping("/profile/edit")
-    public String handleEditProfile(@Valid @ModelAttribute UserDto userDto, BindingResult bindingResult, Authentication authentication) {
+    public String handleEditProfile(@Valid @ModelAttribute UserDto userDto,
+                                    BindingResult bindingResult,
+                                    Authentication authentication) {
         if (bindingResult.hasFieldErrors("password")) {
             bindingResult.getFieldValue("password");
         }
 
-        if (bindingResult.getFieldErrors().stream().anyMatch(e -> !e.getField().equals("password"))) {
-            return "edit_profile";
+        if (bindingResult.getFieldErrors().stream().
+                anyMatch(e -> !e.getField().equals("password"))) {
+            return "profile_edit";
         }
 
         String currentEmail = authentication.getName();

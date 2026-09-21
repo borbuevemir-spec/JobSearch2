@@ -40,4 +40,6 @@ public class VacancyDto {
     private Boolean isActive;
 
     private String experience;
+
+    private String createdTime;
 }
