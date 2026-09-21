@@ -1,16 +1,19 @@
 package kg.borbuev.jobsearch2.service.impl;
 
-import kg.borbuev.jobsearch2.dao.UserDao;
-import kg.borbuev.jobsearch2.dao.VacancyDao;
 import kg.borbuev.jobsearch2.dto.VacancyDto;
 import kg.borbuev.jobsearch2.enums.AccountType;
 import kg.borbuev.jobsearch2.exception.BusinessValidationException;
 import kg.borbuev.jobsearch2.exception.ResourceNotFoundException;
 import kg.borbuev.jobsearch2.exception.UserNotFoundException;
+import kg.borbuev.jobsearch2.model.Category;
 import kg.borbuev.jobsearch2.model.User;
 import kg.borbuev.jobsearch2.model.Vacancy;
+import kg.borbuev.jobsearch2.repository.CategoryRepository;
+import kg.borbuev.jobsearch2.repository.UserRepository;
+import kg.borbuev.jobsearch2.repository.VacancyRepository;
 import kg.borbuev.jobsearch2.service.VacancyService;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -20,33 +23,36 @@ import java.util.List;
 @RequiredArgsConstructor
 public class VacancyServiceImpl implements VacancyService {
 
-    private final VacancyDao vacancyDao;
-    private final UserDao userDao;
+    private final VacancyRepository vacancyRepository;
+    private final UserRepository userRepository;
+    private final CategoryRepository categoryRepository;
 
     @Override
     public List<VacancyDto> getVacanciesList() {
-        return vacancyDao.findAll().stream()
+        return vacancyRepository.findAll().stream()
                 .map(this::mapToDto)
                 .toList();
     }
 
     @Override
     public List<VacancyDto> getActiveVacancies() {
-        return vacancyDao.findActive().stream()
+        return vacancyRepository.findByIsActiveTrue().stream()
                 .map(this::mapToDto)
                 .toList();
     }
 
     @Override
     public List<VacancyDto> getByCategory(Long categoryId) {
-        return vacancyDao.findByCategory(categoryId).stream()
+        Category category = categoryRepository.getReferenceById(categoryId);
+        return vacancyRepository.findByCategory(category).stream()
                 .map(this::mapToDto)
                 .toList();
     }
 
     @Override
     public List<VacancyDto> getByAuthorId(Long authorId) {
-        List<Vacancy> vacancies = vacancyDao.findByAuthorId(authorId);
+        User author = userRepository.getReferenceById(authorId);
+        List<Vacancy> vacancies = vacancyRepository.findByAuthor(author);
         return vacancies.stream()
                 .map(this::mapToDto)
                 .toList();
@@ -54,7 +60,7 @@ public class VacancyServiceImpl implements VacancyService {
 
     @Override
     public VacancyDto getById(Long id) {
-        Vacancy vacancy = vacancyDao.findById(id).orElseThrow(ResourceNotFoundException::new);
+        Vacancy vacancy = vacancyRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
         return mapToDto(vacancy);
     }
 
@@ -64,10 +70,23 @@ public class VacancyServiceImpl implements VacancyService {
         validateAuthorRole(authorId);
         validateVacancyRanges(vacancyDto);
 
+        Category category = categoryRepository.findById(categoryId)
+                .orElseThrow(ResourceNotFoundException::new);
+
+        User author = userRepository.findById(authorId)
+                .orElseThrow(UserNotFoundException::new);
+
+        Vacancy vacancy = getVacancy(vacancyDto, category, author);
+
+        vacancyRepository.save(vacancy);
+        return mapToDto(vacancy);
+    }
+
+    private static @NonNull Vacancy getVacancy(VacancyDto vacancyDto, Category category, User author) {
         Vacancy vacancy = new Vacancy();
 
-        vacancy.setCategoryId(categoryId);
-        vacancy.setAuthorId(authorId);
+        vacancy.setCategory(category);
+        vacancy.setAuthor(author);
         vacancy.setTitle(vacancyDto.getTitle());
         vacancy.setDescription(vacancyDto.getDescription());
         vacancy.setCity(vacancyDto.getCity());
@@ -76,16 +95,13 @@ public class VacancyServiceImpl implements VacancyService {
         vacancy.setExpFrom(vacancyDto.getExpFrom());
         vacancy.setExpTo(vacancyDto.getExpTo());
         vacancy.setIsActive(true);
-
-        vacancyDao.save(vacancy);
-
-        return mapToDto(vacancy);
+        return vacancy;
     }
 
     @Override
     public VacancyDto editVacancy(Long id, VacancyDto vacancyDto) {
 
-        Vacancy vacancy = vacancyDao.findById(id).orElseThrow(ResourceNotFoundException::new);
+        Vacancy vacancy = vacancyRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
 
         validateVacancyRanges(vacancyDto);
 
@@ -98,15 +114,15 @@ public class VacancyServiceImpl implements VacancyService {
         vacancy.setExpTo(vacancyDto.getExpTo());
         vacancy.setUpdatedTime(LocalDateTime.now());
 
-        vacancyDao.update(vacancy);
+        vacancyRepository.save(vacancy);
 
         return mapToDto(vacancy);
     }
 
     @Override
     public void deleteVacancy(Long id) {
-        vacancyDao.findById(id).orElseThrow(ResourceNotFoundException::new);
-        vacancyDao.deleteById(id);
+        vacancyRepository.findById(id).orElseThrow(ResourceNotFoundException::new);
+        vacancyRepository.deleteById(id);
     }
 
     private VacancyDto mapToDto(Vacancy vacancy) {
@@ -121,7 +137,7 @@ public class VacancyServiceImpl implements VacancyService {
                 .expTo(vacancy.getExpTo())
                 .isActive(vacancy.getIsActive())
                 .experience(formatExperience(vacancy.getExpFrom(), vacancy.getExpTo()))
-                .createdTime(vacancy.getUpdatedTime() != null ? vacancy.getUpdatedTime().toString() : "—")
+                .updatedTime(vacancy.getUpdatedTime())
                 .build();
     }
 
@@ -143,7 +159,7 @@ public class VacancyServiceImpl implements VacancyService {
     }
 
     private void validateAuthorRole(Long authorId) {
-        User author = userDao.findById(authorId)
+        User author = userRepository.findById(authorId)
                 .orElseThrow(UserNotFoundException::new);
 
         if (author.getAccountType() != AccountType.EMPLOYER) {

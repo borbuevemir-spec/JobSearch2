@@ -166,9 +166,8 @@
                     <label for="categoryId">Профессиональная сфера</label>
                     <select id="categoryId" name="categoryId" required>
                         <option value="" disabled selected>Выберите категорию...</option>
-                        <option value="1">IT / Программирование</option>
-                        <option value="2">Маркетинг / Реклама</option>
-                        <option value="3">Управление персоналом (HR)</option>
+                        <option value="2">Java development</option>
+                        <option value="3">Project management</option>
                     </select>
                 </div>
                 <button type="submit" class="btn-submit">Опубликовать вакансию</button>

@@ -143,7 +143,10 @@
                 <h1>Создание резюме</h1>
                 <p>Опишите ваши навыки и опыт, чтобы работодатели могли вас найти</p>
             </div>
-            <form action="/resumes/create" method="POST">
+            <form action="" method="POST">
+                <#if _csrf??>
+                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+                </#if>
                 <div class="form-group">
                     <label for="title">Желаемая должность</label>
                     <@spring.formInput "resumeDto.title" 'placeholder="Например: Junior Java Developer" required' />
@@ -171,14 +174,10 @@
                     <label for="categoryId">Профессиональная область</label>
                     <select id="categoryId" name="categoryId" required>
                         <option value="" disabled selected>Выберите категорию...</option>
-                        <option value="1">IT / Программирование</option>
-                        <option value="2">Маркетинг / Реклама</option>
-                        <option value="3">Продажи / Работа с клиентами</option>
-                        <option value="4">Управление персоналом (HR)</option>
+                        <option value="2">Java development</option>
+                        <option value="3">Project management</option>
                     </select>
                 </div>
-                <input type="hidden" name="contacts[0].type" value="EMAIL">
-                <input type="hidden" name="contacts[0].value" value="test@test.com">
                 <button type="submit" class="btn-submit">Опубликовать резюме</button>
                 <a href="/profile" class="btn-cancel">Отмена</a>
             </form>

@@ -8,6 +8,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 @Data
 @Builder
 @AllArgsConstructor
@@ -41,5 +44,16 @@ public class VacancyDto {
 
     private String experience;
 
-    private String createdTime;
+    private LocalDateTime createdDate;
+
+    private LocalDateTime updatedTime;
+
+    public String getUpdatedTimeFormatted() {
+        if (updatedTime == null) {
+            return null;
+        }
+        return updatedTime.format(
+                DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm")
+        );
+    }
 }

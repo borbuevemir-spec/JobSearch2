@@ -1,11 +1,11 @@
 package kg.borbuev.jobsearch2.service.impl;
 
-import kg.borbuev.jobsearch2.dao.UserDao;
 import kg.borbuev.jobsearch2.dto.UserDto;
 import kg.borbuev.jobsearch2.exception.EmailUniquenessException;
 import kg.borbuev.jobsearch2.exception.PhoneNumberUniquenessException;
 import kg.borbuev.jobsearch2.exception.UserNotFoundException;
 import kg.borbuev.jobsearch2.model.User;
+import kg.borbuev.jobsearch2.repository.UserRepository;
 import kg.borbuev.jobsearch2.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,12 +23,13 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
+
     private final PasswordEncoder encoder;
-    private final UserDao userDao;
+    private final UserRepository userRepository;
 
     @Override
     public List<UserDto> getUsersList() {
-        return userDao.findAll().stream()
+        return userRepository.findAll().stream()
                 .map(this::mapToDto)
                 .toList();
     }
@@ -40,7 +41,7 @@ public class UserServiceImpl implements UserService {
             throw new EmailUniquenessException();
         }
 
-        if (!userDao.findByPhoneNumber(userDto.getPhone()).isEmpty()) {
+        if (!userRepository.findByPhoneNumber(userDto.getPhone()).isEmpty()) {
             throw new PhoneNumberUniquenessException();
         }
 
@@ -62,13 +63,13 @@ public class UserServiceImpl implements UserService {
             default -> user.setRoleId(2L);
         }
 
-        userDao.save(user);
+        userRepository.save(user);
         return mapToDto(user);
     }
 
     @Override
     public UserDto editUser(Long id, UserDto userDto) {
-        User user = userDao.findById(id).orElseThrow(UserNotFoundException::new);
+        User user = userRepository.findById(id).orElseThrow(UserNotFoundException::new);
 
         user.setName(userDto.getName());
         user.setSurname(userDto.getSurname());
@@ -79,31 +80,32 @@ public class UserServiceImpl implements UserService {
         user.setAvatar(userDto.getAvatarUrl());
         user.setAge(userDto.getAge());
 
-        userDao.update(user);
+        userRepository.save(user);
         return mapToDto(user);
     }
 
     @Override
     public void deleteUser(Long id) {
-        userDao.findById(id).orElseThrow(UserNotFoundException::new);
-        userDao.deleteById(id);
+        userRepository.findById(id).orElseThrow(UserNotFoundException::new);
+        userRepository.deleteById(id);
     }
 
     @Override
     public UserDto getById(Long id) {
-        User user = userDao.findById(id).orElseThrow(UserNotFoundException::new);
+        User user = userRepository.findById(id).orElseThrow(UserNotFoundException::new);
         return mapToDto(user);
     }
 
     @Override
     public List<UserDto> getByName(String name) {
-        return userDao.findByName(name).stream()
+        return userRepository.findByName(name).stream()
                 .map(this::mapToDto)
                 .toList();
     }
 
     @Override
     public List<UserDto> getByPhoneNumber(String phoneNumber) {
+
         if (phoneNumber != null) {
 
             if (phoneNumber.startsWith(" ")) {
@@ -113,29 +115,30 @@ public class UserServiceImpl implements UserService {
             phoneNumber = phoneNumber.replaceAll("[\\s\\-()]", "");
         }
 
-        return userDao.findByPhoneNumber(phoneNumber).stream()
+        return userRepository.findByPhoneNumber(phoneNumber).stream()
                 .map(this::mapToDto)
                 .toList();
     }
 
     @Override
     public UserDto getByEmail(String email) {
-        User user = userDao.findByEmail(email).orElseThrow(UserNotFoundException::new);
+        User user = userRepository.findByEmail(email).orElseThrow(UserNotFoundException::new);
         return mapToDto(user);
     }
 
     @Override
     public boolean existsByEmail(String email) {
-        return userDao.findByEmail(email).isPresent();
+        return userRepository.findByEmail(email).isPresent();
     }
 
     @Override
     public void uploadAvatar(Long id, MultipartFile file) {
+
         if (file.isEmpty()) {
             throw new IllegalArgumentException("file: Uploaded file cannot be empty");
         }
 
-        User user = userDao.findById(id).orElseThrow(UserNotFoundException::new);
+        User user = userRepository.findById(id).orElseThrow(UserNotFoundException::new);
 
         try {
             String uploadDir = "uploads/avatars/";
@@ -147,19 +150,18 @@ public class UserServiceImpl implements UserService {
 
             String originalFilename = file.getOriginalFilename();
             String fileExtension = "";
+
             if (originalFilename != null && originalFilename.contains(".")) {
                 fileExtension = originalFilename.substring(originalFilename.lastIndexOf("."));
             }
+
             String uniqueFilename = UUID.randomUUID() + fileExtension;
-
             Path filePath = uploadPath.resolve(uniqueFilename);
-
             Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
-
             String avatarUrl = "/uploads/avatars/" + uniqueFilename;
             user.setAvatar(avatarUrl);
 
-            userDao.update(user);
+            userRepository.save(user);
         } catch (IOException e) {
             throw new RuntimeException("Failed to upload avatar file on the server. Reason: " + e.getMessage());
         }

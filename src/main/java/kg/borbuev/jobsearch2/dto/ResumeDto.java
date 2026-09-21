@@ -2,7 +2,6 @@ package kg.borbuev.jobsearch2.dto;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 import kg.borbuev.jobsearch2.model.ContactInfo;
@@ -10,7 +9,8 @@ import kg.borbuev.jobsearch2.model.EducationInfo;
 import kg.borbuev.jobsearch2.model.WorkExperienceInfo;
 import lombok.*;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Data
@@ -19,6 +19,8 @@ import java.util.List;
 @NoArgsConstructor
 public class ResumeDto {
     private Long id;
+
+    private Long categoryId;
 
     @NotBlank(message = "Title is required")
     @Size(max = 100, message = "Title cannot exceed 100 characters")
@@ -38,15 +40,23 @@ public class ResumeDto {
 
     private Boolean isActive;
 
-    @Valid
-    private List<WorkExperienceInfo> experiences;
+    private List<@Valid WorkExperienceInfo> experiences;
+
+    private List<@Valid EducationInfo> educations;
 
     @Valid
-    private List<EducationInfo> educations;
-
-    @Valid
-    @NotEmpty(message = "At least one contact method is required")
     private List<ContactInfo> contacts;
 
-    private LocalDate updatedTime;
+    private LocalDateTime updatedTime;
+
+    private LocalDateTime createdDate;
+
+    public String getUpdatedTimeFormatted() {
+        if (updatedTime == null) {
+            return null;
+        }
+        return updatedTime.format(
+                DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm")
+        );
+    }
 }

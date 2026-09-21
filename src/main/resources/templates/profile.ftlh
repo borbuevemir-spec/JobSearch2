@@ -60,7 +60,11 @@
                             <h5 class="card-title fw-bold text-truncate">${vacancy.title}</h5>
                             <p class="card-text text-muted mt-3 mb-1 small">Дата обновления:</p>
                             <p class="fw-semibold text-secondary small">
-                                ${(vacancy.createdTime?datetime("yyyy-MM-dd'T'HH:mm:ss"))?string("dd.MM.yyyy HH:mm")!"—"}
+                                <#if vacancy.updatedTime??>
+                                    ${vacancy.updatedTimeFormatted}
+                                <#else>
+                                    —
+                                </#if>
                             </p>
                         </div>
                         <div class="card-footer bg-white border-0 d-flex gap-2 pb-3">
@@ -88,7 +92,13 @@
                         <div class="card-body">
                             <h5 class="card-title fw-bold text-truncate">${resume.title}</h5>
                             <p class="card-text text-muted mt-3 mb-1 small">Дата обновления:</p>
-                            <p class="fw-semibold text-secondary small">${resume.updatedTime!"—"}</p>
+                            <p class="fw-semibold text-secondary small">
+                                <#if resume.updatedTime??>
+                                    ${resume.updatedTimeFormatted}
+                                <#else>
+                                    —
+                                </#if>
+                            </p>
                         </div>
                         <div class="card-footer bg-white border-0 d-flex gap-2 pb-3">
                             <form action="/resumes/${resume.id}/refresh" method="POST" class="w-50">

@@ -1,5 +1,6 @@
 package kg.borbuev.jobsearch2.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import kg.borbuev.jobsearch2.dto.ResumeDto;
 import kg.borbuev.jobsearch2.dto.UserDto;
@@ -7,6 +8,7 @@ import kg.borbuev.jobsearch2.service.ResumeService;
 import kg.borbuev.jobsearch2.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -21,24 +23,36 @@ public class ResumeViewController {
     private final UserService userService;
 
     @GetMapping("/create")
-    public String showCreateForm(Model model) {
+    public String showCreateForm(Model model, HttpServletRequest request) {
         model.addAttribute("resumeDto", new ResumeDto());
+
+        CsrfToken csrfToken = (CsrfToken) request.getAttribute(CsrfToken.class.getName());
+        if (csrfToken != null) {
+            model.addAttribute("_csrf", csrfToken);
+        }
+
         return "resume_create";
     }
 
     @PostMapping("/create")
     public String handleCreateResume(@Valid @ModelAttribute("resumeDto") ResumeDto resumeDto,
                                      BindingResult bindingResult,
-                                     @RequestParam("categoryId") Long categoryId,
-                                     Authentication authentication) {
+                                     Authentication authentication,
+                                     Model model,
+                                     HttpServletRequest request) {
+
         if (bindingResult.hasErrors()) {
+            CsrfToken csrfToken = (CsrfToken) request.getAttribute(CsrfToken.class.getName());
+            if (csrfToken != null) {
+                model.addAttribute("_csrf", csrfToken);
+            }
             return "resume_create";
         }
 
         String currentEmail = authentication.getName();
         UserDto currentUser = userService.getByEmail(currentEmail);
 
-        resumeService.createResume(categoryId, currentUser.getId(), resumeDto);
+        resumeService.createResume(resumeDto.getCategoryId(), currentUser.getId(), resumeDto);
         return "redirect:/profile";
     }
 

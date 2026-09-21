@@ -141,7 +141,11 @@
                 <h1>Редактирование резюме</h1>
                 <p>Внесите изменения в поля ниже для обновления информации</p>
             </div>
-            <form action="/resumes/${resumeDto.id}/edit" method="POST">
+            <form action="" method="POST">
+                <#if _csrf??>
+                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+                </#if>
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                 <div class="form-group">
                     <label for="title">Желаемая должность</label>
                     <@spring.formInput "resumeDto.title" 'placeholder="Желаемая должность" required' />
