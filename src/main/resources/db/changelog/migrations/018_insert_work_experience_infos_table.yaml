@@ -8,17 +8,28 @@ databaseChangeLog:
             columns:
               - column:
                   name: resume_id
-                  valueComputed: "(select id from resumes where title = 'Junior Java developer' 
-                  and applicant_id = (select id from users where email = 'alex@gmail.com'))"
+                  valueComputed: "(select id from resumes where title = 'Junior Java Разработчик' and applicant_id = (select id from users where email = 'azamat@mail.ru'))"
+              - column: { name: years, valueNumeric: '1' }
+              - column: { name: company_name, value: 'Codify Lab' }
+              - column: { name: position, value: 'Java Developer Trainee' }
+              - column: { name: responsibilities, value: 'Разработка серверной части приложений на Spring Boot, написание SQL скриптов, участие в командных код-ревью.' }
+        - insert:
+            tableName: work_experience_infos
+            columns:
               - column:
-                  name: years
-                  valueNumeric: '2'
+                  name: resume_id
+                  valueComputed: "(select id from resumes where title = 'Системный аналитик' and applicant_id = (select id from users where email = 'aiperi@mail.ru'))"
+              - column: { name: years, valueNumeric: '2' }
+              - column: { name: company_name, value: 'Geeks Studio' }
+              - column: { name: position, value: 'Junior System Analyst' }
+              - column: { name: responsibilities, value: 'Сбор требований от заказчиков, моделирование бизнес-процессов в нотации BPMN, проектирование структур баз данных.' }
+        - insert:
+            tableName: work_experience_infos
+            columns:
               - column:
-                  name: company_name
-                  value: 'IT-World'
-              - column:
-                  name: position
-                  value: 'Intern Java developer'
-              - column:
-                  name: responsibilities
-                  value: 'Developing server-side applications using Spring Boot, writing SQL scripts'
+                  name: resume_id
+                  valueComputed: "(select id from resumes where title = 'Сетевой инженер CCNA' and applicant_id = (select id from users where email = 'bakyt@mail.ru'))"
+              - column: { name: years, valueNumeric: '3' }
+              - column: { name: company_name, value: 'Нэо Телеком' }
+              - column: { name: position, value: 'Сетевой инженер' }
+              - column: { name: responsibilities, value: 'Настройка и поддержка корпоративного сетевого оборудования Cisco/Huawei, мониторинг сетевого трафика и устранение аварий.' }

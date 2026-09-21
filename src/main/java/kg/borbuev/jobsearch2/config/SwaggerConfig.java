@@ -12,4 +12,5 @@ public class SwaggerConfig {
     public OpenAPI customOpenApi() {
         return new OpenAPI().info(new Info().title("JobSearch").version("0.0.1_SNAPSHOT"));
     }
+
 }

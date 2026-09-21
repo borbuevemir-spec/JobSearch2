@@ -7,9 +7,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class MainController {
 
-    @GetMapping
-    public String index(Model model) {
-        model.addAttribute("world", "world");
-        return "profile";
+    @GetMapping("/")
+    public String showIndexPage(Model model) {
+        return "index";
     }
+
 }

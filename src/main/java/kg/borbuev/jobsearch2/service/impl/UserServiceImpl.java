@@ -54,6 +54,7 @@ public class UserServiceImpl implements UserService {
         user.setAccountType(userDto.getAccountType());
         user.setAvatar(userDto.getAvatarUrl());
         user.setIsEnabled(Boolean.TRUE);
+        user.setAge(userDto.getAge());
 
         switch (userDto.getAccountType()) {
             case EMPLOYER -> user.setRoleId(3L);

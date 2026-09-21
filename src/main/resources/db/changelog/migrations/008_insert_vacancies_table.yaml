@@ -6,78 +6,225 @@ databaseChangeLog:
         - insert:
             tableName: vacancies
             columns:
-              - column:
-                  name: category_id
-                  valueComputed: "(select id from categories where name = 'Java development')"
-              - column:
-                  name: author_id
-                  valueComputed: "(select id from users where email = 'mary@gmail.com')"
-              - column:
-                  name: title
-                  value: 'Java developer position'
-              - column:
-                  name: description
-                  value: 'We are looking for a Junior Java developer'
-              - column:
-                  name: city
-                  value: 'Bishkek'
-              - column:
-                  name: salary_from
-                  valueNumeric: '50000'
-              - column:
-                  name: salary_to
-                  valueNumeric: '70000'
-              - column:
-                  name: exp_from
-                  valueNumeric: '1'
-              - column:
-                  name: exp_to
-                  valueNumeric: '3'
-              - column:
-                  name: is_active
-                  valueBoolean: 'true'
-              - column:
-                  name: created_time
-                  valueComputed: "NOW()"
-              - column:
-                  name: updated_time
-                  valueComputed: "NOW()"
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Java development')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'hr@yandex.ru')" }
+              - column: { name: title, value: 'Middle Java Разработчик' }
+              - column: { name: description, value: 'Ищем инженера в команду Яндекс Поиска. Опыт работы со Spring Boot, Сoncurrency, написания интеграционных тестов.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '120000' }
+              - column: { name: salary_to, valueNumeric: '180000' }
+              - column: { name: exp_from, valueNumeric: '2' }
+              - column: { name: exp_to, valueNumeric: '4' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
         - insert:
             tableName: vacancies
             columns:
-              - column:
-                  name: category_id
-                  valueComputed: "(select id from categories where name = 'Project management')"
-              - column:
-                  name: author_id
-                  valueComputed: "(select id from users where email = 'mary@gmail.com')"
-              - column:
-                  name: title
-                  value: 'Project manager position'
-              - column:
-                  name: description
-                  value: 'We are looking for a Middle Project manager'
-              - column:
-                  name: city
-                  value: 'Bishkek'
-              - column:
-                  name: salary_from
-                  valueNumeric: '70000'
-              - column:
-                  name: salary_to
-                  valueNumeric: '90000'
-              - column:
-                  name: exp_from
-                  valueNumeric: '3'
-              - column:
-                  name: exp_to
-                  valueNumeric: '5'
-              - column:
-                  name: is_active
-                  valueBoolean: 'true'
-              - column:
-                  name: created_time
-                  valueComputed: "NOW()"
-              - column:
-                  name: updated_time
-                  valueComputed: "NOW()"
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Project management')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'job@optima.kg')" }
+              - column: { name: title, value: 'IT Project Manager' }
+              - column: { name: description, value: 'Управление проектами внедрения нового интернет-банкинга Оптима Банка. Опыт ведения Scrum/Kanban команд.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '70000' }
+              - column: { name: salary_to, valueNumeric: '110000' }
+              - column: { name: exp_from, valueNumeric: '2' }
+              - column: { name: exp_to, valueNumeric: '5' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Java development')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'hr@mega.kg')" }
+              - column: { name: title, value: 'Backend Java Engineer (Billing)' }
+              - column: { name: description, value: 'Разработка высоконагруженных сервисов ядра сети Мегаком. Оптимизация тяжелых SQL запросов, Postgres, Kafka.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '90000' }
+              - column: { name: salary_to, valueNumeric: '140000' }
+              - column: { name: exp_from, valueNumeric: '3' }
+              - column: { name: exp_to, valueNumeric: '5' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Project management')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'career@oshka.kg')" }
+              - column: { name: title, value: 'Менеджер проектов / Скрам-мастер' }
+              - column: { name: description, value: 'Фасилитация встреч, устранение препятствий в работе кросс-функциональных команд разработки О! Мобайл.' }
+              - column: { name: city, value: 'Osh' }
+              - column: { name: salary_from, valueNumeric: '60000' }
+              - column: { name: salary_to, valueNumeric: '90000' }
+              - column: { name: exp_from, valueNumeric: '1' }
+              - column: { name: exp_to, valueNumeric: '3' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Java development')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'hr@beeline.kg')" }
+              - column: { name: title, value: 'Junior Java Developer' }
+              - column: { name: description, value: 'Развитие внутренних микросервисов Билайн. Работа со стеком Java 17, Spring Boot, JUnit, Docker, REST.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '40000' }
+              - column: { name: salary_to, valueNumeric: '60000' }
+              - column: { name: exp_from, valueNumeric: '0' }
+              - column: { name: exp_to, valueNumeric: '1' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Project management')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'info@codify.kg')" }
+              - column: { name: title, value: 'Project Manager (EdTech)' }
+              - column: { name: description, value: 'Запуск и контроль образовательных программ ИТ-академии Codify. Взаимодействие с менторами и студентами.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '50000' }
+              - column: { name: salary_to, valueNumeric: '75000' }
+              - column: { name: exp_from, valueNumeric: '1' }
+              - column: { name: exp_to, valueNumeric: '2' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Java development')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'hr@geeks.kg')" }
+              - column: { name: title, value: 'Преподаватель курса Java' }
+              - column: { name: description, value: 'Проведение лекций и практических занятий по Java разработке для студентов академии Geeks. Вечерний график.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '45000' }
+              - column: { name: salary_to, valueNumeric: '80000' }
+              - column: { name: exp_from, valueNumeric: '2' }
+              - column: { name: exp_to, valueNumeric: '5' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Project management')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'hr@bakai.kg')" }
+              - column: { name: title, value: 'Руководитель проектов проектного офиса PMO' }
+              - column: { name: description, value: 'Управление портфелем проектов Бакай Банка. Контроль бюджетов, сроков, управление рисками и ресурсами.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '90000' }
+              - column: { name: salary_to, valueNumeric: '150000' }
+              - column: { name: exp_from, valueNumeric: '3' }
+              - column: { name: exp_to, valueNumeric: '6' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Java development')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'job@demir.kg')" }
+              - column: { name: title, value: 'Senior Java Developer (FinTech)' }
+              - column: { name: description, value: 'Разработка ядра распределенной платежной системы Демир Банка. Стек: Java 21, Spring Cloud, PostgreSQL, Kafka.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '150000' }
+              - column: { name: salary_to, valueNumeric: '250000' }
+              - column: { name: exp_from, valueNumeric: '5' }
+              - column: { name: exp_to, valueNumeric: '8' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Project management')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'hr@kloop.kg')" }
+              - column: { name: title, value: 'Менеджер медиа-проектов' }
+              - column: { name: description, value: 'Координация работы команды журналистов и видеографов Kloop. Контроль дедлайнов, управление бюджетами грантов.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '40000' }
+              - column: { name: salary_to, valueNumeric: '60000' }
+              - column: { name: exp_from, valueNumeric: '1' }
+              - column: { name: exp_to, valueNumeric: '3' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Java development')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'hr@svetofor.kg')" }
+              - column: { name: title, value: 'Java Software Engineer' }
+              - column: { name: description, value: 'Развитие бэкенда торговой платформы Светофор. Интеграция с внутренними ERP-системами, REST API, Redis.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '65000' }
+              - column: { name: salary_to, valueNumeric: '110000' }
+              - column: { name: exp_from, valueNumeric: '1' }
+              - column: { name: exp_to, valueNumeric: '3' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Project management')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'hr@dodo.kg')" }
+              - column: { name: title, value: 'Управляющий пиццерией (Project Manager)' }
+              - column: { name: description, value: 'Управление операционной деятельностью ресторана Dodo Pizza. Оптимизация бизнес-процессов, контроль качества.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '45000' }
+              - column: { name: salary_to, valueNumeric: '70000' }
+              - column: { name: exp_from, valueNumeric: '2' }
+              - column: { name: exp_to, valueNumeric: '4' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Java development')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'rockstars@maddevs.io')" }
+              - column: { name: title, value: 'Strong Middle Java Developer' }
+              - column: { name: description, value: 'Участие в зарубежных аутсорс-проектах MadDevs. Написание отказоустойчивого кода, AWS, Docker, Spring Boot.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '140000' }
+              - column: { name: salary_to, valueNumeric: '220000' }
+              - column: { name: exp_from, valueNumeric: '3' }
+              - column: { name: exp_to, valueNumeric: '6' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Project management')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'hr@nur.kg')" }
+              - column: { name: title, value: 'Project Manager (Мобильные сервисы)' }
+              - column: { name: description, value: 'Ведение проектов по запуску новых VAS-услуг и мобильных фич для абонентов О! (Нур Телеком).' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '75000' }
+              - column: { name: salary_to, valueNumeric: '120000' }
+              - column: { name: exp_from, valueNumeric: '2' }
+              - column: { name: exp_to, valueNumeric: '4' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }
+        - insert:
+            tableName: vacancies
+            columns:
+              - column: { name: category_id, valueComputed: "(select id from categories where name = 'Java development')" }
+              - column: { name: author_id, valueComputed: "(select id from users where email = 'hr@itroom.kg')" }
+              - column: { name: title, value: 'Junior Backend Developer (Java)' }
+              - column: { name: description, value: 'Разработка серверных компонентов коммерческих приложений в Айти Рум под руководством Тимлида. Стек: Java 17, Spring.' }
+              - column: { name: city, value: 'Bishkek' }
+              - column: { name: salary_from, valueNumeric: '35000' }
+              - column: { name: salary_to, valueNumeric: '55000' }
+              - column: { name: exp_from, valueNumeric: '0' }
+              - column: { name: exp_to, valueNumeric: '1' }
+              - column: { name: is_active, valueBoolean: 'true' }
+              - column: { name: created_time, valueComputed: 'NOW()' }
+              - column: { name: updated_time, valueComputed: 'NOW()' }

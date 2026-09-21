@@ -8,20 +8,31 @@ databaseChangeLog:
             columns:
               - column:
                   name: resume_id
-                  valueComputed: "(select id from resumes where title = 'Junior Java developer' 
-                  and applicant_id = (select id from users where email = 'alex@gmail.com'))"
+                  valueComputed: "(select id from resumes where title = 'Junior Java Разработчик' and applicant_id = (select id from users where email = 'azamat@mail.ru'))"
+              - column: { name: institution, value: 'КГТУ им. И. Раззакова' }
+              - column: { name: program, value: 'Программная инженерия' }
+              - column: { name: degree, value: 'Бакалавр' }
+              - column: { name: start_date, value: '2020-09-01' }
+              - column: { name: end_date, value: '2024-06-30' }
+        - insert:
+            tableName: education_infos
+            columns:
               - column:
-                  name: institution
-                  value: 'Kyrgyz State Technical University'
+                  name: resume_id
+                  valueComputed: "(select id from resumes where title = 'Системный аналитик' and applicant_id = (select id from users where email = 'aiperi@mail.ru'))"
+              - column: { name: institution, value: 'КРСУ им. Б. Ельцина' }
+              - column: { name: program, value: 'Бизнес-информатика' }
+              - column: { name: degree, value: 'Бакалавр' }
+              - column: { name: start_date, value: '2019-09-01' }
+              - column: { name: end_date, value: '2023-06-30' }
+        - insert:
+            tableName: education_infos
+            columns:
               - column:
-                  name: program
-                  value: 'Computer science'
-              - column:
-                  name: degree
-                  value: 'Bachelor'
-              - column:
-                  name: start_date
-                  valueDate: '2020-09-01'
-              - column:
-                  name: end_date
-                  valueDate: '2025-06-30'
+                  name: resume_id
+                  valueComputed: "(select id from resumes where title = 'Сетевой инженер CCNA' and applicant_id = (select id from users where email = 'bakyt@mail.ru'))"
+              - column: { name: institution, value: 'Международный Университет Кыргызстана' }
+              - column: { name: program, value: 'Компьютерные сети и телекоммуникации' }
+              - column: { name: degree, value: 'Магистр' }
+              - column: { name: start_date, value: '2018-09-01' }
+              - column: { name: end_date, value: '2022-06-30' }

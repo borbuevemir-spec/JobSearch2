@@ -1,3 +1,4 @@
+<#import '/spring.ftl' as spring>
 <#macro layout>
 <!doctype html>
 <html lang="en">
@@ -18,25 +19,49 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                        <a class="nav-link" href="/">Главная</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Features</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Pricing</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-                    </li>
+                    <#if RequestParameters?? && session?? && _csrf??>
+                    </#if>
+                    <#if SecurityContextHolder?? && SecurityContextHolder.context.authentication??>
+                        <#assign auth = SecurityContextHolder.context.authentication>
+                        <#if auth.authorities?seq_contains("ROLE_EMPLOYER")>
+                            <li class="nav-item">
+                                <a class="nav-link fw-semibold text-warning" href="/resumes/list">🔍 Найти сотрудников (Резюме)</a>
+                            </li>
+                        </#if>
+                        <#if auth.authorities?seq_contains("ROLE_APPLICANT")>
+                            <li class="nav-item">
+                                <a class="nav-link fw-semibold text-info" href="/vacancies/list">💼 Найти работу (Вакансии)</a>
+                            </li>
+                        </#if>
+                    <#else>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/vacancies/list">Вакансии</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/resumes/list">Резюме</a>
+                        </li>
+                    </#if>
                 </ul>
+                <div class="d-flex gap-2">
+                    <#if user?? || vacancies?? || resumes??>
+                        <a href="/profile" class="btn btn-outline-light btn-sm">Личный кабинет</a>
+                        <form action="/auth/logout" method="post" class="m-0">
+                            <button type="submit" class="btn btn-danger btn-sm">Выйти</button>
+                        </form>
+                    <#else>
+                        <a href="/auth/login" class="btn btn-outline-light btn-sm">Войти</a>
+                        <a href="/auth/register" class="btn btn-primary btn-sm">Регистрация</a>
+                    </#if>
+                </div>
             </div>
         </div>
     </nav>
     <div class="container">
-        <#nested >
+        <#nested spring>
     </div>
 </body>
 </html>

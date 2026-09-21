@@ -6,54 +6,330 @@ databaseChangeLog:
         - insert:
             tableName: users
             columns:
-              - column:
-                  name: name
-                  value: 'Alex'
-              - column:
-                  name: surname
-                  value: 'Doe'
-              - column:
-                  name: age
-                  valueNumeric: '25'
-              - column:
-                  name: email
-                  value: 'alex@gmail.com'
-              - column:
-                  name: password
-                  value: '\$2a\$10\$t3Xh.g98Ssc62P7UvE8tIex2HlyF8YpXj0l8VlbyY3B4tIid86D7e'
-              - column:
-                  name: phone_number
-                  value: '+996555111222'
-              - column:
-                  name: avatar
-                  value: 'avatar.png'
-              - column:
-                  name: account_type
-                  value: 'APPLICANT'
+              - column: { name: name, value: 'Азамат' }
+              - column: { name: surname, value: 'Исаев' }
+              - column: { name: age, valueNumeric: '23' }
+              - column: { name: email, value: 'azamat@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700111222' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
         - insert:
             tableName: users
             columns:
-              - column:
-                  name: name
-                  value: 'Mary'
-              - column:
-                  name: surname
-                  value: 'Rig'
-              - column:
-                  name: age
-                  valueNumeric: '28'
-              - column:
-                  name: email
-                  value: 'mary@gmail.com'
-              - column:
-                  name: password
-                  value: '$2a$10$U6UomZlywU8m63C7mOaYnOxUv3kX15I6x74g6K/ZlFwreG5q0vFay'
-              - column:
-                  name: phone_number
-                  value: '+996555333444'
-              - column:
-                  name: avatar
-                  value: 'avatar.png'
-              - column:
-                  name: account_type
-                  value: 'EMPLOYER'
+              - column: { name: name, value: 'Айпери' }
+              - column: { name: surname, value: 'Маратова' }
+              - column: { name: age, valueNumeric: '21' }
+              - column: { name: email, value: 'aiperi@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700222333' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Бакыт' }
+              - column: { name: surname, value: 'Нурланов' }
+              - column: { name: age, valueNumeric: '26' }
+              - column: { name: email, value: 'bakyt@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700333444' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Гульназ' }
+              - column: { name: surname, value: 'Алиева' }
+              - column: { name: age, valueNumeric: '24' }
+              - column: { name: email, value: 'gulnaz@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700444555' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Данияр' }
+              - column: { name: surname, value: 'Осмонов' }
+              - column: { name: age, valueNumeric: '29' }
+              - column: { name: email, value: 'daniyar@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700555666' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Елена' }
+              - column: { name: surname, value: 'Попова' }
+              - column: { name: age, valueNumeric: '22' }
+              - column: { name: email, value: 'elena@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700666777' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Илим' }
+              - column: { name: surname, value: 'Токтосунов' }
+              - column: { name: age, valueNumeric: '31' }
+              - column: { name: email, value: 'ilim@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700777888' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Каныкей' }
+              - column: { name: surname, value: 'Жумабаева' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'kanykei@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700888999' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Мирлан' }
+              - column: { name: surname, value: 'Касымов' }
+              - column: { name: age, valueNumeric: '27' }
+              - column: { name: email, value: 'mirlan@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700999000' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Нурбек' }
+              - column: { name: surname, value: 'Асанов' }
+              - column: { name: age, valueNumeric: '35' }
+              - column: { name: email, value: 'nurbek@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700123456' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Ольга' }
+              - column: { name: surname, value: 'Смирнова' }
+              - column: { name: age, valueNumeric: '28' }
+              - column: { name: email, value: 'olga@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700654321' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Руслан' }
+              - column: { name: surname, value: 'Беков' }
+              - column: { name: age, valueNumeric: '23' }
+              - column: { name: email, value: 'ruslan@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700987654' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Султан' }
+              - column: { name: surname, value: 'Ахметов' }
+              - column: { name: age, valueNumeric: '30' }
+              - column: { name: email, value: 'sultan@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700456123' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Талай' }
+              - column: { name: surname, value: 'Саматов' }
+              - column: { name: age, valueNumeric: '24' }
+              - column: { name: email, value: 'talay@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700789456' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Улан' }
+              - column: { name: surname, value: 'Кадыров' }
+              - column: { name: age, valueNumeric: '33' }
+              - column: { name: email, value: 'ulan@mail.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996700321654' }
+              - column: { name: avatar, value: 'dicebear.com' }
+              - column: { name: account_type, value: 'APPLICANT' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Яндекс' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'hr@yandex.ru' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555111111' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Оптима Банк' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'job@optima.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555222222' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Мегаком' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'hr@mega.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555333333' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'О! Мобайл' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'career@oshka.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555444444' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Beeline' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'hr@beeline.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555555555' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Codify' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'info@codify.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555666666' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Geeks' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'hr@geeks.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555777777' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Бакай Банк' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'hr@bakai.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555888888' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Демир Банк' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'job@demir.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555999999' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Kloop' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'hr@kloop.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555000111' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Светофор' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'hr@svetofor.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555000222' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Dodo Pizza' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'hr@dodo.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555000333' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'MadDevs' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'rockstars@maddevs.io' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555000444' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Нур Телеком' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'hr@nur.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555000555' }
+              - column: { name: avatar, value: 'https://dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: name, value: 'Айти Рум' }
+              - column: { name: surname, value: 'Company' }
+              - column: { name: age, valueNumeric: '25' }
+              - column: { name: email, value: 'hr@itroom.kg' }
+              - column: { name: password, value: '$2a$10$1jXHtSfOkIvpnGBXY1XlGuHQ50L/aMZSKOHXMD54Vn..ss2M4IOK2' }
+              - column: { name: phone_number, value: '+996555000666' }
+              - column: { name: avatar, value: 'dicebear.com' }
+              - column: { name: account_type, value: 'EMPLOYER' }
