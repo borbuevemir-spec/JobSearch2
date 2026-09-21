@@ -13,6 +13,7 @@ import kg.borbuev.jobsearch2.service.VacancyService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -95,6 +96,7 @@ public class VacancyServiceImpl implements VacancyService {
         vacancy.setSalaryTo(vacancyDto.getSalaryTo());
         vacancy.setExpFrom(vacancyDto.getExpFrom());
         vacancy.setExpTo(vacancyDto.getExpTo());
+        vacancy.setUpdatedTime(LocalDateTime.now());
 
         vacancyDao.update(vacancy);
 
@@ -119,6 +121,7 @@ public class VacancyServiceImpl implements VacancyService {
                 .expTo(vacancy.getExpTo())
                 .isActive(vacancy.getIsActive())
                 .experience(formatExperience(vacancy.getExpFrom(), vacancy.getExpTo()))
+                .createdTime(vacancy.getUpdatedTime() != null ? vacancy.getUpdatedTime().toString() : "—")
                 .build();
     }
 
