@@ -7,6 +7,7 @@ import kg.borbuev.jobsearch2.dto.UserDto;
 import kg.borbuev.jobsearch2.service.ResumeService;
 import kg.borbuev.jobsearch2.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.stereotype.Controller;
@@ -84,8 +85,20 @@ public class ResumeViewController {
     }
 
     @GetMapping("/list")
-    public String showResumesList(Model model) {
-        model.addAttribute("resumes", resumeService.getResumesList());
+    public String showResumesList(
+            Model model,
+            @RequestParam(value = "page", defaultValue = "0") int page,
+            @RequestParam(value = "size", defaultValue = "10") int size,
+            @RequestParam(value = "sortBy", defaultValue = "updatedTime") String sortBy) {
+
+        Page<ResumeDto> resumePage =
+                resumeService.getResumesList(page, size, sortBy);
+
+        model.addAttribute("resumes", resumePage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", resumePage.getTotalPages());
+        model.addAttribute("sortBy", sortBy);
+
         return "resumes_list";
     }
 }

@@ -13,9 +13,14 @@ import kg.borbuev.jobsearch2.repository.ResumeRepository;
 import kg.borbuev.jobsearch2.repository.UserRepository;
 import kg.borbuev.jobsearch2.service.ResumeService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Service
@@ -27,10 +32,16 @@ public class ResumeServiceImpl implements ResumeService {
     private final CategoryRepository categoryRepository;
 
     @Override
-    public List<ResumeDto> getResumesList() {
-        return resumeRepository.findAll().stream()
-                .map(this::mapToDto)
-                .toList();
+    public Page<ResumeDto> getResumesList(int page, int size, String sortBy) {
+        Sort sort;
+        if ("salaryFrom".equals(sortBy)) {
+            sort = Sort.by("salaryFrom").ascending();
+        } else {
+            sort = Sort.by("updatedTime").descending();
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+        return resumeRepository.findAll(pageable).map(this::mapToDto);
     }
 
     @Override
@@ -42,17 +53,16 @@ public class ResumeServiceImpl implements ResumeService {
     @Override
     public List<ResumeDto> getByCategory(Long categoryId) {
         Category category = categoryRepository.getReferenceById(categoryId);
-        return resumeRepository.findByCategory(category).stream()
+        return resumeRepository.findByCategory(category, Pageable.unpaged()).stream()
                 .map(this::mapToDto)
                 .toList();
     }
 
     @Override
-    public List<ResumeDto> getByApplicant(Long applicantId) {
+    public Page<ResumeDto> getByApplicant(Long applicantId, int page, int size) {
         User applicant = userRepository.getReferenceById(applicantId);
-        return resumeRepository.findByApplicant(applicant).stream()
-                .map(this::mapToDto)
-                .toList();
+        Pageable pageable = PageRequest.of(page, size, Sort.by("updatedTime").descending());
+        return resumeRepository.findByApplicant(applicant, pageable).map(this::mapToDto);
     }
 
     @Override
@@ -122,6 +132,12 @@ public class ResumeServiceImpl implements ResumeService {
     }
 
     private ResumeDto mapToDto(Resume resume) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+
+        String formattedDate = resume.getUpdatedTime() != null
+                ? resume.getUpdatedTime().format(formatter)
+                : "—";
+
         return ResumeDto.builder()
                 .id(resume.getId())
                 .title(resume.getTitle())
@@ -134,6 +150,7 @@ public class ResumeServiceImpl implements ResumeService {
                 .educations(resume.getEducations())
                 .contacts(resume.getContacts() != null ? resume.getContacts() : List.of())
                 .updatedTime(resume.getUpdatedTime())
+                .updatedTimeFormatted(formattedDate)
                 .build();
     }
 

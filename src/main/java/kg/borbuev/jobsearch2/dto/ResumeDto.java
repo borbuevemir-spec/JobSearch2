@@ -10,7 +10,6 @@ import kg.borbuev.jobsearch2.model.WorkExperienceInfo;
 import lombok.*;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Data
@@ -51,12 +50,5 @@ public class ResumeDto {
 
     private LocalDateTime createdDate;
 
-    public String getUpdatedTimeFormatted() {
-        if (updatedTime == null) {
-            return null;
-        }
-        return updatedTime.format(
-                DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm")
-        );
-    }
+    private String updatedTimeFormatted;
 }
