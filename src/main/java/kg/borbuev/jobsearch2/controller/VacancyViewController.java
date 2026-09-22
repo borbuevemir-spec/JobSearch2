@@ -6,6 +6,7 @@ import kg.borbuev.jobsearch2.dto.VacancyDto;
 import kg.borbuev.jobsearch2.service.UserService;
 import kg.borbuev.jobsearch2.service.VacancyService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -72,8 +73,20 @@ public class VacancyViewController {
     }
 
     @GetMapping("/list")
-    public String showVacanciesList(Model model) {
-        model.addAttribute("vacancies", vacancyService.getActiveVacancies());
+    public String showVacanciesList(
+            Model model,
+            @RequestParam(value = "page", defaultValue = "0") int page,
+            @RequestParam(value = "size", defaultValue = "10") int size,
+            @RequestParam(value = "sortBy", defaultValue = "publishedDate") String sortBy) {
+
+        Page<VacancyDto> vacancyPage =
+                vacancyService.getActiveVacancies(page, size, sortBy);
+
+        model.addAttribute("vacancies", vacancyPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", vacancyPage.getTotalPages());
+        model.addAttribute("sortBy", sortBy);
+
         return "vacancies_list";
     }
 

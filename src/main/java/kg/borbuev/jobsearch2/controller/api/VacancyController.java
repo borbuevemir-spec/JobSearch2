@@ -5,6 +5,7 @@ import kg.borbuev.jobsearch2.dto.VacancyDto;
 import kg.borbuev.jobsearch2.service.ResponseService;
 import kg.borbuev.jobsearch2.service.VacancyService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -22,13 +23,16 @@ public class VacancyController {
     private final ResponseService responseService;
 
     @PostMapping
-    public ResponseEntity<VacancyDto> create(@RequestParam Long categoryId, @RequestParam Long authorId, @Valid @RequestBody VacancyDto vacancyDto) {
+    public ResponseEntity<VacancyDto> create(@RequestParam Long categoryId,
+                                             @RequestParam Long authorId,
+                                             @Valid @RequestBody VacancyDto vacancyDto) {
         VacancyDto createdVacancy = vacancyService.createVacancy(categoryId, authorId, vacancyDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdVacancy);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<VacancyDto> edit(@PathVariable Long id, @Valid @RequestBody VacancyDto vacancyDto) {
+    public ResponseEntity<VacancyDto> edit(@PathVariable Long id,
+                                           @Valid @RequestBody VacancyDto vacancyDto) {
         return ResponseEntity.ok(vacancyService.editVacancy(id, vacancyDto));
     }
 
@@ -44,8 +48,15 @@ public class VacancyController {
     }
 
     @GetMapping("/active")
-    public ResponseEntity<List<VacancyDto>> getActiveVacancies() {
-        return ResponseEntity.ok((vacancyService.getActiveVacancies()));
+    public ResponseEntity<Page<VacancyDto>> getActiveVacancies(
+            @RequestParam(value = "page", defaultValue = "0") int page,
+            @RequestParam(value = "size", defaultValue = "10") int size,
+            @RequestParam(value = "sortBy", defaultValue = "updatedTime") String sortBy) {
+
+        Page<VacancyDto> activeVacancies =
+                vacancyService.getActiveVacancies(page, size, sortBy);
+
+        return ResponseEntity.ok(activeVacancies);
     }
 
     @GetMapping("/category/{id}")

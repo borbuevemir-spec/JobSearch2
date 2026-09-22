@@ -1,6 +1,7 @@
 package kg.borbuev.jobsearch2.service;
 
 import kg.borbuev.jobsearch2.dto.VacancyDto;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 
@@ -14,13 +15,14 @@ public interface VacancyService {
 
     List<VacancyDto> getVacanciesList();
 
-    List<VacancyDto> getActiveVacancies();
-
     VacancyDto getById(Long id);
 
     List<VacancyDto> getByCategory(Long categoryId);
 
-    List<VacancyDto> getByAuthorId(Long authorId);
-
     String formatExperience(Integer from, Integer to);
+
+    Page<VacancyDto> getActiveVacancies(int page, int size, String sortBy);
+
+    Page<VacancyDto> getByAuthorId(Long authorId, int page, int size);
+
 }

@@ -3,29 +3,51 @@ package kg.borbuev.jobsearch2.repository;
 import kg.borbuev.jobsearch2.model.Category;
 import kg.borbuev.jobsearch2.model.User;
 import kg.borbuev.jobsearch2.model.Vacancy;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
-
 @Repository
 public interface VacancyRepository extends JpaRepository<Vacancy, Long> {
 
-    List<Vacancy> findByIsActiveTrue();
+    Page<Vacancy> findByIsActiveTrue(Pageable pageable);
 
-    List<Vacancy> findByAuthor(User author);
+    Page<Vacancy> findByAuthor(User author, Pageable pageable);
 
-    List<Vacancy> findByCategory(Category category);
+    Page<Vacancy> findByCategory(Category category, Pageable pageable);
 
     @SuppressWarnings("SqlResolve")
     @Query(value = """
-        SELECT v.* FROM vacancies v 
-        JOIN responded_applicants ra ON v.id = ra.vacancy_id 
-        JOIN resumes r ON ra.resume_id = r.id 
+        SELECT v.* FROM vacancies v\s
+        JOIN responded_applicants ra ON v.id = ra.vacancy_id\s
+        JOIN resumes r ON ra.resume_id = r.id\s
         WHERE r.applicant_id = :userId
-        """, nativeQuery = true)
-    List<Vacancy> findRespondedByUserId(@Param("userId") Long userId);
+       \s""",
+            countQuery = """
+        SELECT count(*) FROM vacancies v\s
+        JOIN responded_applicants ra ON v.id = ra.vacancy_id\s
+        JOIN resumes r ON ra.resume_id = r.id\s
+        WHERE r.applicant_id = :userId
+       \s""",
+            nativeQuery = true)
+    Page<Vacancy> findRespondedByUserId(@Param("userId") Long userId, Pageable pageable);
+
+    @SuppressWarnings("SqlResolve")
+    @Query(value = """
+        SELECT v.* FROM vacancies v\s
+        LEFT JOIN responded_applicants ra ON v.id = ra.vacancy_id\s
+        WHERE v.is_active = true\s
+        GROUP BY v.id\s
+        ORDER BY COUNT(ra.resume_id) DESC
+       \s""",
+            countQuery = """
+        SELECT COUNT(*) FROM vacancies v\s
+        WHERE v.is_active = true
+       \s""",
+            nativeQuery = true)
+    Page<Vacancy> findByIsActiveTrueOrderByResponsesCountDesc(Pageable pageable);
 
 }
