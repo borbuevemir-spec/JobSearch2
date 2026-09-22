@@ -9,7 +9,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 @Data
 @Builder
@@ -48,12 +47,5 @@ public class VacancyDto {
 
     private LocalDateTime updatedTime;
 
-    public String getUpdatedTimeFormatted() {
-        if (updatedTime == null) {
-            return null;
-        }
-        return updatedTime.format(
-                DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm")
-        );
-    }
+    private String updatedTimeFormatted;
 }

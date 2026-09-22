@@ -1,6 +1,7 @@
 package kg.borbuev.jobsearch2.service;
 
 import kg.borbuev.jobsearch2.dto.ResumeDto;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 
@@ -12,11 +13,12 @@ public interface ResumeService {
 
     void deleteResume(Long id);
 
-    List<ResumeDto> getResumesList();
-
     ResumeDto getById(Long id);
 
     List<ResumeDto> getByCategory(Long categoryId);
 
-    List<ResumeDto> getByApplicant(Long applicantId);
+    Page<ResumeDto> getResumesList(int page, int size, String sortBy);
+
+    Page<ResumeDto> getByApplicant(Long applicantId, int page, int size);
+
 }

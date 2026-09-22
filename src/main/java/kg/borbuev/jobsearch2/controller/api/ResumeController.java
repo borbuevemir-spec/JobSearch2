@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import kg.borbuev.jobsearch2.dto.ResumeDto;
 import kg.borbuev.jobsearch2.service.ResumeService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -20,13 +21,16 @@ public class ResumeController {
     private final ResumeService resumeService;
 
     @PostMapping
-    public ResponseEntity<ResumeDto> create(@RequestParam Long categoryId, @RequestParam Long applicantId, @Valid @RequestBody ResumeDto resumeDto) {
+    public ResponseEntity<ResumeDto> create(@RequestParam Long categoryId,
+                                            @RequestParam Long applicantId,
+                                            @Valid @RequestBody ResumeDto resumeDto) {
         ResumeDto createdResume = resumeService.createResume(categoryId, applicantId, resumeDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdResume);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ResumeDto> edit(@PathVariable Long id, @Valid @RequestBody ResumeDto resumeDto) {
+    public ResponseEntity<ResumeDto> edit(@PathVariable Long id,
+                                          @Valid @RequestBody ResumeDto resumeDto) {
         return ResponseEntity.ok(resumeService.editResume(id, resumeDto));
     }
 
@@ -37,8 +41,15 @@ public class ResumeController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ResumeDto>> getAll() {
-        return ResponseEntity.ok(resumeService.getResumesList());
+    public ResponseEntity<Page<ResumeDto>> getAll(
+            @RequestParam(value = "page", defaultValue = "0") int page,
+            @RequestParam(value = "size", defaultValue = "10") int size,
+            @RequestParam(value = "sortBy", defaultValue = "updatedTime") String sortBy) {
+
+        Page<ResumeDto> resumesPage =
+                resumeService.getResumesList(page, size, sortBy);
+
+        return ResponseEntity.ok(resumesPage);
     }
 
     @GetMapping("/{id}")
@@ -52,7 +63,14 @@ public class ResumeController {
     }
 
     @GetMapping("/applicant/{id}")
-    public ResponseEntity<List<ResumeDto>> getByApplicant(@PathVariable Long id) {
-        return ResponseEntity.ok(resumeService.getByApplicant(id));
+    public ResponseEntity<Page<ResumeDto>> getByApplicant(
+            @PathVariable Long id,
+            @RequestParam(value = "page", defaultValue = "0") int page,
+            @RequestParam(value = "size", defaultValue = "10") int size) {
+
+        Page<ResumeDto> resumesPage =
+                resumeService.getByApplicant(id, page, size);
+
+        return ResponseEntity.ok(resumesPage);
     }
 }

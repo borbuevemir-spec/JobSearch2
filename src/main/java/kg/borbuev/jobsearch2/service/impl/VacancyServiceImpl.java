@@ -14,9 +14,14 @@ import kg.borbuev.jobsearch2.repository.VacancyRepository;
 import kg.borbuev.jobsearch2.service.VacancyService;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Service
@@ -35,25 +40,9 @@ public class VacancyServiceImpl implements VacancyService {
     }
 
     @Override
-    public List<VacancyDto> getActiveVacancies() {
-        return vacancyRepository.findByIsActiveTrue().stream()
-                .map(this::mapToDto)
-                .toList();
-    }
-
-    @Override
     public List<VacancyDto> getByCategory(Long categoryId) {
         Category category = categoryRepository.getReferenceById(categoryId);
-        return vacancyRepository.findByCategory(category).stream()
-                .map(this::mapToDto)
-                .toList();
-    }
-
-    @Override
-    public List<VacancyDto> getByAuthorId(Long authorId) {
-        User author = userRepository.getReferenceById(authorId);
-        List<Vacancy> vacancies = vacancyRepository.findByAuthor(author);
-        return vacancies.stream()
+        return vacancyRepository.findByCategory(category, Pageable.unpaged()).stream()
                 .map(this::mapToDto)
                 .toList();
     }
@@ -126,6 +115,12 @@ public class VacancyServiceImpl implements VacancyService {
     }
 
     private VacancyDto mapToDto(Vacancy vacancy) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+
+        String formattedDate = vacancy.getUpdatedTime() != null
+                ? vacancy.getUpdatedTime().format(formatter)
+                : "—";
+
         return VacancyDto.builder()
                 .id(vacancy.getId())
                 .title(vacancy.getTitle())
@@ -138,6 +133,7 @@ public class VacancyServiceImpl implements VacancyService {
                 .isActive(vacancy.getIsActive())
                 .experience(formatExperience(vacancy.getExpFrom(), vacancy.getExpTo()))
                 .updatedTime(vacancy.getUpdatedTime())
+                .updatedTimeFormatted(formattedDate)
                 .build();
     }
 
@@ -156,6 +152,26 @@ public class VacancyServiceImpl implements VacancyService {
             return "Work experience from " + from + " years";
         }
         return "Work experience to " + to + " years";
+    }
+
+    @Override
+    public Page<VacancyDto> getActiveVacancies(int page, int size, String sortBy) {
+        if ("responses".equals(sortBy)) {
+            Pageable pageable = PageRequest.of(page, size);
+            return vacancyRepository.findByIsActiveTrueOrderByResponsesCountDesc(pageable).map(this::mapToDto);
+        }
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by("updatedTime").descending());
+        return vacancyRepository.findByIsActiveTrue(pageable).map(this::mapToDto);
+    }
+
+    @Override
+    public Page<VacancyDto> getByAuthorId(Long authorId, int page, int size) {
+        User author = userRepository.getReferenceById(authorId);
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by("updatedTime").descending());
+
+        return vacancyRepository.findByAuthor(author, pageable).map(this::mapToDto);
     }
 
     private void validateAuthorRole(Long authorId) {
