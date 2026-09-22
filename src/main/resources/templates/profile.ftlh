@@ -60,11 +60,7 @@
                             <h5 class="card-title fw-bold text-truncate">${vacancy.title}</h5>
                             <p class="card-text text-muted mt-3 mb-1 small">Дата обновления:</p>
                             <p class="fw-semibold text-secondary small">
-                                <#if vacancy.updatedTime??>
-                                    ${vacancy.updatedTimeFormatted}
-                                <#else>
-                                    —
-                                </#if>
+                                ${vacancy.updatedTimeFormatted!"—"}
                             </p>
                         </div>
                         <div class="card-footer bg-white border-0 d-flex gap-2 pb-3">
@@ -83,6 +79,23 @@
                 </div>
             </#list>
         </div>
+        <#if (totalVacancyPages > 1)>
+            <nav aria-label="Vacancy page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item ${(currentVacancyPage == 0)?string('disabled', '')}">
+                        <a class="page-link" href="/profile?vacancyPage=${currentVacancyPage - 1}">&laquo; Назад</a>
+                    </li>
+                    <#list 0..(totalVacancyPages - 1) as i>
+                        <li class="page-item ${(i == currentVacancyPage)?string('active', '')}">
+                            <a class="page-link" href="/profile?vacancyPage=${i}">${i + 1}</a>
+                        </li>
+                    </#list>
+                    <li class="page-item ${(currentVacancyPage == totalVacancyPages - 1)?string('disabled', '')}">
+                        <a class="page-link" href="/profile?vacancyPage=${currentVacancyPage + 1}">Вперед &raquo;</a>
+                    </li>
+                </ul>
+            </nav>
+        </#if>
     <#else>
         <h3 class="fw-bold mb-4">Мои резюме:</h3>
         <div class="row row-cols-1 row-cols-md-3 g-4">
@@ -93,11 +106,7 @@
                             <h5 class="card-title fw-bold text-truncate">${resume.title}</h5>
                             <p class="card-text text-muted mt-3 mb-1 small">Дата обновления:</p>
                             <p class="fw-semibold text-secondary small">
-                                <#if resume.updatedTime??>
-                                    ${resume.updatedTimeFormatted}
-                                <#else>
-                                    —
-                                </#if>
+                                ${resume.updatedTimeFormatted!"—"}
                             </p>
                         </div>
                         <div class="card-footer bg-white border-0 d-flex gap-2 pb-3">
