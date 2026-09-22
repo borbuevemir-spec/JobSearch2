@@ -14,6 +14,7 @@ import kg.borbuev.jobsearch2.repository.VacancyRepository;
 import kg.borbuev.jobsearch2.service.ResponseService;
 import kg.borbuev.jobsearch2.service.VacancyService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,7 +31,7 @@ public class ResponseServiceImpl implements ResponseService {
 
     @Override
     public List<VacancyDto> getRespondedByUserId(Long userId) {
-        return vacancyRepository.findRespondedByUserId(userId).stream()
+        return vacancyRepository.findRespondedByUserId(userId, Pageable.unpaged()).stream()
                 .map(e -> VacancyDto.builder()
                         .id(e.getId())
                         .title(e.getTitle())
