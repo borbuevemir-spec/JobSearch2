@@ -50,6 +50,9 @@
                     <#if user??>
                         <a href="/profile" class="btn btn-outline-light btn-sm">Личный кабинет</a>
                         <form action="/auth/logout" method="post" class="m-0">
+                            <#if _csrf??>
+                                <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                            </#if>
                             <button type="submit" class="btn btn-danger btn-sm">Выйти</button>
                         </form>
                     <#else>

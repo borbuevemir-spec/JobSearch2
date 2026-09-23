@@ -149,6 +149,9 @@
                 </div>
             </#if>
             <form action="/auth/login" method="post">
+                <#if _csrf??>
+                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                </#if>
                 <div class="form-group">
                     <label for="username">Электронная почта</label>
                     <input type="email" id="username" name="username" placeholder="example@gmail.com" required autocomplete="email">

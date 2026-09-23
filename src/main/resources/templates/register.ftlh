@@ -1,3 +1,4 @@
+<#--noinspection JSUnresolvedReference,JSUnresolvedReference,ALL-->
 <#import "./layout.ftlh" as layout>
 
 <@layout.layout ; spring>
@@ -81,8 +82,7 @@
         margin-bottom: 6px;
         color: var(--text-main);
     }
-    .form-group input,
-    .form-group .form-control {
+    .form-group input {
         width: 100%;
         padding: 12px 14px;
         font-size: 15px;
@@ -94,8 +94,7 @@
         box-sizing: border-box;
         transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .form-group input:focus,
-    .form-group .form-control:focus {
+    .form-group input:focus {
         border-color: var(--accent-color);
         box-shadow: 0 0 0 3px var(--input-focus);
     }
@@ -177,6 +176,9 @@
                 <p>Создайте аккаунт, чтобы начать поиск работы или сотрудников</p>
             </div>
             <form action="/auth/register" method="POST">
+                <#if _csrf??>
+                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                </#if>
                 <div class="form-group">
                     <label>Кто вы?</label>
                     <div class="role-selector">
@@ -219,10 +221,6 @@
                     <#if spring.status??>
                         <span class="error-text"><@spring.showErrors "" /></span>
                     </#if>
-                </div>
-                <div class="form-group">
-                    <label for="avatarUrl">Ссылка на аватар</label>
-                    <input type="url" id="avatarUrl" name="avatarUrl" placeholder=https://example.com">
                 </div>
                 <button type="submit" class="btn-submit">Зарегистрироваться</button>
             </form>
