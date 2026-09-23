@@ -14,11 +14,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.UUID;
 
@@ -66,6 +63,12 @@ public class UserServiceImpl implements UserService {
             default -> role.setId(2L);
         }
         user.setRole(role);
+
+        if (userDto.getAvatarUrl() == null || userDto.getAvatarUrl().trim().isEmpty()) {
+            user.setAvatar("https://dicebear.com" + user.getName());
+        } else {
+            user.setAvatar(userDto.getAvatarUrl());
+        }
 
         userRepository.save(user);
         return mapToDto(user);
@@ -142,7 +145,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void uploadAvatar(Long id, MultipartFile file) {
-
         if (file.isEmpty()) {
             throw new IllegalArgumentException("file: Uploaded file cannot be empty");
         }
@@ -150,24 +152,22 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findById(id).orElseThrow(UserNotFoundException::new);
 
         try {
-            String uploadDir = "uploads/avatars/";
-            Path uploadPath = Paths.get(uploadDir);
-
-            if (!Files.exists(uploadPath)) {
-                Files.createDirectories(uploadPath);
+            String uploadDir = System.getProperty("user.dir") + File.separator + "uploads" + File.separator;
+            File dir = new File(uploadDir);
+            if (!dir.exists() && !dir.mkdirs()) {
+                throw new IOException("Failed to create directory: " + dir.getAbsolutePath());
             }
 
             String originalFilename = file.getOriginalFilename();
             String fileExtension = "";
-
             if (originalFilename != null && originalFilename.contains(".")) {
                 fileExtension = originalFilename.substring(originalFilename.lastIndexOf("."));
             }
 
             String uniqueFilename = UUID.randomUUID() + fileExtension;
-            Path filePath = uploadPath.resolve(uniqueFilename);
-            Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
-            String avatarUrl = "/uploads/avatars/" + uniqueFilename;
+            File destinationFile = new File(uploadDir + uniqueFilename);
+            file.transferTo(destinationFile);
+            String avatarUrl = "/uploads/" + uniqueFilename;
             user.setAvatar(avatarUrl);
 
             userRepository.save(user);

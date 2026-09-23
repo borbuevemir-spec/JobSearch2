@@ -6,7 +6,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.validator.constraints.URL;
 
 @Data
 @Builder
@@ -40,7 +39,6 @@ public class UserDto {
     @NotNull(message = "Account type is required")
     private AccountType accountType;
 
-    @URL(message = "Avatar URL must be a valid web link")
     private String avatarUrl;
 
     @NotNull(message = "Age is required")
