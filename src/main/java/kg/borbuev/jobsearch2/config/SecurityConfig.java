@@ -39,8 +39,8 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.
-                sessionManagement(session -> session.sessionCreationPolicy
+        http
+                .sessionManagement(session -> session.sessionCreationPolicy
                         (SessionCreationPolicy.IF_REQUIRED))
                 .formLogin(form -> form
                         .loginPage("/auth/login")
@@ -56,22 +56,22 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/index", "/error").permitAll()
+                        .requestMatchers("/vacancies/list", "/vacancies/{id}").permitAll()
                         .requestMatchers("/auth/register", "/auth/login").permitAll()
                         .requestMatchers("/css/**", "/js/**", "/errors/**").permitAll()
                         .requestMatchers("/api/users/register", "/api/users/exists").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/vacancies/**").permitAll()
                         .requestMatchers("/profile", "/profile/edit").authenticated()
+                        .requestMatchers("/api/responses/**").authenticated()
+                        .requestMatchers("/api/users/**").authenticated()
                         .requestMatchers("/vacancies/create", "/vacancies/*/edit", "/vacancies/*/refresh").hasRole("EMPLOYER")
+                        .requestMatchers("/resumes/list").hasAnyRole("EMPLOYER", "ADMIN")
                         .requestMatchers("/resumes/create", "/resumes/*/edit", "/resumes/*/refresh").hasRole("APPLICANT")
                         .requestMatchers(HttpMethod.GET, "/api/users/**").hasRole("ADMIN")
                         .requestMatchers("/api/resumes/**").hasAnyRole("APPLICANT", "EMPLOYER", "ADMIN")
                         .requestMatchers("/api/vacancies/**").hasRole("EMPLOYER")
                         .requestMatchers("/api/responses/vacancy/**").hasRole("EMPLOYER")
-                        .requestMatchers("/api/responses/**").authenticated()
-                        .requestMatchers("/api/users/**").authenticated()
-                        .requestMatchers("/vacancies/list").hasAnyRole("APPLICANT", "EMPLOYER", "ADMIN")
-                        .requestMatchers("/resumes/list").hasAnyRole("EMPLOYER", "ADMIN")
-                        .requestMatchers("/vacancies/*").authenticated()
+                        .requestMatchers("/companies/list", "/companies/{id}").authenticated()
                         .anyRequest().authenticated()
                 );
 
