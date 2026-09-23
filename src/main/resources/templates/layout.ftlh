@@ -21,43 +21,48 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" href="/">Главная</a>
+                        <a class="nav-link" href="/"><@spring.message "layout.navbar.main"/></a>
                     </li>
                     <#if user??>
                         <#if user.accountType?? && user.accountType == "EMPLOYER">
                             <li class="nav-item">
-                                <a class="nav-link" href="/resumes/list">Найти сотрудников (Резюме)</a>
+                                <a class="nav-link" href="/resumes/list"><@spring.message "layout.navbar.find_employees"/></a>
                             </li>
                         </#if>
                         <#if user.accountType?? && user.accountType == "APPLICANT">
                             <li class="nav-item">
-                                <a class="nav-link" href="/vacancies/list">Найти работу (Вакансии)</a>
+                                <a class="nav-link" href="/vacancies/list"><@spring.message "layout.navbar.find_job"/></a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="/companies/list">Все компании</a>
+                                <a class="nav-link" href="/companies/list"><@spring.message "layout.navbar.all_companies"/></a>
                             </li>
                         </#if>
                     <#else>
                         <li class="nav-item">
-                            <a class="nav-link" href="/vacancies/list">Вакансии</a>
+                            <a class="nav-link" href="/vacancies/list"><@spring.message "layout.navbar.vacancies"/></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="/resumes/list">Резюме</a>
+                            <a class="nav-link" href="/resumes/list"><@spring.message "layout.navbar.resumes"/></a>
                         </li>
                     </#if>
                 </ul>
                 <div class="d-flex gap-2">
+                    <div class="locale-switcher d-flex gap-1 bg-dark-subtle p-1 rounded">
+                        <a href="?lang=ru" class="btn btn-sm btn-outline-light px-2 py-0 border-0 fw-bold" style="font-size: 0.8rem;">RU</a>
+                        <span class="text-secondary small">|</span>
+                        <a href="?lang=en" class="btn btn-sm btn-outline-light px-2 py-0 border-0 fw-bold" style="font-size: 0.8rem;">EN</a>
+                    </div>
                     <#if user??>
-                        <a href="/profile" class="btn btn-outline-light btn-sm">Личный кабинет</a>
+                        <a href="/profile" class="btn btn-outline-light btn-sm"><@spring.message "layout.navbar.profile"/></a>
                         <form action="/auth/logout" method="post" class="m-0">
                             <#if _csrf??>
                                 <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
                             </#if>
-                            <button type="submit" class="btn btn-danger btn-sm">Выйти</button>
+                            <button type="submit" class="btn btn-danger btn-sm"><@spring.message "layout.navbar.logout"/></button>
                         </form>
                     <#else>
-                        <a href="/auth/login" class="btn btn-outline-light btn-sm">Войти</a>
-                        <a href="/auth/register" class="btn btn-primary btn-sm">Регистрация</a>
+                        <a href="/auth/login" class="btn btn-outline-light btn-sm"><@spring.message "layout.navbar.login"/></a>
+                        <a href="/auth/register" class="btn btn-primary btn-sm"><@spring.message "layout.navbar.register"/></a>
                     </#if>
                 </div>
             </div>

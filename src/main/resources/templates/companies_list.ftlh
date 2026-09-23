@@ -1,10 +1,12 @@
+<#import "/spring.ftl" as spring>
 <#import "./layout.ftlh" as layout>
 
 <@layout.layout>
     <div class="container py-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="fw-bold m-0">Каталог компаний</h2>
-            <a href="/vacancies/list" class="btn btn-outline-primary btn-sm px-3 shadow-sm">&larr; Назад к вакансиям</a>
+            <h2 class="fw-bold m-0"><@spring.message "companies.list.title"/></h2>
+            <a href="/vacancies/list" class="btn btn-outline-primary btn-sm px-3 shadow-sm">
+                <@spring.message "companies.list.btn.back"/></a>
         </div>
         <div class="row row-cols-1 row-cols-md-2 g-4">
             <#list companies as company>
@@ -13,13 +15,14 @@
                         <div class="d-flex align-items-center">
                             <div class="me-4">
                                 <img src="${company.avatarUrl!'https://dicebear.com' + company.name}"
-                                     alt="Логотип компании"
+                                     alt="<@spring.message 'companies.list.avatar.alt'/>"
                                      class="rounded-circle shadow-sm"
                                      style="width: 75px; height: 75px; object-fit: cover;">
                             </div>
                             <div class="flex-grow-1">
                                 <h5 class="fw-bold mb-2">
-                                    <a href="/companies/${company.id}" class="text-decoration-none text-dark text-primary-hover">
+                                    <a href="/companies/${company.id}"
+                                       class="text-decoration-none text-dark text-primary-hover">
                                         ${company.name}
                                     </a>
                                 </h5>
@@ -29,8 +32,9 @@
                                 <p class="text-muted small mb-2">
                                     <span class="me-1">📞</span>${company.phone!"—"}
                                 </p>
-                                <a href="/companies/${company.id}" class="btn btn-primary btn-sm py-1 px-3 mt-1 shadow-sm font-semibold">
-                                    Посмотреть вакансии &rarr;
+                                <a href="/companies/${company.id}"
+                                   class="btn btn-primary btn-sm py-1 px-3 mt-1 shadow-sm font-semibold">
+                                    <@spring.message "companies.list.btn.view"/>
                                 </a>
                             </div>
                         </div>
@@ -39,7 +43,7 @@
             <#else>
                 <div class="col-12">
                     <div class="alert alert-info text-center py-4 rounded-3" role="alert">
-                        Зарегистрированных компаний в системе пока нет.
+                        <@spring.message "companies.list.empty"/>
                     </div>
                 </div>
             </#list>
@@ -48,15 +52,23 @@
             <nav aria-label="Companies page navigation" class="mt-5">
                 <ul class="pagination justify-content-center">
                     <li class="page-item ${(currentPage == 0)?string('disabled', '')}">
-                        <a class="page-link shadow-sm" href="/companies/list?page=${currentPage - 1}">&laquo; Назад</a>
+                        <a class="page-link shadow-sm"
+                           href="/companies/list?page=${currentPage - 1}
+                           &lang=${springMacroRequestContext.getLocale().getLanguage()}">
+                            <@spring.message "companies.list.pagination.prev"/></a>
                     </li>
                     <#list 0..(totalPages - 1) as i>
                         <li class="page-item ${(i == currentPage)?string('active', '')}">
-                            <a class="page-link shadow-sm" href="/companies/list?page=${i}">${i + 1}</a>
+                            <a class="page-link shadow-sm"
+                               href="/companies/list?page=${i}
+                               &lang=${springMacroRequestContext.getLocale().getLanguage()}">${i + 1}</a>
                         </li>
                     </#list>
                     <li class="page-item ${(currentPage == totalPages - 1)?string('disabled', '')}">
-                        <a class="page-link shadow-sm" href="/companies/list?page=${currentPage + 1}">Вперед &raquo;</a>
+                        <a class="page-link shadow-sm"
+                           href="/companies/list?page=${currentPage + 1}
+                           &lang=${springMacroRequestContext.getLocale().getLanguage()}">
+                            <@spring.message "companies.list.pagination.next"/></a>
                     </li>
                 </ul>
             </nav>

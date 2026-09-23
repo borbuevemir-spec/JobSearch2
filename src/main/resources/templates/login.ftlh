@@ -1,4 +1,5 @@
 <#import "./layout.ftlh" as layout>
+<#import "/spring.ftl" as spring>
 <@layout.layout>
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
     <link href="https://fonts.bunny.net/css?family=Nunito+Sans:400,600,700" rel="stylesheet">
@@ -140,35 +141,43 @@
     <div class="login-container">
         <div class="login-card">
             <div class="login-header">
-                <h1>JobSearch</h1>
-                <p>Добро пожаловать! Пожалуйста, войдите</p>
+                <h1><@spring.message "login.page.title"/></h1>
+                <p><@spring.message "login.page.subtitle"/></p>
             </div>
             <#if RequestParameters?? && RequestParameters.error??>
                 <div class="error-message">
-                    Неверный email или пароль. Попробуйте снова.
+                    <@spring.message "login.error.invalid"/>
                 </div>
             </#if>
-            <form action="/auth/login" method="post">
+            <form action="/auth/login" method="post" novalidate>
                 <#if _csrf??>
                     <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
                 </#if>
                 <div class="form-group">
-                    <label for="username">Электронная почта</label>
-                    <input type="email" id="username" name="username" placeholder="example@gmail.com" required autocomplete="email">
+                    <label for="username"><@spring.message "login.label.email"/></label>
+                    <input type="email" id="username" name="username"
+                           placeholder="${springMacroRequestContext.getMessage('login.placeholder.email')}"
+                           required autocomplete="email">
                 </div>
                 <div class="form-group">
-                    <label for="password">Пароль</label>
-                    <input type="password" id="password" name="password" placeholder="Введите пароль" required autocomplete="current-password">
+                    <label for="password"><@spring.message "login.label.password"/></label>
+                    <input type="password" id="password" name="password"
+                           placeholder="${springMacroRequestContext.getMessage('login.placeholder.password')}"
+                           required autocomplete="current-password">
                     <div style="text-align: right; margin-top: 8px;">
-                        <a href="/auth/forgot_password" style="color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 600; transition: color 0.2s;"
+                        <a href="/auth/forgot_password" style="color: var(--text-muted);
+                        text-decoration: none; font-size: 13px; font-weight: 600; transition: color 0.2s;"
                            onmouseover="this.style.color='var(--accent-color)'; this.style.textDecoration='underline';"
                            onmouseout="this.style.color='var(--text-muted)'; this.style.textDecoration='none';">
-                            Забыли пароль?
+                            <@spring.message "login.link.forgot_password"/>
                         </a>
                     </div>
                 </div>
-                <button type="submit" class="btn-submit">Войти</button>
+                <button type="submit" class="btn-submit"><@spring.message "login.btn.submit"/></button>
             </form>
+            <div class="login-footer">
+                <@spring.message "login.footer.text"/> <a href="/auth/register"><@spring.message "login.footer.link"/></a>
+            </div>
         </div>
     </div>
 </@layout.layout>
