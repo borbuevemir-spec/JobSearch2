@@ -7,7 +7,7 @@
                 <#if user.accountType == "EMPLOYER">
                     <img src="${user.avatarUrl!'https://dicebear.com' + user.name}"
                          alt="Логотип компании"
-                         class="rounded-3 shadow"
+                         class="rounded-circle shadow"
                          style="width: 120px; height: 120px; object-fit: cover;">
                 <#else>
                     <img src="${user.avatarUrl!'https://dicebear.com' + user.email}"

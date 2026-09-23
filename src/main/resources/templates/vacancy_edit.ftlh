@@ -164,6 +164,14 @@
                     </div>
                     <#if spring.status??><span class="error-text"><@spring.showErrors "" /></span></#if>
                 </div>
+                <div class="form-group">
+                    <label>Требуемый опыт работы (в годах)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <@spring.formInput "vacancyDto.expFrom" 'type="number" placeholder="От" min="0" style="flex: 1;"' />
+                        <@spring.formInput "vacancyDto.expTo" 'type="number" placeholder="До" min="0" style="flex: 1;"' />
+                    </div>
+                    <#if spring.status??><span class="error-text"><@spring.showErrors "" /></span></#if>
+                </div>
                 <button type="submit" class="btn-submit">Сохранить изменения</button>
                 <a href="/profile" class="btn-cancel">Отмена</a>
             </form>

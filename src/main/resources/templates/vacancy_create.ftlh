@@ -163,6 +163,14 @@
                     <#if spring.status??><span class="error-text"><@spring.showErrors "" /></span></#if>
                 </div>
                 <div class="form-group">
+                    <label>Требуемый опыт работы (в годах)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <@spring.formInput "vacancyDto.expFrom" 'type="number" placeholder="От" min="0" style="flex: 1;"' />
+                        <@spring.formInput "vacancyDto.expTo" 'type="number" placeholder="До" min="0" style="flex: 1;"' />
+                    </div>
+                    <#if spring.status??><span class="error-text"><@spring.showErrors "" /></span></#if>
+                </div>
+                <div class="form-group">
                     <label for="categoryId">Профессиональная сфера</label>
                     <select id="categoryId" name="categoryId" required>
                         <option value="" disabled selected>Выберите категорию...</option>

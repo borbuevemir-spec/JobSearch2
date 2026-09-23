@@ -77,24 +77,38 @@ public class VacancyViewController {
             Model model,
             @RequestParam(value = "page", defaultValue = "0") int page,
             @RequestParam(value = "size", defaultValue = "10") int size,
-            @RequestParam(value = "sortBy", defaultValue = "publishedDate") String sortBy) {
+            @RequestParam(value = "sortOrder", defaultValue = "updatedTime_desc") String sortOrder) {
+
+        String sortBy = "updatedTime";
+        String direction = "desc";
+
+        if (sortOrder != null && sortOrder.contains("_")) {
+            String[] parts = sortOrder.split("_");
+            sortBy = parts[0];
+            direction = parts[1];
+        } else if ("responses".equals(sortOrder)) {
+            sortBy = "responses";
+        }
 
         Page<VacancyDto> vacancyPage =
-                vacancyService.getActiveVacancies(page, size, sortBy);
+                vacancyService.getActiveVacancies(page, size, sortBy, direction);
 
         model.addAttribute("vacancies", vacancyPage.getContent());
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", vacancyPage.getTotalPages());
         model.addAttribute("sortBy", sortBy);
+        model.addAttribute("direction", direction);
+        model.addAttribute("sortOrder", sortOrder);
 
         return "vacancies_list";
     }
 
-    @GetMapping("/{id}")
-    public String showVacancyDetails(@PathVariable Long id, Model model) {
-        VacancyDto vacancyDto = vacancyService.getById(id);
-
-        model.addAttribute("vacancy", vacancyDto);
-        return "vacancy_details";
+    @ModelAttribute("user")
+    public UserDto addCurrentUserToModel(Authentication authentication) {
+        if (authentication != null && authentication.isAuthenticated()
+                && !authentication.getName().equals("anonymousUser")) {
+            return userService.getByEmail(authentication.getName());
+        }
+        return null;
     }
 }

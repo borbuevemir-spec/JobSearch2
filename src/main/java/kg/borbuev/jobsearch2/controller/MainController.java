@@ -9,7 +9,7 @@ public class MainController {
 
     @GetMapping("/")
     public String showIndexPage(Model model) {
-        return "index";
+        return "redirect:/vacancies/list";
     }
 
 }

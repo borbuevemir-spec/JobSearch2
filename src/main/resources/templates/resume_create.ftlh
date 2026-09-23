@@ -144,9 +144,6 @@
                 <p>Опишите ваши навыки и опыт, чтобы работодатели могли вас найти</p>
             </div>
             <form action="" method="POST">
-                <#if _csrf??>
-                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
-                </#if>
                 <div class="form-group">
                     <label for="title">Желаемая должность</label>
                     <@spring.formInput "resumeDto.title" 'placeholder="Например: Junior Java Developer" required' />
@@ -177,6 +174,59 @@
                         <option value="2">Java development</option>
                         <option value="3">Project management</option>
                     </select>
+                </div>
+                <div class="form-header" style="margin-top: 40px; margin-bottom: 20px;">
+                    <h2 style="font-size: 20px; font-weight: 700; margin: 0; color: var(--accent-color);">Опыт работы</h2>
+                </div>
+                <div class="form-group">
+                    <label>Название компании</label>
+                    <input type="text" name="experiences[0].companyName" placeholder="Например: ОсОО 'Технолаб'"/>
+                </div>
+                <div class="form-group">
+                    <label>Должность</label>
+                    <input type="text" name="experiences[0].position" placeholder="Например: Java-разработчик, Стажер" required/>
+                </div>
+                <div class="form-group">
+                    <label>Обязанности и достижения</label>
+                    <textarea name="experiences[0].responsibilities" placeholder="Что вы делали на этой должности..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Опыт работы в годах на этой позиции</label>
+                    <input type="number" name="experiences[0].years" placeholder="Например: 2" min="0"/>
+                </div>
+                <div class="form-header" style="margin-top: 40px; margin-bottom: 20px;">
+                    <h2 style="font-size: 20px; font-weight: 700; margin: 0; color: var(--accent-color);">Образование</h2>
+                </div>
+                <div class="form-group">
+                    <label>Учебное заведение</label>
+                    <input type="text" name="educations[0].institution" placeholder="Например: КГТУ им. И. Раззакова" required/>
+                </div>
+                <div class="form-group">
+                    <label>Специальность / Направление</label>
+                    <input type="text" name="educations[0].program" placeholder="Например: Информационные системы и технологии" required/>
+                </div>
+                <div class="form-group">
+                    <label>Степень / Квалификация</label>
+                    <input type="text" name="educations[0].degree" placeholder="Например: Бакалавр" required/>
+                </div>
+                <div class="form-group">
+                    <label>Период обучения</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="date" name="educations[0].startDate" required style="flex: 1;"/>
+                        <input type="date" name="educations[0].endDate" required style="flex: 1;"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Тип связи</label>
+                    <select name="contacts[0].type.id">
+                        <option value="1">Телефон</option>
+                        <option value="2">Telegram</option>
+                        <option value="3">Электронная почта</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Значение</label>
+                    <input type="text" name="contacts[0].contactValue" placeholder="Например: +996 555 123 456 или @username" required/>
                 </div>
                 <button type="submit" class="btn-submit">Опубликовать резюме</button>
                 <a href="/profile" class="btn-cancel">Отмена</a>
