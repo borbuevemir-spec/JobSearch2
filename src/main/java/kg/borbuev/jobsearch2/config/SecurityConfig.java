@@ -73,8 +73,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/index", "/error").permitAll()
                         .requestMatchers("/vacancies/list", "/vacancies/{id}").permitAll()
-                        .requestMatchers("/auth/register", "/auth/login").permitAll()
-                        .requestMatchers("/css/**", "/js/**", "/errors/**").permitAll()
+                        .requestMatchers("/auth/register", "/auth/login", "/auth/forgot_password", "/auth/reset_password").permitAll()
+                        .requestMatchers("/css/**", "/js/**", "/errors/**", "/uploads/**").permitAll()
                         .requestMatchers("/api/users/register", "/api/users/exists").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/vacancies/**").permitAll()
                         .requestMatchers("/profile", "/profile/edit").authenticated()
