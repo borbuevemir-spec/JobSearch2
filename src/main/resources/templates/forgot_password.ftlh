@@ -1,3 +1,4 @@
+<#import "/spring.ftl" as spring>
 <#import "./layout.ftlh" as layout>
 
 <@layout.layout>
@@ -153,8 +154,8 @@
     <div class="forgot-container">
         <div class="forgot-card">
             <div class="forgot-header">
-                <h1>Восстановление пароля</h1>
-                <p>Введите адрес вашей электронной почты, и мы отправим вам ссылку для сброса пароля</p>
+                <h1><@spring.message "pwd.forgot.title"/></h1>
+                <p><@spring.message "pwd.forgot.subtitle"/></p>
             </div>
             <#if message??>
                 <div class="status-message">
@@ -171,13 +172,15 @@
                     <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
                 </#if>
                 <div class="form-group">
-                    <label for="email">Электронная почта</label>
-                    <input type="email" id="email" name="email" placeholder="example@gmail.com" required autocomplete="email">
+                    <label for="email"><@spring.message "pwd.forgot.label.email"/></label>
+                    <input type="email" id="email" name="email"
+                           placeholder="${springMacroRequestContext.getMessage
+                           ('pwd.forgot.placeholder.email')}" required autocomplete="email">
                 </div>
-                <button type="submit" class="btn-submit">Отправить ссылку</button>
+                <button type="submit" class="btn-submit"><@spring.message "pwd.forgot.btn.submit"/></button>
             </form>
             <div class="forgot-footer">
-                <a href="/auth/login">&larr; Вернуться к авторизации</a>
+                <a href="/auth/login"><@spring.message "pwd.forgot.link.back"/></a>
             </div>
         </div>
     </div>

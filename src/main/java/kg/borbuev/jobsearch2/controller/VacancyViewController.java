@@ -103,6 +103,13 @@ public class VacancyViewController {
         return "vacancies_list";
     }
 
+    @GetMapping("/{id}")
+    public String showVacancyDetails(@PathVariable Long id, Model model) {
+        VacancyDto vacancyDto = vacancyService.getById(id);
+        model.addAttribute("vacancy", vacancyDto);
+        return "vacancy_details";
+    }
+
     @ModelAttribute("user")
     public UserDto addCurrentUserToModel(Authentication authentication) {
         if (authentication != null && authentication.isAuthenticated()

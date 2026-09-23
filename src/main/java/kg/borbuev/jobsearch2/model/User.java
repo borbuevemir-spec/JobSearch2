@@ -96,4 +96,7 @@ public class User implements UserDetails {
     public boolean isEnabled() {
         return this.isEnabled != null ? this.isEnabled : true;
     }
+
+    @Column(name = "language")
+    private String language = "ru";
 }
