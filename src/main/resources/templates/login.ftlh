@@ -1,7 +1,7 @@
 <#import "./layout.ftlh" as layout>
 <@layout.layout>
-    <link rel="preconnect" href="https://bunny.net" crossorigin>
-    <link href="https://bunny.net/css?family=Nunito+Sans:400,600,700" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+    <link href="https://fonts.bunny.net/css?family=Nunito+Sans:400,600,700" rel="stylesheet">
 
     <style>
         :root {

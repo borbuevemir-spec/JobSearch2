@@ -18,8 +18,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.Collections;
+import java.util.UUID;
 
 @Controller
 @RequiredArgsConstructor
@@ -69,31 +73,64 @@ public class ProfileViewController {
 
     @GetMapping("/profile/edit")
     public String showEditPage(Model model, Authentication authentication) {
+
         String currentEmail = authentication.getName();
         UserDto user = userService.getByEmail(currentEmail);
 
         model.addAttribute("user", user);
+
         return "profile_edit";
     }
 
     @PostMapping("/profile/edit")
-    public String handleEditProfile(@Valid @ModelAttribute UserDto userDto,
+    public String handleEditProfile(@ModelAttribute("user") UserDto userDto,
                                     BindingResult bindingResult,
-                                    Authentication authentication) {
-        if (bindingResult.hasFieldErrors("password")) {
-            bindingResult.getFieldValue("password");
-        }
-
-        if (bindingResult.getFieldErrors().stream().
-                anyMatch(e -> !e.getField().equals("password"))) {
-            return "profile_edit";
-        }
+                                    @RequestParam("avatarFile") MultipartFile file,
+                                    Authentication authentication,
+                                    Model model) {
 
         String currentEmail = authentication.getName();
         UserDto currentUser = userService.getByEmail(currentEmail);
+
         userDto.setId(currentUser.getId());
         userDto.setEmail(currentUser.getEmail());
+        userDto.setAccountType(currentUser.getAccountType());
         userDto.setPassword(currentUser.getPassword());
+
+        if (currentUser.getAccountType() == AccountType.EMPLOYER) {
+            userDto.setAge(currentUser.getAge() != null ? currentUser.getAge() : 18);
+        }
+
+        boolean hasFormErrors = bindingResult.getFieldErrors().stream()
+                .anyMatch(e -> e.getField().equals("name")
+                        || e.getField().equals("surname")
+                        || e.getField().equals("phone"));
+
+        if (hasFormErrors) {
+            model.addAttribute("user", userDto);
+            model.addAttribute("bindingResult", bindingResult);
+            return "profile_edit";
+        }
+
+        if (file != null && !file.isEmpty()) {
+            try {
+                String uploadDir = System.getProperty("user.dir") + File.separator + "uploads" + File.separator;
+                File dir = new File(uploadDir);
+                if (!dir.exists()) {
+                    dir.mkdirs();
+                }
+
+                String uniqueFileName = UUID.randomUUID().toString() + "_" + file.getOriginalFilename();
+                File destinationFile = new File(uploadDir + uniqueFileName);
+                file.transferTo(destinationFile);
+
+                userDto.setAvatarUrl("/uploads/" + uniqueFileName);
+            } catch (IOException e) {
+                userDto.setAvatarUrl(currentUser.getAvatarUrl());
+            }
+        } else {
+            userDto.setAvatarUrl(currentUser.getAvatarUrl());
+        }
 
         userService.editUser(currentUser.getId(), userDto);
         return "redirect:/profile";

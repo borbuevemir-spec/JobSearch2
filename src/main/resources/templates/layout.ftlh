@@ -33,6 +33,9 @@
                             <li class="nav-item">
                                 <a class="nav-link" href="/vacancies/list">Найти работу (Вакансии)</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/companies/list">Все компании</a>
+                            </li>
                         </#if>
                     <#else>
                         <li class="nav-item">
@@ -44,12 +47,9 @@
                     </#if>
                 </ul>
                 <div class="d-flex gap-2">
-                    <#if user?? || vacancies?? || resumes??>
+                    <#if user??>
                         <a href="/profile" class="btn btn-outline-light btn-sm">Личный кабинет</a>
                         <form action="/auth/logout" method="post" class="m-0">
-                            <#if _csrf??>
-                                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
-                            </#if>
                             <button type="submit" class="btn btn-danger btn-sm">Выйти</button>
                         </form>
                     <#else>
