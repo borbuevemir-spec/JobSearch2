@@ -1,6 +1,6 @@
 databaseChangeLog:
     - changeSet:
-          id: 022_add_role_to_users
+          id: 022
           author: Emir Borbuev
           changes:
             - addColumn:
@@ -50,3 +50,10 @@ databaseChangeLog:
                       - column:
                             name: reset_password_token
                             type: varchar(255)
+            - addColumn:
+                tableName: users
+                columns:
+                  - column:
+                      name: language
+                      type: varchar(5)
+                      defaultValue: "ru"
