@@ -32,4 +32,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
    Page<User> findByAccountType(AccountType accountType, Pageable pageable);
 
+   Optional<User> findByResetPasswordToken(String token);
+
 }
