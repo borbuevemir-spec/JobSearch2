@@ -51,10 +51,11 @@ public class VacancyController {
     public ResponseEntity<Page<VacancyDto>> getActiveVacancies(
             @RequestParam(value = "page", defaultValue = "0") int page,
             @RequestParam(value = "size", defaultValue = "10") int size,
-            @RequestParam(value = "sortBy", defaultValue = "updatedTime") String sortBy) {
+            @RequestParam(value = "sortBy", defaultValue = "updatedTime") String sortBy,
+            @RequestParam(value = "direction", defaultValue = "desc") String direction) {
 
         Page<VacancyDto> activeVacancies =
-                vacancyService.getActiveVacancies(page, size, sortBy);
+                vacancyService.getActiveVacancies(page, size, sortBy, direction);
 
         return ResponseEntity.ok(activeVacancies);
     }

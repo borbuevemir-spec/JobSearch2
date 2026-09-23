@@ -155,13 +155,15 @@ public class VacancyServiceImpl implements VacancyService {
     }
 
     @Override
-    public Page<VacancyDto> getActiveVacancies(int page, int size, String sortBy) {
+    public Page<VacancyDto> getActiveVacancies(int page, int size, String sortBy, String direction) {
+        Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction) ? Sort.Direction.ASC : Sort.Direction.DESC;
+
         if ("responses".equals(sortBy)) {
             Pageable pageable = PageRequest.of(page, size);
             return vacancyRepository.findByIsActiveTrueOrderByResponsesCountDesc(pageable).map(this::mapToDto);
         }
 
-        Pageable pageable = PageRequest.of(page, size, Sort.by("updatedTime").descending());
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortDirection, sortBy));
         return vacancyRepository.findByIsActiveTrue(pageable).map(this::mapToDto);
     }
 

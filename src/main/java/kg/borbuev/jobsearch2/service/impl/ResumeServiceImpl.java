@@ -32,15 +32,10 @@ public class ResumeServiceImpl implements ResumeService {
     private final CategoryRepository categoryRepository;
 
     @Override
-    public Page<ResumeDto> getResumesList(int page, int size, String sortBy) {
-        Sort sort;
-        if ("salaryFrom".equals(sortBy)) {
-            sort = Sort.by("salaryFrom").ascending();
-        } else {
-            sort = Sort.by("updatedTime").descending();
-        }
+    public Page<ResumeDto> getResumesList(int page, int size, String sortBy, String direction) {
+        Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction) ? Sort.Direction.ASC : Sort.Direction.DESC;
 
-        Pageable pageable = PageRequest.of(page, size, sort);
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortDirection, sortBy));
         return resumeRepository.findAll(pageable).map(this::mapToDto);
     }
 
@@ -117,9 +112,25 @@ public class ResumeServiceImpl implements ResumeService {
         resume.setCity(resumeDto.getCity());
         resume.setSalaryFrom(resumeDto.getSalaryFrom());
         resume.setSalaryTo(resumeDto.getSalaryTo());
-        resume.setExperiences(resumeDto.getExperiences());
-        resume.setEducations(resumeDto.getEducations());
         resume.setUpdatedTime(LocalDateTime.now());
+
+        if (resumeDto.getExperiences() != null) {
+            resumeDto.getExperiences().forEach(exp -> exp.setResume(resume));
+            resume.getExperiences().clear();
+            resume.getExperiences().addAll(resumeDto.getExperiences());
+        }
+
+        if (resumeDto.getEducations() != null) {
+            resumeDto.getEducations().forEach(edu -> edu.setResume(resume));
+            resume.getEducations().clear();
+            resume.getEducations().addAll(resumeDto.getEducations());
+        }
+
+        if (resumeDto.getContacts() != null) {
+            resumeDto.getContacts().forEach(contact -> contact.setResume(resume));
+            resume.getContacts().clear();
+            resume.getContacts().addAll(resumeDto.getContacts());
+        }
 
         resumeRepository.save(resume);
         return mapToDto(resume);
