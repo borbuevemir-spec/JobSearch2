@@ -11,6 +11,7 @@ uploads/
 *.jpeg
 
 ### STS ###
+.env
 .apt_generated
 .classpath
 .factorypath

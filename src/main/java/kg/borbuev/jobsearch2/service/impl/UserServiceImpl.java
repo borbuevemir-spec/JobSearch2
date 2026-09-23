@@ -1,5 +1,7 @@
 package kg.borbuev.jobsearch2.service.impl;
 
+import jakarta.mail.MessagingException;
+import jakarta.servlet.http.HttpServletRequest;
 import kg.borbuev.jobsearch2.dto.UserDto;
 import kg.borbuev.jobsearch2.exception.EmailUniquenessException;
 import kg.borbuev.jobsearch2.exception.PhoneNumberUniquenessException;
@@ -7,15 +9,19 @@ import kg.borbuev.jobsearch2.exception.UserNotFoundException;
 import kg.borbuev.jobsearch2.model.Role;
 import kg.borbuev.jobsearch2.model.User;
 import kg.borbuev.jobsearch2.repository.UserRepository;
+import kg.borbuev.jobsearch2.service.EmailService;
 import kg.borbuev.jobsearch2.service.UserService;
+import kg.borbuev.jobsearch2.util.Utility;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 import java.util.List;
 import java.util.UUID;
 
@@ -25,6 +31,7 @@ public class UserServiceImpl implements UserService {
 
     private final PasswordEncoder encoder;
     private final UserRepository userRepository;
+    private final EmailService emailService;
 
     @Override
     public List<UserDto> getUsersList() {
@@ -181,6 +188,36 @@ public class UserServiceImpl implements UserService {
         org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(page, size);
         return userRepository.findByAccountType(kg.borbuev.jobsearch2.enums.AccountType.EMPLOYER, pageable)
                 .map(this::mapToDto);
+    }
+
+    @Override
+    public void updateResetPasswordToken(String token, String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("Could not find any user with the email " + email));
+        user.setResetPasswordToken(token);
+        userRepository.saveAndFlush(user);
+    }
+
+    @Override
+    public User getByResetPasswordToken(String token) {
+        return userRepository.findByResetPasswordToken(token).orElseThrow(() -> new UsernameNotFoundException("User not found"));
+    }
+
+    @Override
+    public void updatePassword(User user, String newPassword) {
+        String encodedPassword = encoder.encode(newPassword);
+        user.setPassword(encodedPassword);
+        user.setResetPasswordToken(null);
+        userRepository.saveAndFlush(user);
+    }
+
+    @Override
+    public void makeResetPasswordLink(HttpServletRequest request) throws UsernameNotFoundException, MessagingException, UnsupportedEncodingException {
+        String email = request.getParameter("email");
+        String token = UUID.randomUUID().toString();
+        updateResetPasswordToken(token, email);
+        String resetPasswordTokenLink = Utility.getSiteUrl(request) + "/auth/reset_password?token=" + token;
+        emailService.sendEmail(email, resetPasswordTokenLink);
     }
 
     private UserDto mapToDto(User user) {
