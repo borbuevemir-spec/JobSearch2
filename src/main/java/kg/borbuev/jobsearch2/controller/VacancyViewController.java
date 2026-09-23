@@ -22,7 +22,7 @@ public class VacancyViewController {
     private final UserService userService;
 
     @GetMapping("/create")
-    public String showCreateForm(Model model, Authentication authentication) {
+    public String showCreateForm(Model model) {
         model.addAttribute("vacancyDto", new VacancyDto());
         return "vacancy_create";
     }

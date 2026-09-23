@@ -65,6 +65,9 @@
                         </div>
                         <div class="card-footer bg-white border-0 d-flex gap-2 pb-3">
                             <form action="/vacancies/${vacancy.id}/refresh" method="POST" class="w-50">
+                                <#if _csrf??>
+                                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                                </#if>
                                 <button type="submit" class="btn btn-primary btn-sm w-100 shadow-sm">Обновить</button>
                             </form>
                             <a href="/vacancies/${vacancy.id}/edit" class="btn btn-outline-success btn-sm w-50 shadow-sm">Редактировать</a>
@@ -111,6 +114,9 @@
                         </div>
                         <div class="card-footer bg-white border-0 d-flex gap-2 pb-3">
                             <form action="/resumes/${resume.id}/refresh" method="POST" class="w-50">
+                                <#if _csrf??>
+                                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                                </#if>
                                 <button type="submit" class="btn btn-primary btn-sm w-100 shadow-sm">Обновить</button>
                             </form>
                             <a href="/resumes/${resume.id}/edit" class="btn btn-outline-success btn-sm w-50 shadow-sm">Редактировать</a>

@@ -1,6 +1,5 @@
 package kg.borbuev.jobsearch2.controller;
 
-import jakarta.validation.Valid;
 import kg.borbuev.jobsearch2.dto.ResumeDto;
 import kg.borbuev.jobsearch2.dto.UserDto;
 import kg.borbuev.jobsearch2.dto.VacancyDto;
@@ -116,11 +115,11 @@ public class ProfileViewController {
             try {
                 String uploadDir = System.getProperty("user.dir") + File.separator + "uploads" + File.separator;
                 File dir = new File(uploadDir);
-                if (!dir.exists()) {
-                    dir.mkdirs();
+                if (!dir.exists() && !dir.mkdirs()) {
+                    throw new IOException("Failed to create directory: " + dir.getAbsolutePath());
                 }
 
-                String uniqueFileName = UUID.randomUUID().toString() + "_" + file.getOriginalFilename();
+                String uniqueFileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
                 File destinationFile = new File(uploadDir + uniqueFileName);
                 file.transferTo(destinationFile);
 

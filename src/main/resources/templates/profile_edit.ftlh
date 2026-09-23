@@ -16,6 +16,9 @@
                         </div>
                     </#if>
                     <form action="/profile/edit" method="POST" enctype="multipart/form-data">
+                        <#if _csrf??>
+                            <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                        </#if>
                         <input type="hidden" name="id" value="${(user.id)!'0'}">
                         <input type="hidden" name="accountType" value="${(user.accountType?string)!''}">
                         <input type="hidden" name="password" value="${user.password!''}">
