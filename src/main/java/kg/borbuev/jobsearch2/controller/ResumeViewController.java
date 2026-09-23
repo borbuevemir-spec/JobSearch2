@@ -43,6 +43,7 @@ public class ResumeViewController {
                                      HttpServletRequest request) {
 
         if (bindingResult.hasErrors()) {
+            bindingResult.getAllErrors().forEach(System.out::println);
             CsrfToken csrfToken = (CsrfToken) request.getAttribute(CsrfToken.class.getName());
             if (csrfToken != null) {
                 model.addAttribute("_csrf", csrfToken);
@@ -89,16 +90,36 @@ public class ResumeViewController {
             Model model,
             @RequestParam(value = "page", defaultValue = "0") int page,
             @RequestParam(value = "size", defaultValue = "10") int size,
-            @RequestParam(value = "sortBy", defaultValue = "updatedTime") String sortBy) {
+            @RequestParam(value = "sortOrder", defaultValue = "updatedTime_desc") String sortOrder) {
+
+        String sortBy = "updatedTime";
+        String direction = "desc";
+
+        if (sortOrder != null && sortOrder.contains("_")) {
+            String[] parts = sortOrder.split("_");
+            sortBy = parts[0];
+            direction = parts[1];
+        }
 
         Page<ResumeDto> resumePage =
-                resumeService.getResumesList(page, size, sortBy);
+                resumeService.getResumesList(page, size, sortBy, direction);
 
         model.addAttribute("resumes", resumePage.getContent());
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", resumePage.getTotalPages());
         model.addAttribute("sortBy", sortBy);
+        model.addAttribute("direction", direction);
+        model.addAttribute("sortOrder", sortOrder);
 
         return "resumes_list";
+    }
+
+    @ModelAttribute("user")
+    public UserDto addCurrentUserToModel(Authentication authentication) {
+        if (authentication != null && authentication.isAuthenticated()
+                && !authentication.getName().equals("anonymousUser")) {
+            return userService.getByEmail(authentication.getName());
+        }
+        return null;
     }
 }

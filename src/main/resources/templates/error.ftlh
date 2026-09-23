@@ -325,7 +325,7 @@
             </div>
             <div class="content">
                 <h1>${status}</h1>
-                <h2><span data-l10n>UH OH</span>! <span data-l10n>${reason}</span></h2>
+                <h2><span data-l10n>UH OH</span>! <span data-l10n>${reason!'Произошла непредвиденная ошибка на сервере'}</span></h2>
 
                 <#if details??>
                     <ul class="details">

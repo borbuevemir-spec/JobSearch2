@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Entity
 @Table(name = "responded_applicants")
 @Getter
@@ -28,4 +30,7 @@ public class RespondedApplicant {
 
     @Column(name = "confirmation")
     private Boolean confirmation;
+
+    @OneToMany(mappedBy = "respondedApplicant", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Message> messages;
 }

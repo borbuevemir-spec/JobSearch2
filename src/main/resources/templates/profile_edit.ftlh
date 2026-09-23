@@ -6,16 +6,29 @@
             <div class="card shadow-sm border-0 rounded-3 p-4 bg-light">
                 <div class="card-body">
                     <h3 class="card-title fw-bold text-center mb-4">Редактирование профиля</h3>
-                    <form action="/profile/edit" method="POST">
+                    <#if bindingResult?? && bindingResult.hasErrors()>
+                        <div class="alert alert-danger small py-2">
+                            <ul class="mb-0">
+                                <#list bindingResult.allErrors as error>
+                                    <li>${error.defaultMessage}</li>
+                                </#list>
+                            </ul>
+                        </div>
+                    </#if>
+                    <form action="/profile/edit" method="POST" enctype="multipart/form-data">
+                        <#if _csrf??>
+                            <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                        </#if>
                         <input type="hidden" name="id" value="${(user.id)!'0'}">
-                        <input type="hidden" name="accountType" value="${(user.accountType)!''}">
+                        <input type="hidden" name="accountType" value="${(user.accountType?string)!''}">
+                        <input type="hidden" name="password" value="${user.password!''}">
                         <div class="mb-3">
                             <label for="name" class="form-label small fw-semibold text-secondary">
                                 ${((user.accountType!'') == "EMPLOYER")?then("Название компании", "Имя")}
                             </label>
                             <input type="text" class="form-control px-3" id="name" name="name" value="${user.name!''}" required>
                         </div>
-                        <#if user.accountType != "EMPLOYER">
+                        <#if (user.accountType!'') != "EMPLOYER">
                             <div class="mb-3">
                                 <label for="surname" class="form-label small fw-semibold text-secondary">Фамилия</label>
                                 <input type="text" class="form-control px-3" id="surname" name="surname" value="${user.surname!''}" required>
@@ -27,6 +40,7 @@
                         <#else>
                             <input type="hidden" name="surname" value="Company">
                         </#if>
+
                         <div class="mb-3">
                             <label for="email" class="form-label small fw-semibold text-secondary">Электронная почта</label>
                             <input type="email" class="form-control px-3 bg-white" id="email" name="email" value="${user.email!''}" readonly>
@@ -36,8 +50,8 @@
                             <input type="tel" class="form-control px-3" id="phone" name="phone" value="${user.phone!''}" required>
                         </div>
                         <div class="mb-4">
-                            <label for="avatarUrl" class="form-label small fw-semibold text-secondary">Ссылка на аватар</label>
-                            <input type="url" class="form-control px-3" id="avatarUrl" name="avatarUrl" value="${user.avatarUrl!'https://example.com'}" required>
+                            <label for="avatarFile" class="form-label small fw-semibold text-secondary">Фото профиля (Аватар)</label>
+                            <input type="file" class="form-control px-3" id="avatarFile" name="avatarFile" accept="image/*">
                         </div>
                         <div class="d-flex gap-2">
                             <a href="/profile" class="btn btn-outline-secondary w-50 py-2 fw-semibold">Отмена</a>

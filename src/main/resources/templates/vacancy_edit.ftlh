@@ -141,6 +141,9 @@
                 <p>Внесите изменения в поля ниже для обновления публикации</p>
             </div>
             <form action="/vacancies/${vacancyDto.id}/edit" method="POST">
+                <#if _csrf??>
+                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                </#if>
                 <div class="form-group">
                     <label for="title">Название должности</label>
                     <@spring.formInput "vacancyDto.title" 'placeholder="Название должности" required' />
@@ -161,6 +164,14 @@
                     <div style="display: flex; gap: 10px;">
                         <@spring.formInput "vacancyDto.salaryFrom" 'type="number" placeholder="От" min="0" style="flex: 1;"' />
                         <@spring.formInput "vacancyDto.salaryTo" 'type="number" placeholder="До" min="0" style="flex: 1;"' />
+                    </div>
+                    <#if spring.status??><span class="error-text"><@spring.showErrors "" /></span></#if>
+                </div>
+                <div class="form-group">
+                    <label>Требуемый опыт работы (в годах)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <@spring.formInput "vacancyDto.expFrom" 'type="number" placeholder="От" min="0" style="flex: 1;"' />
+                        <@spring.formInput "vacancyDto.expTo" 'type="number" placeholder="До" min="0" style="flex: 1;"' />
                     </div>
                     <#if spring.status??><span class="error-text"><@spring.showErrors "" /></span></#if>
                 </div>

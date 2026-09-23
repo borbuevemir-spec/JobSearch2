@@ -1,7 +1,7 @@
 <#import "./layout.ftlh" as layout>
 <@layout.layout>
-    <link rel="preconnect" href="https://bunny.net" crossorigin>
-    <link href="https://bunny.net/css?family=Nunito+Sans:400,600,700" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+    <link href="https://fonts.bunny.net/css?family=Nunito+Sans:400,600,700" rel="stylesheet">
 
     <style>
         :root {
@@ -149,6 +149,9 @@
                 </div>
             </#if>
             <form action="/auth/login" method="post">
+                <#if _csrf??>
+                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                </#if>
                 <div class="form-group">
                     <label for="username">Электронная почта</label>
                     <input type="email" id="username" name="username" placeholder="example@gmail.com" required autocomplete="email">

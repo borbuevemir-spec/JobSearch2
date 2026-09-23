@@ -44,10 +44,11 @@ public class ResumeController {
     public ResponseEntity<Page<ResumeDto>> getAll(
             @RequestParam(value = "page", defaultValue = "0") int page,
             @RequestParam(value = "size", defaultValue = "10") int size,
-            @RequestParam(value = "sortBy", defaultValue = "updatedTime") String sortBy) {
+            @RequestParam(value = "sortBy", defaultValue = "updatedTime") String sortBy,
+            @RequestParam(value = "direction", defaultValue = "desc") String direction) {
 
         Page<ResumeDto> resumesPage =
-                resumeService.getResumesList(page, size, sortBy);
+                resumeService.getResumesList(page, size, sortBy, direction);
 
         return ResponseEntity.ok(resumesPage);
     }

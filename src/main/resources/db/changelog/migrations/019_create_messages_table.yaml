@@ -30,3 +30,10 @@ databaseChangeLog:
                   type: timestamp
                   constraints:
                     nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: messages
+            baseColumnNames: responded_applicant_id
+            constraintName: fk_messages_responded_applicant_cascade
+            referencedTableName: responded_applicants
+            referencedColumnNames: id
+            onDelete: CASCADE

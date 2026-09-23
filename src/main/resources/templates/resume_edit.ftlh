@@ -143,9 +143,8 @@
             </div>
             <form action="" method="POST">
                 <#if _csrf??>
-                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
                 </#if>
-                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                 <div class="form-group">
                     <label for="title">Желаемая должность</label>
                     <@spring.formInput "resumeDto.title" 'placeholder="Желаемая должность" required' />
@@ -168,6 +167,59 @@
                         <@spring.formInput "resumeDto.salaryTo" 'type="number" placeholder="До" min="0" style="flex: 1;"' />
                     </div>
                     <#if spring.status??><span class="error-text"><@spring.showErrors "" /></span></#if>
+                </div>
+                <div class="form-header" style="margin-top: 40px; margin-bottom: 20px;">
+                    <h2 style="font-size: 20px; font-weight: 700; margin: 0; color: var(--accent-color);">Опыт работы</h2>
+                </div>
+                <div class="form-group">
+                    <label>Название компании</label>
+                    <input type="text" name="experiences[0].companyName" value="${(resumeDto.experiences[0].companyName)!''}"/>
+                </div>
+                <div class="form-group">
+                    <label>Должность</label>
+                    <input type="text" name="experiences[0].position" value="${(resumeDto.experiences[0].position)!''}" required/>
+                </div>
+                <div class="form-group">
+                    <label>Обязанности и достижения</label>
+                    <textarea name="experiences[0].responsibilities">${(resumeDto.experiences[0].responsibilities)!''}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Опыт работы в годах на этой позиции</label>
+                    <input type="number" name="experiences[0].years" value="${(resumeDto.experiences[0].years)!''}" min="0"/>
+                </div>
+                <div class="form-header" style="margin-top: 40px; margin-bottom: 20px;">
+                    <h2 style="font-size: 20px; font-weight: 700; margin: 0; color: var(--accent-color);">Образование</h2>
+                </div>
+                <div class="form-group">
+                    <label>Учебное заведение</label>
+                    <input type="text" name="educations[0].institution" value="${(resumeDto.educations[0].institution)!''}" required/>
+                </div>
+                <div class="form-group">
+                    <label>Специальность / Направление</label>
+                    <input type="text" name="educations[0].program" value="${(resumeDto.educations[0].program)!''}" required/>
+                </div>
+                <div class="form-group">
+                    <label>Степень / Квалификация</label>
+                    <input type="text" name="educations[0].degree" value="${(resumeDto.educations[0].degree)!''}" required/>
+                </div>
+                <div class="form-group">
+                    <label>Период обучения</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="date" name="educations[0].startDate" value="${(resumeDto.educations[0].startDate)!''}" required style="flex: 1;"/>
+                        <input type="date" name="white" name="educations[0].endDate" value="${(resumeDto.educations[0].endDate)!''}" required style="flex: 1;"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Тип связи</label>
+                    <select name="contacts[0].type.id" class="form-select" required>
+                        <option value="1" ${( ((resumeDto.contacts[0].type.id)!0) == 1 )?string('selected', '')}>Телефон</option>
+                        <option value="2" ${( ((resumeDto.contacts[0].type.id)!0) == 2 )?string('selected', '')}>Telegram</option>
+                        <option value="3" ${( ((resumeDto.contacts[0].type.id)!0) == 3 )?string('selected', '')}>Электронная почта</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Значение</label>
+                    <input type="text" name="contacts[0].contactValue" value="${(resumeDto.contacts[0].contactValue)!''}" class="form-control"/>
                 </div>
                 <button type="submit" class="btn-submit">Сохранить изменения</button>
                 <a href="/profile" class="btn-cancel">Отмена</a>

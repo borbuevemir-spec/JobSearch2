@@ -1,6 +1,7 @@
 package kg.borbuev.jobsearch2.service;
 
 import kg.borbuev.jobsearch2.dto.UserDto;
+import org.springframework.data.domain.Page;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
@@ -26,4 +27,7 @@ public interface UserService {
     boolean existsByEmail(String email);
 
     void uploadAvatar(Long id, MultipartFile file);
+
+    Page<UserDto> getCompaniesList(int page, int size);
+
 }

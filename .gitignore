@@ -5,6 +5,10 @@ target/
 !**/src/test/**/target/
 
 uploads/
+*.db
+*.png
+*.jpg
+*.jpeg
 
 ### STS ###
 .apt_generated
