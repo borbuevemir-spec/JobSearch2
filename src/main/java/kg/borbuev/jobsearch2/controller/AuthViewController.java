@@ -120,6 +120,5 @@ public class AuthViewController {
         } catch (Exception e) {
             return "redirect:/auth/login";
         }
-
     }
 }

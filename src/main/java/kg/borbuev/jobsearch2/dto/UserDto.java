@@ -15,34 +15,32 @@ public class UserDto {
 
     private Long id;
 
-    @NotBlank(message = "Name is required")
+    @NotBlank(message = "{user.name.required}")
     private String name;
 
-    @NotBlank(message = "Surname is required")
+    @NotBlank(message = "{user.surname.required}")
     private String surname;
 
-    @NotBlank(message = "Password is required")
-    @Size(min = 8, max = 24, message = "Password length must be between 8 and 24")
-    @Pattern(regexp = "^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,24}$",
-            message = "Password should contain at least one uppercase letter and one number")
+    @NotBlank(message = "{user.password.required}")
+    @Size(min = 8, max = 24, message = "{user.password.size}")
+    @Pattern(regexp = "^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,24}$", message = "{user.password.pattern}")
     private String password;
 
-    @NotBlank(message = "Email is required")
-    @Email(message = "Invalid email address format")
+    @NotBlank(message = "{user.email.required}")
+    @Email(message = "{user.email.invalid}")
     private String email;
 
-    @NotBlank(message = "Phone number is required")
-    @Pattern(regexp = "^\\+?\\d{1,4}?[-.\\s]?\\(?\\d{1,3}?\\)?[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,9}$",
-            message = "Invalid phone number format")
+    @NotBlank(message = "{user.phone.required}")
+    @Pattern(regexp = "^\\+?\\d{1,4}?[-.\\s]?\\(?\\d{1,3}?\\)?[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,9}$", message = "{user.phone.invalid}")
     private String phone;
 
-    @NotNull(message = "Account type is required")
+    @NotNull(message = "{user.account_type.required}")
     private AccountType accountType;
 
     private String avatarUrl;
 
-    @NotNull(message = "Age is required")
-    @Min(value = 14, message = "Age must be at least 14")
-    @Max(value = 100, message = "Age must be less than 100")
+    @NotNull(message = "{user.age.required}")
+    @Min(value = 14, message = "{user.age.min}")
+    @Max(value = 100, message = "{user.age.max}")
     private Integer age;
 }

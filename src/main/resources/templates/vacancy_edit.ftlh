@@ -137,46 +137,46 @@
     <div class="form-container">
         <div class="form-card">
             <div class="form-header">
-                <h1>Редактирование вакансии</h1>
-                <p>Внесите изменения в поля ниже для обновления публикации</p>
+                <h1><@spring.message "vacancy.edit.title"/></h1>
+                <p><@spring.message "vacancy.edit.subtitle"/></p>
             </div>
-            <form action="/vacancies/${vacancyDto.id}/edit" method="POST">
+            <form action="/vacancies/${vacancyDto.id}/edit" method="POST" novalidate>
                 <#if _csrf??>
                     <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
                 </#if>
                 <div class="form-group">
-                    <label for="title">Название должности</label>
-                    <@spring.formInput "vacancyDto.title" 'placeholder="Название должности" required' />
-                    <#if spring.status??><span class="error-text"><@spring.showErrors "" /></span></#if>
+                    <label for="title"><@spring.message "vacancy.create.label.title"/></label>
+                    <@spring.formInput "vacancyDto.title" 'placeholder="${springMacroRequestContext.getMessage(\"vacancy.create.ph.title\")}" required' />
+                    <#if spring.status??><span class="error-text"><@spring.showErrors "<br>" "error-text" /></span></#if>
                 </div>
                 <div class="form-group">
-                    <label for="description">Описание обязанностей и требований</label>
-                    <@spring.formTextarea "vacancyDto.description" 'placeholder="Требования к кандидату..." required' />
-                    <#if spring.status??><span class="error-text"><@spring.showErrors "" /></span></#if>
+                    <label for="description"><@spring.message "vacancy.create.label.desc"/></label>
+                    <@spring.formTextarea "vacancyDto.description" 'placeholder="${springMacroRequestContext.getMessage(\"vacancy.create.ph.desc\")}" required' />
+                    <#if spring.status??><span class="error-text"><@spring.showErrors "<br>" "error-text" /></span></#if>
                 </div>
                 <div class="form-group">
-                    <label for="city">Город</label>
-                    <@spring.formInput "vacancyDto.city" 'placeholder="Город" required' />
-                    <#if spring.status??><span class="error-text"><@spring.showErrors "" /></span></#if>
+                    <label for="city"><@spring.message "resume.create.label.city"/></label>
+                    <@spring.formInput "vacancyDto.city" 'placeholder="${springMacroRequestContext.getMessage(\"resume.create.ph.city\")}" required' />
+                    <#if spring.status??><span class="error-text"><@spring.showErrors "<br>" "error-text" /></span></#if>
                 </div>
                 <div class="form-group">
-                    <label>Заработная плата</label>
+                    <label><@spring.message "resume.create.label.salary"/></label>
                     <div style="display: flex; gap: 10px;">
-                        <@spring.formInput "vacancyDto.salaryFrom" 'type="number" placeholder="От" min="0" style="flex: 1;"' />
-                        <@spring.formInput "vacancyDto.salaryTo" 'type="number" placeholder="До" min="0" style="flex: 1;"' />
+                        <@spring.formInput "vacancyDto.salaryFrom" 'type="number" placeholder="${springMacroRequestContext.getMessage(\"resume.create.ph.salary.from\")}" min="0" style="flex: 1;"' />
+                        <@spring.formInput "vacancyDto.salaryTo" 'type="number" placeholder="${springMacroRequestContext.getMessage(\"resume.create.ph.salary.to\")}" min="0" style="flex: 1;"' />
                     </div>
-                    <#if spring.status??><span class="error-text"><@spring.showErrors "" /></span></#if>
+                    <#if spring.status??><span class="error-text"><@spring.showErrors "<br>" "error-text" /></span></#if>
                 </div>
                 <div class="form-group">
-                    <label>Требуемый опыт работы (в годах)</label>
+                    <label><@spring.message "vacancy.create.label.exp"/></label>
                     <div style="display: flex; gap: 10px;">
-                        <@spring.formInput "vacancyDto.expFrom" 'type="number" placeholder="От" min="0" style="flex: 1;"' />
-                        <@spring.formInput "vacancyDto.expTo" 'type="number" placeholder="До" min="0" style="flex: 1;"' />
+                        <@spring.formInput "vacancyDto.expFrom" 'type="number" placeholder="${springMacroRequestContext.getMessage(\"resume.create.ph.salary.from\")}" min="0" style="flex: 1;"' />
+                        <@spring.formInput "vacancyDto.expTo" 'type="number" placeholder="${springMacroRequestContext.getMessage(\"resume.create.ph.salary.to\")}" min="0" style="flex: 1;"' />
                     </div>
-                    <#if spring.status??><span class="error-text"><@spring.showErrors "" /></span></#if>
+                    <#if spring.status??><span class="error-text"><@spring.showErrors "<br>" "error-text" /></span></#if>
                 </div>
-                <button type="submit" class="btn-submit">Сохранить изменения</button>
-                <a href="/profile" class="btn-cancel">Отмена</a>
+                <button type="submit" class="btn-submit"><@spring.message "vacancy.edit.btn.submit"/></button>
+                <a href="/profile" class="btn-cancel"><@spring.message "resume.create.btn.cancel"/></a>
             </form>
         </div>
     </div>

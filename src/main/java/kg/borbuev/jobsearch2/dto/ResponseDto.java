@@ -13,10 +13,10 @@ import lombok.NoArgsConstructor;
 public class ResponseDto {
     private Long id;
 
-    @NotNull(message = "Resume ID is required to apply")
+    @NotNull(message = "{response.resume_id.required}")
     private Long resumeId;
 
-    @NotNull(message = "Vacancy ID is required to apply")
+    @NotNull(message = "{response.vacancy_id.required}")
     private Long vacancyId;
 
     private Boolean confirmation;

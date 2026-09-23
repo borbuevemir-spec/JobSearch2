@@ -17,26 +17,26 @@ import java.time.LocalDateTime;
 public class VacancyDto {
     private Long id;
 
-    @NotBlank(message = "Title is required")
-    @Size(max = 100, message = "Title cannot exceed 100 characters")
+    @NotBlank(message = "{resume.vacancy.title.required}")
+    @Size(max = 100, message = "{resume.vacancy.title.max}")
     private String title;
 
-    @NotBlank(message = "Description is required")
+    @NotBlank(message = "{resume.vacancy.description.required}")
     private String description;
 
-    @NotBlank(message = "City is required")
+    @NotBlank(message = "{resume.vacancy.city.required}")
     private String city;
 
-    @PositiveOrZero(message = "Salary from must be positive or zero")
+    @PositiveOrZero(message = "{resume.vacancy.salary.from.positive}")
     private Integer salaryFrom;
 
-    @PositiveOrZero(message = "Salary to must be positive or zero")
+    @PositiveOrZero(message = "{resume.vacancy.salary.to.positive}")
     private Integer salaryTo;
 
-    @PositiveOrZero(message = "Experience from must be positive or zero")
+    @PositiveOrZero(message = "{vacancy.exp.from.positive}")
     private Integer expFrom;
 
-    @PositiveOrZero(message = "Experience to must be positive or zero")
+    @PositiveOrZero(message = "{vacancy.exp.to.positive}")
     private Integer expTo;
 
     private Boolean isActive;
