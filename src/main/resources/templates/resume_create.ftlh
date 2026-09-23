@@ -144,6 +144,9 @@
                 <p>Опишите ваши навыки и опыт, чтобы работодатели могли вас найти</p>
             </div>
             <form action="" method="POST">
+                <#if _csrf??>
+                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                </#if>
                 <div class="form-group">
                     <label for="title">Желаемая должность</label>
                     <@spring.formInput "resumeDto.title" 'placeholder="Например: Junior Java Developer" required' />

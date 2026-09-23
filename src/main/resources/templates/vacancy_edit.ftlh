@@ -141,6 +141,9 @@
                 <p>Внесите изменения в поля ниже для обновления публикации</p>
             </div>
             <form action="/vacancies/${vacancyDto.id}/edit" method="POST">
+                <#if _csrf??>
+                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                </#if>
                 <div class="form-group">
                     <label for="title">Название должности</label>
                     <@spring.formInput "vacancyDto.title" 'placeholder="Название должности" required' />

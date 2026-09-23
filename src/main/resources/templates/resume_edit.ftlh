@@ -142,6 +142,9 @@
                 <p>Внесите изменения в поля ниже для обновления информации</p>
             </div>
             <form action="" method="POST">
+                <#if _csrf??>
+                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                </#if>
                 <div class="form-group">
                     <label for="title">Желаемая должность</label>
                     <@spring.formInput "resumeDto.title" 'placeholder="Желаемая должность" required' />

@@ -139,6 +139,9 @@
                 <p>Заполните параметры, чтобы опубликовать позицию на JobSearch</p>
             </div>
             <form action="/vacancies/create" method="POST">
+                <#if _csrf??>
+                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+                </#if>
                 <div class="form-group">
                     <label for="title">Название должности</label>
                     <@spring.formInput "vacancyDto.title" 'placeholder="Например: Java Разработчик (Middle)" required' />
