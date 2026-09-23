@@ -4,10 +4,12 @@ import kg.borbuev.jobsearch2.dto.UserDto;
 import kg.borbuev.jobsearch2.exception.EmailUniquenessException;
 import kg.borbuev.jobsearch2.exception.PhoneNumberUniquenessException;
 import kg.borbuev.jobsearch2.exception.UserNotFoundException;
+import kg.borbuev.jobsearch2.model.Role;
 import kg.borbuev.jobsearch2.model.User;
 import kg.borbuev.jobsearch2.repository.UserRepository;
 import kg.borbuev.jobsearch2.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -57,11 +59,13 @@ public class UserServiceImpl implements UserService {
         user.setIsEnabled(Boolean.TRUE);
         user.setAge(userDto.getAge());
 
+        Role role = new Role();
         switch (userDto.getAccountType()) {
-            case EMPLOYER -> user.setRoleId(3L);
-            case ADMIN -> user.setRoleId(1L);
-            default -> user.setRoleId(2L);
+            case EMPLOYER -> role.setId(3L);
+            case ADMIN -> role.setId(1L);
+            default -> role.setId(2L);
         }
+        user.setRole(role);
 
         userRepository.save(user);
         return mapToDto(user);
@@ -73,12 +77,17 @@ public class UserServiceImpl implements UserService {
 
         user.setName(userDto.getName());
         user.setSurname(userDto.getSurname());
-        user.setEmail(userDto.getEmail());
-        user.setPassword(userDto.getPassword());
         user.setPhoneNumber(userDto.getPhone());
-        user.setAccountType(userDto.getAccountType());
-        user.setAvatar(userDto.getAvatarUrl());
         user.setAge(userDto.getAge());
+
+        if (userDto.getAvatarUrl() != null && !userDto.getAvatarUrl().trim().isEmpty()) {
+            user.setAvatar(userDto.getAvatarUrl());
+        }
+
+        if (userDto.getPassword() != null && !userDto.getPassword().trim().isEmpty()
+                && !userDto.getPassword().equals(user.getPassword())) {
+            user.setPassword(encoder.encode(userDto.getPassword()));
+        }
 
         userRepository.save(user);
         return mapToDto(user);
@@ -165,6 +174,13 @@ public class UserServiceImpl implements UserService {
         } catch (IOException e) {
             throw new RuntimeException("Failed to upload avatar file on the server. Reason: " + e.getMessage());
         }
+    }
+
+    @Override
+    public Page<UserDto> getCompaniesList(int page, int size) {
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(page, size);
+        return userRepository.findByAccountType(kg.borbuev.jobsearch2.enums.AccountType.EMPLOYER, pageable)
+                .map(this::mapToDto);
     }
 
     private UserDto mapToDto(User user) {

@@ -1,6 +1,9 @@
 package kg.borbuev.jobsearch2.repository;
 
+import kg.borbuev.jobsearch2.enums.AccountType;
 import kg.borbuev.jobsearch2.model.User;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -26,5 +29,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
         WHERE ra.vacancy_id = :vacancyId
         """, nativeQuery = true)
     List<User> findApplicantsByVacancyId(@Param("vacancyId") Long vacancyId);
+
+   Page<User> findByAccountType(AccountType accountType, Pageable pageable);
 
 }
