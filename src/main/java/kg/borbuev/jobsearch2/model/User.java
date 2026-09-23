@@ -45,6 +45,8 @@ public class User implements UserDetails {
 
     private String avatar;
 
+    private String resetPasswordToken;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "account_type", nullable = false, length = 50)
     private AccountType accountType;

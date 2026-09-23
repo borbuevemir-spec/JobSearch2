@@ -44,3 +44,9 @@ databaseChangeLog:
                 tableName: users
                 columnName: role_id
                 columnDataType: bigint
+            - addColumn:
+                  tableName: users
+                  columns:
+                      - column:
+                            name: reset_password_token
+                            type: varchar(255)
