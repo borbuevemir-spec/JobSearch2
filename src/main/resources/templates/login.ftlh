@@ -159,12 +159,16 @@
                 <div class="form-group">
                     <label for="password">Пароль</label>
                     <input type="password" id="password" name="password" placeholder="Введите пароль" required autocomplete="current-password">
+                    <div style="text-align: right; margin-top: 8px;">
+                        <a href="/auth/forgot_password" style="color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 600; transition: color 0.2s;"
+                           onmouseover="this.style.color='var(--accent-color)'; this.style.textDecoration='underline';"
+                           onmouseout="this.style.color='var(--text-muted)'; this.style.textDecoration='none';">
+                            Забыли пароль?
+                        </a>
+                    </div>
                 </div>
                 <button type="submit" class="btn-submit">Войти</button>
             </form>
-            <div class="login-footer">
-                Еще не зарегистрированы? <a href="/auth/register">Создать аккаунт</a>
-            </div>
         </div>
     </div>
 </@layout.layout>
