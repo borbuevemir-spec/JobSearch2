@@ -4,13 +4,17 @@
 <@layout.layout>
     <div class="container py-4">
         <div class="mb-4">
-            <a href="/vacancies/list" class="btn btn-outline-secondary btn-sm"><@spring.message "vacancy.details.btn.back"/></a>
+            <a href="/vacancies/list" class="btn btn-outline-secondary btn-sm">
+                <@spring.message "vacancy.details.btn.back"/>
+            </a>
         </div>
         <div class="card shadow-sm p-4 border-2">
             <div class="card-body">
                 <span class="badge bg-primary mb-2"><@spring.message "vacancy.details.badge"/></span>
                 <h1 class="display-6 fw-bold text-primary mb-3">${vacancy.title}</h1>
-                <p class="fs-5 text-muted mb-4"><@spring.message "vacancy.details.city"/> <strong>${vacancy.city!"—"}</strong></p>
+                <p class="fs-5 text-muted mb-4">
+                    <@spring.message "vacancy.details.city"/> <strong>${vacancy.city!"—"}</strong>
+                </p>
                 <hr>
                 <h4 class="fw-bold mt-4 mb-3"><@spring.message "vacancy.details.desc.title"/></h4>
                 <div class="p-3 bg-light rounded border text-secondary" style="white-space: pre-line; font-size: 1.1rem; line-height: 1.6;">
@@ -41,7 +45,9 @@
                             <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
                         </#if>
                         <input type="hidden" name="vacancyId" value="${vacancy.id}">
-                        <button type="submit" class="btn btn-success btn-lg px-5 shadow-sm"><@spring.message "vacancy.details.btn.apply"/></button>
+                        <button type="submit" class="btn btn-success btn-lg px-5 shadow-sm">
+                            <@spring.message "vacancy.details.btn.apply"/>
+                        </button>
                     </form>
                 </div>
             </div>

@@ -4,9 +4,12 @@
 <@layout.layout>
     <div class="container py-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="fw-bold m-0"><@spring.message "companies.list.title"/></h2>
+            <h2 class="fw-bold m-0">
+                <@spring.message "companies.list.title"/>
+            </h2>
             <a href="/vacancies/list" class="btn btn-outline-primary btn-sm px-3 shadow-sm">
-                <@spring.message "companies.list.btn.back"/></a>
+                <@spring.message "companies.list.btn.back"/>
+            </a>
         </div>
         <div class="row row-cols-1 row-cols-md-2 g-4">
             <#list companies as company>
@@ -53,27 +56,29 @@
                 <ul class="pagination justify-content-center">
                     <li class="page-item ${(currentPage == 0)?string('disabled', '')}">
                         <a class="page-link shadow-sm"
-                           href="/companies/list?page=${currentPage - 1}
-                           &lang=${springMacroRequestContext.getLocale().getLanguage()}">
-                            <@spring.message "companies.list.pagination.prev"/></a>
+                           href="/companies/list?page=${currentPage - 1}&lang=${springMacroRequestContext.getLocale().getLanguage()}">
+                            <@spring.message "companies.list.pagination.prev"/>
+                        </a>
                     </li>
                     <#list 0..(totalPages - 1) as i>
                         <li class="page-item ${(i == currentPage)?string('active', '')}">
                             <a class="page-link shadow-sm"
-                               href="/companies/list?page=${i}
-                               &lang=${springMacroRequestContext.getLocale().getLanguage()}">${i + 1}</a>
+                               href="/companies/list?page=${i}&lang=${springMacroRequestContext.getLocale().getLanguage()}">
+                                ${i + 1}
+                            </a>
                         </li>
                     </#list>
                     <li class="page-item ${(currentPage == totalPages - 1)?string('disabled', '')}">
                         <a class="page-link shadow-sm"
-                           href="/companies/list?page=${currentPage + 1}
-                           &lang=${springMacroRequestContext.getLocale().getLanguage()}">
-                            <@spring.message "companies.list.pagination.next"/></a>
+                           href="/companies/list?page=${currentPage + 1}&lang=${springMacroRequestContext.getLocale().getLanguage()}">
+                            <@spring.message "companies.list.pagination.next"/>
+                        </a>
                     </li>
                 </ul>
             </nav>
         </#if>
     </div>
+
     <style>
         .transition-hover {
             transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;

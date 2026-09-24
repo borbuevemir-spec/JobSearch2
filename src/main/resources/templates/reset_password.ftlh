@@ -1,8 +1,11 @@
 <#import "/spring.ftl" as spring>
 <#import "./layout.ftlh" as layout>
+
 <@layout.layout>
     <div class="text-center">
-        <h2><@spring.message "pwd.reset.title"/></h2>
+        <h2>
+            <@spring.message "pwd.reset.title"/>
+        </h2>
         <#if error??>
             <b class="text-danger">${error}</b>
         </#if>
