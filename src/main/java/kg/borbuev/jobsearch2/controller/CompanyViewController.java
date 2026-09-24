@@ -21,7 +21,7 @@ import java.util.List;
 public class CompanyViewController {
 
     private final UserService userService;
-    private final VacancyService vacancyService; // ДОБАВЛЕНО
+    private final VacancyService vacancyService;
 
     @GetMapping("/companies/list")
     public String showCompaniesList(
