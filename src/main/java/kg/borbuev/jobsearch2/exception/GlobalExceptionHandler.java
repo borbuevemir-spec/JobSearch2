@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.ui.Model;
 import org.springframework.validation.FieldError;
@@ -18,6 +19,8 @@ import java.util.stream.Collectors;
 @ControllerAdvice
 @RequiredArgsConstructor
 public class GlobalExceptionHandler {
+
+    private final MessageSource messageSource;
 
     @ExceptionHandler({
             UserNotFoundException.class,
@@ -75,7 +78,10 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     private String handleBusinessErrors(HttpServletRequest request, Model model, Exception e) {
         model.addAttribute("status", HttpStatus.BAD_REQUEST.value());
-        String message = (e != null && e.getMessage() != null) ? e.getMessage() : "Неверный формат запроса или некорректные данные.";
+
+        String message = (e != null && e.getMessage() != null) ? e.getMessage() :
+                messageSource.getMessage("error.business.default", null, request.getLocale());
+
         model.addAttribute("reason", message);
         model.addAttribute("details", request);
         return "error";

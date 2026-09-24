@@ -19,4 +19,5 @@ public class LocaleConfig implements WebMvcConfigurer {
 
         return localeChangeInterceptor;
     }
+
 }

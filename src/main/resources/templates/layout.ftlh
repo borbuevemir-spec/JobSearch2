@@ -1,4 +1,5 @@
 <#import '/spring.ftl' as spring>
+
 <#macro layout>
     <!doctype html>
     <html lang="en">
