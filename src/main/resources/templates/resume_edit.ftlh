@@ -35,8 +35,8 @@
                     <@spring.message "resume.create.label.salary"/>
                 </label>
                 <div class="d-flex gap-2">
-                    <@spring.formInput "resumeDto.salaryFrom" 'type="number" class="form-control" placeholder="От"' />
-                    <@spring.formInput "resumeDto.salaryTo" 'type="number" class="form-control" placeholder="До"' />
+                    <@spring.formInput "resumeDto.salaryFrom" 'type="number" class="form-control" placeholder="${springMacroRequestContext.getMessage(\"resume.create.ph.salary.from\")}"' />
+                    <@spring.formInput "resumeDto.salaryTo" 'type="number" class="form-control" placeholder="${springMacroRequestContext.getMessage(\"resume.create.ph.salary.to\")}"' />
                 </div>
             </div>
             <div class="border-top pt-3 mt-4">

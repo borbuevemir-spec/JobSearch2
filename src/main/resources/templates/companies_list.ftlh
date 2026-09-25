@@ -17,7 +17,7 @@
                     <div class="card h-100 shadow-sm border border-light bg-light p-3 rounded-3 transition-hover">
                         <div class="d-flex align-items-center">
                             <div class="me-4">
-                                <img src="${company.avatarUrl!'https://dicebear.com' + company.name}"
+                                <img src="${company.avatarUrl!'https://api.dicebear.com/10.x/lorelei/svg?seed=' + company.name}"
                                      alt="<@spring.message 'companies.list.avatar.alt'/>"
                                      class="rounded-circle shadow-sm"
                                      style="width: 75px; height: 75px; object-fit: cover;">
@@ -78,7 +78,6 @@
             </nav>
         </#if>
     </div>
-
     <style>
         .transition-hover {
             transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;

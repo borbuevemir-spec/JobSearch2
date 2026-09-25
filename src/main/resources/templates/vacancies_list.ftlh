@@ -13,7 +13,8 @@
                     <label for="searchTitle" class="form-label fw-bold small text-secondary mb-1">
                         <@spring.message "vacancies.list.filter.search"/>
                     </label>
-                    <input type="text" name="title" id="searchTitle" class="form-control form-control-sm"
+                    <input type="text" name="search" id="searchTitle" class="form-control form-control-sm"
+                           value="${search!''}"
                            placeholder="${springMacroRequestContext.getMessage('vacancies.list.filter.placeholder')}">
                 </div>
                 <div class="col-md-4">
@@ -27,7 +28,7 @@
                         <#if categories??>
                             <#list categories as cat>
                                 <#if cat.parent??>
-                                    <option value="${cat.id}">${cat.name}</option>
+                                    <option value="${cat.id}" ${(cat.id == selectedCategoryId!0)?string('selected', '')}>${cat.name}</option>
                                 </#if>
                             </#list>
                         <#else>
@@ -41,50 +42,58 @@
                         <@spring.message "vacancies.list.sort.label"/>
                     </label>
                     <select name="sortOrder" id="sortOrder" class="form-select form-select-sm" style="cursor: pointer;">
-                        <option value="updatedTime_desc" ${((sortBy!'') == 'updatedTime' && (direction!'') == 'desc')?then('selected', '')}>
+                        <option value="updatedTime_desc" ${((sortOrder!'') == 'updatedTime_desc')?then('selected', '')}>
                             <@spring.message "vacancies.list.sort.newest"/>
                         </option>
-                        <option value="updatedTime_asc" ${((sortBy!'') == 'updatedTime' && (direction!'') == 'asc')?then('selected', '')}>
+                        <option value="updatedTime_asc" ${((sortOrder!'') == 'updatedTime_asc')?then('selected', '')}>
                             <@spring.message "vacancies.list.sort.oldest"/>
                         </option>
-                        <option value="salaryFrom_asc" ${((sortBy!'') == 'salaryFrom' && (direction!'') == 'asc')?then('selected', '')}>
+                        <option value="salaryFrom_asc" ${((sortOrder!'') == 'salaryFrom_asc')?then('selected', '')}>
                             <@spring.message "vacancies.list.sort.salary_asc"/>
                         </option>
-                        <option value="salaryFrom_desc" ${((sortBy!'') == 'salaryFrom' && (direction!'') == 'desc')?then('selected', '')}>
+                        <option value="salaryFrom_desc" ${((sortOrder!'') == 'salaryFrom_desc')?then('selected', '')}>
                             <@spring.message "vacancies.list.sort.salary_desc"/>
                         </option>
                         <#if vacancies??>
-                            <option value="responses_desc" ${((sortBy!'') == 'responses')?then('selected', '')}>
+                            <option value="responses_desc" ${((sortOrder!'') == 'responses_desc')?then('selected', '')}>
                                 <@spring.message "vacancies.list.sort.responses"/>
                             </option>
                         </#if>
                     </select>
                 </div>
-
             </div>
             <input type="hidden" name="size" value="10">
         </form>
     </div>
+
     <div id="vacancies-container" class="row row-cols-1 g-3">
         <#list vacancies as vacancy>
-            <div class="col vacancy-card" data-category-id="${(vacancy.categoryId?string)!''}">
-                <div class="card shadow-sm p-3">
-                    <div class="card-body">
-                        <h4 class="card-title fw-bold text-primary vacancy-title">${vacancy.title}</h4>
-                        <p class="text-muted mb-2">
-                            <@spring.message "vacancies.list.city"/> ${vacancy.city!"—"}
-                        </p>
-                        <p class="card-text">${vacancy.description}</p>
-                        <h5 class="fw-bold text-success">
-                            <@spring.message "vacancies.list.salary"/> ${vacancy.salaryFrom!0}
-                            <@spring.message "vacancies.list.salary.to"/> ${vacancy.salaryTo!0}
-                            <@spring.message "vacancies.list.currency"/>
-                        </h5>
+            <div class="card w-100 shadow-sm border-1 mb-4 position-relative">
+                <div class="card-body d-flex flex-column gap-2">
+                    <h4 class="fw-bold text-primary mb-1">
+                        <a href="/vacancies/${vacancy.id}" class="text-decoration-none">${vacancy.title}</a>
+                    </h4>
+                    <p class="text-muted mb-1 small">
+                        <@spring.message "vacancy.details.city"/> <strong>${vacancy.city!"—"}</strong>
+                    </p>
+                    <div class="text-secondary mb-3 text-truncate" style="max-width: 90%;">
+                        ${vacancy.description!"—"}
                     </div>
-                    <div class="card-footer bg-white border-0">
-                        <a href="/vacancies/${vacancy.id}" class="btn btn-primary btn-sm px-4">
-                            <@spring.message "vacancies.list.btn.view"/>
-                        </a>
+                    <h5 class="fw-bold text-success mb-4">
+                        <@spring.messageArgs "vacancy.details.salary.value", [vacancy.salaryFrom!0, vacancy.salaryTo!0] />
+                    </h5>
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3">
+                        <div class="d-flex gap-2">
+                            <a href="/vacancies/${vacancy.id}" class="btn btn-primary btn-sm px-4 fw-semibold shadow-sm">
+                                <@spring.message "vacancies.list.btn.more"/>
+                            </a>
+                            <a href="/companies/${vacancy.authorId!1}" class="btn btn-outline-secondary btn-sm px-4 fw-semibold shadow-sm">
+                                <@spring.message "vacancy.list.company.link"/>
+                            </a>
+                        </div>
+                        <small class="text-muted mt-auto" style="font-size: 0.85rem;">
+                            ${(vacancy.updatedTimeFormatted)!"—"}
+                        </small>
                     </div>
                 </div>
             </div>
@@ -102,7 +111,7 @@
             <ul class="pagination justify-content-center">
                 <li class="page-item ${(currentPage == 0)?string('disabled', '')}">
                     <a class="page-link"
-                       href="/vacancies/list?page=${currentPage - 1}&sortOrder=${sortOrder!''}&title=${title!''}&lang=${springMacroRequestContext.getLocale().getLanguage()}"
+                       href="/vacancies/list?page=${currentPage - 1}&sortOrder=${sortOrder!''}&search=${search!''}&categoryId=${selectedCategoryId!''}&lang=${springMacroRequestContext.getLocale().getLanguage()}"
                        aria-label="Previous">
                         <span aria-hidden="true"><@spring.message "vacancies.list.pagination.prev"/></span>
                     </a>
@@ -110,14 +119,14 @@
                 <#list 0..(totalPages - 1) as i>
                     <li class="page-item ${(i == currentPage)?string('active', '')}">
                         <a class="page-link"
-                           href="/vacancies/list?page=${i}&sortOrder=${sortOrder!''}&title=${title!''}&lang=${springMacroRequestContext.getLocale().getLanguage()}">
+                           href="/vacancies/list?page=${i}&sortOrder=${sortOrder!''}&search=${search!''}&categoryId=${selectedCategoryId!''}&lang=${springMacroRequestContext.getLocale().getLanguage()}">
                             ${i + 1}
                         </a>
                     </li>
                 </#list>
                 <li class="page-item ${(currentPage == totalPages - 1)?string('disabled', '')}">
                     <a class="page-link"
-                       href="/vacancies/list?page=${currentPage + 1}&sortOrder=${sortOrder!''}&title=${title!''}&lang=${springMacroRequestContext.getLocale().getLanguage()}"
+                       href="/vacancies/list?page=${currentPage + 1}&sortOrder=${sortOrder!''}&search=${search!''}&categoryId=${selectedCategoryId!''}&lang=${springMacroRequestContext.getLocale().getLanguage()}"
                        aria-label="Next">
                         <span aria-hidden="true"><@spring.message "vacancies.list.pagination.next"/></span>
                     </a>
@@ -132,79 +141,30 @@
             const searchTitle = document.getElementById('searchTitle');
             const filterCategory = document.getElementById('filterCategory');
             const sortOrderSelect = document.getElementById('sortOrder');
-            const vacancyCards = document.querySelectorAll('.vacancy-card');
-            const currentUserEmail = "${(user.email)!''}";
-            const storageKey = currentUserEmail ? 'vacancy_search_filters_' + currentUserEmail : null;
 
-            function saveFilters(filters) {
-
-                if (storageKey) {
-                    localStorage.setItem(storageKey, JSON.stringify(filters));
-                }
-            }
-
-            function restoreFilters() {
-                if (storageKey) {
-                    const savedFilters = localStorage.getItem(storageKey);
-                    return savedFilters ? JSON.parse(savedFilters) : null;
-                }
-                return null;
-            }
-
-            function applyFilters() {
-                const query = searchTitle.value.toLowerCase().trim();
-                const selectedCategory = filterCategory.value;
-
-                vacancyCards.forEach(card => {
-                    const titleText = card.querySelector('.vacancy-title').textContent.toLowerCase();
-                    const cardCategoryId = card.getAttribute('data-category-id');
-
-                    const matchesTitle = titleText.includes(query);
-                    const matchesCategory = !selectedCategory || cardCategoryId === selectedCategory;
-
-                    if (matchesTitle && matchesCategory) {
-                        card.style.display = '';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-
-                const formData = new FormData(filterForm);
-                const filters = Object.fromEntries(formData);
-                saveFilters(filters);
-            }
+            let searchTimeout;
 
             filterForm.addEventListener('submit', function (e) {
-                e.preventDefault();
             });
 
-            searchTitle.addEventListener('input', applyFilters);
-            filterCategory.addEventListener('change', applyFilters);
+            searchTitle.addEventListener('input', function () {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    filterForm.submit();
+                }, 600);
+            });
 
-            sortOrderSelect.addEventListener('change', function () {
-                const formData = new FormData(filterForm);
-                const filters = Object.fromEntries(formData);
-                saveFilters(filters);
+            filterCategory.addEventListener('change', function () {
                 filterForm.submit();
             });
 
-            if (storageKey) {
-                const savedFilters = restoreFilters();
-                if (savedFilters) {
-                    if (savedFilters.title) {
-                        searchTitle.value = savedFilters.title;
-                    }
-                    if (savedFilters.categoryId) {
-                        filterCategory.value = savedFilters.categoryId;
-                    }
-                    if (savedFilters.sortOrder) {
-                        sortOrderSelect.value = savedFilters.sortOrder;
-                    }
+            sortOrderSelect.addEventListener('change', function () {
+                filterForm.submit();
+            });
 
-                    if (savedFilters.title || savedFilters.categoryId) {
-                        applyFilters();
-                    }
-                }
+            if (searchTitle && searchTitle.value.length > 0) {
+                searchTitle.focus();
+                searchTitle.setSelectionRange(searchTitle.value.length, searchTitle.value.length);
             }
         });
     </script>
