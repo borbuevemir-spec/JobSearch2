@@ -4,6 +4,9 @@ import kg.borbuev.jobsearch2.dto.ResumeDto;
 import kg.borbuev.jobsearch2.dto.UserDto;
 import kg.borbuev.jobsearch2.dto.VacancyDto;
 import kg.borbuev.jobsearch2.enums.AccountType;
+import kg.borbuev.jobsearch2.model.RespondedApplicant;
+import kg.borbuev.jobsearch2.repository.ResponseRepository;
+import kg.borbuev.jobsearch2.service.ResponseService;
 import kg.borbuev.jobsearch2.service.ResumeService;
 import kg.borbuev.jobsearch2.service.UserService;
 import kg.borbuev.jobsearch2.service.VacancyService;
@@ -21,8 +24,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Collections;
-import java.util.UUID;
+import java.security.Principal;
+import java.util.*;
 
 @Controller
 @RequiredArgsConstructor
@@ -31,6 +34,8 @@ public class ProfileViewController {
     private final UserService userService;
     private final ResumeService resumeService;
     private final VacancyService vacancyService;
+    private final ResponseService responseService;
+    private final ResponseRepository responseRepository;
 
     @GetMapping("/profile")
     public String showProfilePage(
@@ -133,5 +138,36 @@ public class ProfileViewController {
 
         userService.editUser(currentUser.getId(), userDto);
         return "redirect:/profile";
+    }
+
+    @GetMapping("/responses/applicant")
+    public String showApplicantResponses(Model model, Principal principal) {
+        if (principal == null) {
+            return "redirect:/auth/login";
+        }
+
+        UserDto applicant = userService.getByEmail(principal.getName());
+        model.addAttribute("user", applicant);
+
+        List<VacancyDto> myVacancies = responseService.getRespondedByUserId(applicant.getId());
+        List<Map<String, Object>> applicantVacanciesList = new ArrayList<>();
+
+        for (VacancyDto vacancy : myVacancies) {
+            Map<String, Object> item = new HashMap<>();
+            item.put("vacancy", vacancy);
+
+            List<RespondedApplicant> responses = responseRepository.findByVacancyId(vacancy.getId());
+            Long responseId = responses.stream()
+                    .filter(r -> r.getResume().getApplicant().getId().equals(applicant.getId()))
+                    .map(RespondedApplicant::getId)
+                    .findFirst()
+                    .orElse(null);
+
+            item.put("responseId", responseId);
+            applicantVacanciesList.add(item);
+        }
+
+        model.addAttribute("applicantVacanciesList", applicantVacanciesList);
+        return "applicant_responses";
     }
 }

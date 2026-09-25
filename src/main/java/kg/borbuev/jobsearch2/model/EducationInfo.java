@@ -35,4 +35,5 @@ public class EducationInfo {
 
     @Column(name = "end_date")
     private LocalDate endDate;
+
 }

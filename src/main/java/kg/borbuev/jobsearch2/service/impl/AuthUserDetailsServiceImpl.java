@@ -1,5 +1,6 @@
 package kg.borbuev.jobsearch2.service.impl;
 
+import kg.borbuev.jobsearch2.exception.UserNotFoundException;
 import kg.borbuev.jobsearch2.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
@@ -18,6 +19,7 @@ public class AuthUserDetailsServiceImpl implements UserDetailsService {
     @NonNull
     public UserDetails loadUserByUsername(@NonNull String username) throws UsernameNotFoundException {
         return userRepository.findByEmail(username)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + username));
+                .orElseThrow(UserNotFoundException::new);
     }
+
 }

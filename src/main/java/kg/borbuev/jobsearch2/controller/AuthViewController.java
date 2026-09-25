@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import kg.borbuev.jobsearch2.dto.UserDto;
+import kg.borbuev.jobsearch2.enums.AccountType;
 import kg.borbuev.jobsearch2.model.User;
 import kg.borbuev.jobsearch2.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -110,7 +111,7 @@ public class AuthViewController {
             SecurityContextHolder.getContext().setAuthentication(authentication);
             request.getSession().setAttribute("SPRING_SECURITY_CONTEXT", SecurityContextHolder.getContext());
 
-            if (userDto.getAccountType() == kg.borbuev.jobsearch2.enums.AccountType.APPLICANT) {
+            if (userDto.getAccountType() == AccountType.APPLICANT) {
                 response.sendRedirect("/vacancies/list");
             } else {
                 response.sendRedirect("/resumes/list");

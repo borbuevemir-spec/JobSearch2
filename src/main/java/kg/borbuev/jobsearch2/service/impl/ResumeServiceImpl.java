@@ -22,6 +22,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -32,11 +33,25 @@ public class ResumeServiceImpl implements ResumeService {
     private final CategoryRepository categoryRepository;
 
     @Override
-    public Page<ResumeDto> getResumesList(int page, int size, String sortBy, String direction) {
+    public Page<ResumeDto> getResumesList(int page, int size, String sortBy, String direction, String search, Long categoryId) {
         Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction) ? Sort.Direction.ASC : Sort.Direction.DESC;
-
         Pageable pageable = PageRequest.of(page, size, Sort.by(sortDirection, sortBy));
-        return resumeRepository.findAll(pageable).map(this::mapToDto);
+
+        String searchKeyword = (search != null) ? search.trim() : "";
+
+        if (!searchKeyword.isEmpty()) {
+            if (categoryId != null) {
+                return resumeRepository.searchByCategory(searchKeyword, categoryId, pageable).map(this::mapToDto);
+            } else {
+                return resumeRepository.searchGlobal(searchKeyword, pageable).map(this::mapToDto);
+            }
+        }
+
+        if (categoryId != null) {
+            return resumeRepository.searchByCategory("", categoryId, pageable).map(this::mapToDto);
+        }
+
+        return resumeRepository.findByIsActiveTrue(pageable).map(this::mapToDto);
     }
 
     @Override
@@ -151,6 +166,15 @@ public class ResumeServiceImpl implements ResumeService {
         resumeRepository.save(resume);
     }
 
+    @Override
+    public List<ResumeDto> getActiveResumesByAuthorId(Long authorId) {
+        List<Resume> resumes = resumeRepository.findByApplicantIdAndIsActiveTrue(authorId);
+
+        return resumes.stream()
+                .map(this::mapToDto)
+                .collect(Collectors.toList());
+    }
+
     private ResumeDto mapToDto(Resume resume) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
@@ -181,7 +205,7 @@ public class ResumeServiceImpl implements ResumeService {
 
         if (applicant.getAccountType() != AccountType.APPLICANT) {
             throw new BusinessValidationException
-                    ("applicantId", "Only users with APPLICANT account type can create resumes");
+                    ("resume.applicant.role.invalid", "applicantId");
         }
 
         return applicant;
@@ -191,7 +215,7 @@ public class ResumeServiceImpl implements ResumeService {
         if (dto.getSalaryTo() != null && dto.getSalaryFrom() != null
                 && dto.getSalaryTo() < dto.getSalaryFrom()) {
             throw new BusinessValidationException
-                    ("salaryTo", "Salary to must be greater than or equal to salary from");
+                    ("resume.salary.range.invalid", "salaryTo");
         }
     }
 }

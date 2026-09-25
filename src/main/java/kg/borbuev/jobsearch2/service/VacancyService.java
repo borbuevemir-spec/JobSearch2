@@ -21,7 +21,7 @@ public interface VacancyService {
 
     String formatExperience(Integer from, Integer to);
 
-    Page<VacancyDto> getActiveVacancies(int page, int size, String sortBy, String direction);
+    Page<VacancyDto> getActiveVacancies(int page, int size, String sortBy, String direction, String search, Long categoryId);
 
     Page<VacancyDto> getByAuthorId(Long authorId, int page, int size);
 

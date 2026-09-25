@@ -17,10 +17,12 @@ public interface ResumeService {
 
     List<ResumeDto> getByCategory(Long categoryId);
 
-    Page<ResumeDto> getResumesList(int page, int size, String sortBy, String direction);
+    Page<ResumeDto> getResumesList(int page, int size, String sortBy, String direction, String search, Long categoryId);
 
     Page<ResumeDto> getByApplicant(Long applicantId, int page, int size);
 
     void toggleResumeStatus(Long id);
+
+    List<ResumeDto> getActiveResumesByAuthorId(Long authorId);
 
 }

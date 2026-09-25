@@ -3,6 +3,7 @@ package kg.borbuev.jobsearch2.service.impl;
 import jakarta.mail.MessagingException;
 import jakarta.servlet.http.HttpServletRequest;
 import kg.borbuev.jobsearch2.dto.UserDto;
+import kg.borbuev.jobsearch2.enums.AccountType;
 import kg.borbuev.jobsearch2.exception.EmailUniquenessException;
 import kg.borbuev.jobsearch2.exception.PhoneNumberUniquenessException;
 import kg.borbuev.jobsearch2.exception.UserNotFoundException;
@@ -14,6 +15,8 @@ import kg.borbuev.jobsearch2.service.UserService;
 import kg.borbuev.jobsearch2.util.Utility;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -72,7 +75,7 @@ public class UserServiceImpl implements UserService {
         user.setRole(role);
 
         if (userDto.getAvatarUrl() == null || userDto.getAvatarUrl().trim().isEmpty()) {
-            user.setAvatar("https://dicebear.com" + user.getName());
+            user.setAvatar("https://api.dicebear.com/10.x/lorelei/svg?seed=" + user.getName());
         } else {
             user.setAvatar(userDto.getAvatarUrl());
         }
@@ -153,7 +156,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public void uploadAvatar(Long id, MultipartFile file) {
         if (file.isEmpty()) {
-            throw new IllegalArgumentException("file: Uploaded file cannot be empty");
+            throw new IllegalArgumentException("avatar.file.empty");
         }
 
         User user = userRepository.findById(id).orElseThrow(UserNotFoundException::new);
@@ -162,7 +165,7 @@ public class UserServiceImpl implements UserService {
             String uploadDir = System.getProperty("user.dir") + File.separator + "uploads" + File.separator;
             File dir = new File(uploadDir);
             if (!dir.exists() && !dir.mkdirs()) {
-                throw new IOException("Failed to create directory: " + dir.getAbsolutePath());
+                throw new IOException("avatar.dir.create.failed");
             }
 
             String originalFilename = file.getOriginalFilename();
@@ -179,28 +182,28 @@ public class UserServiceImpl implements UserService {
 
             userRepository.save(user);
         } catch (IOException e) {
-            throw new RuntimeException("Failed to upload avatar file on the server. Reason: " + e.getMessage());
+            throw new RuntimeException("avatar.upload.failed:" + e.getMessage());
         }
     }
 
     @Override
     public Page<UserDto> getCompaniesList(int page, int size) {
-        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(page, size);
-        return userRepository.findByAccountType(kg.borbuev.jobsearch2.enums.AccountType.EMPLOYER, pageable)
+        Pageable pageable = PageRequest.of(page, size);
+        return userRepository.findByAccountType(AccountType.EMPLOYER, pageable)
                 .map(this::mapToDto);
     }
 
     @Override
     public void updateResetPasswordToken(String token, String email) {
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("Could not find any user with the email " + email));
+                .orElseThrow(UserNotFoundException::new);
         user.setResetPasswordToken(token);
         userRepository.saveAndFlush(user);
     }
 
     @Override
     public User getByResetPasswordToken(String token) {
-        return userRepository.findByResetPasswordToken(token).orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        return userRepository.findByResetPasswordToken(token).orElseThrow(UserNotFoundException::new);
     }
 
     @Override
@@ -212,7 +215,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void makeResetPasswordLink(HttpServletRequest request) throws UsernameNotFoundException, MessagingException, UnsupportedEncodingException {
+    public void makeResetPasswordLink(HttpServletRequest request)
+            throws UsernameNotFoundException, MessagingException, UnsupportedEncodingException {
         String email = request.getParameter("email");
         String token = UUID.randomUUID().toString();
         updateResetPasswordToken(token, email);

@@ -12,7 +12,7 @@ spring:
     change-log: classpath:/db/changelog/master.yaml
 
   messages:
-    basename: messages
+    basename: [ messages, validationMessages ]
     encoding: UTF-8
 
   freemarker:

@@ -16,6 +16,7 @@ import org.springframework.web.servlet.i18n.AbstractLocaleResolver;
 import org.springframework.web.servlet.i18n.CookieLocaleResolver;
 
 import java.io.File;
+import java.time.Duration;
 import java.util.Locale;
 import java.util.Objects;
 
@@ -42,7 +43,7 @@ public class MvcConfig implements WebMvcConfigurer {
             private final CookieLocaleResolver cookieResolver = new CookieLocaleResolver("lang_fallback");
 
             {
-                cookieResolver.setCookieMaxAge(java.time.Duration.ofDays(30));
+                cookieResolver.setCookieMaxAge(Duration.ofDays(30));
                 cookieResolver.setDefaultLocale(new Locale("ru"));
             }
 

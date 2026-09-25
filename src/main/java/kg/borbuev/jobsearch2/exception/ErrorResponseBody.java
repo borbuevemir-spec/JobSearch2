@@ -9,6 +9,9 @@ import java.util.Map;
 @Data
 @Builder
 public class ErrorResponseBody {
+
     private String title;
+
     private Map<String, List<String>> reasons;
+
 }

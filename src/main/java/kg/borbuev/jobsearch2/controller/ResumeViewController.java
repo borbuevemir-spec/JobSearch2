@@ -45,7 +45,6 @@ public class ResumeViewController {
                                      HttpServletRequest request) {
 
         if (bindingResult.hasErrors()) {
-            bindingResult.getAllErrors().forEach(System.out::println);
             CsrfToken csrfToken = (CsrfToken) request.getAttribute(CsrfToken.class.getName());
             if (csrfToken != null) {
                 model.addAttribute("_csrf", csrfToken);
@@ -92,7 +91,9 @@ public class ResumeViewController {
             Model model,
             @RequestParam(value = "page", defaultValue = "0") int page,
             @RequestParam(value = "size", defaultValue = "10") int size,
-            @RequestParam(value = "sortOrder", defaultValue = "updatedTime_desc") String sortOrder) {
+            @RequestParam(value = "sortOrder", defaultValue = "updatedTime_desc") String sortOrder,
+            @RequestParam(value = "search", required = false) String search,
+            @RequestParam(value = "categoryId", required = false) Long categoryId) {
 
         String sortBy = "updatedTime";
         String direction = "desc";
@@ -104,15 +105,15 @@ public class ResumeViewController {
         }
 
         Page<ResumeDto> resumePage =
-                resumeService.getResumesList(page, size, sortBy, direction);
+                resumeService.getResumesList(page, size, sortBy, direction, search, categoryId);
 
         model.addAttribute("resumes", resumePage.getContent());
         model.addAttribute("categories", categoryRepository.findAll());
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", resumePage.getTotalPages());
-        model.addAttribute("sortBy", sortBy);
-        model.addAttribute("direction", direction);
         model.addAttribute("sortOrder", sortOrder);
+        model.addAttribute("search", search);
+        model.addAttribute("selectedCategoryId", categoryId);
 
         return "resumes_list";
     }

@@ -1,7 +1,9 @@
+<#import "/spring.ftl" as spring>
 <#import "./layout.ftlh" as layout>
-<@layout.layout ; spring>
+
+<@layout.layout>
 <link rel="preconnect" href="https://bunny.net" crossorigin>
-<link href="https://bunny.net/css?family=Nunito+Sans:400,600,700" rel="stylesheet">
+<link href="https://bunny.net" rel="stylesheet">
 
 <style>
     :root {
@@ -167,117 +169,148 @@
     }
 </style>
 
-    <div class="register-container">
-        <div class="register-card">
-            <div class="register-header">
-                <h1><@spring.message "register.page.title"/></h1>
-                <p><@spring.message "register.page.subtitle"/></p>
-            </div>
-            <form action="/auth/register" method="post" novalidate>
-                <#if _csrf??>
-                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}"
-                           value="${(_csrf.token)!''}" />
-                </#if>
-                <div class="form-group">
-                    <label><@spring.message "register.label.role"/></label>
-                    <div class="role-selector">
-                        <div class="role-option">
-                            <input type="radio" name="accountType" id="applicantRadio"
-                                   value="APPLICANT" <#if (userDto.accountType)??
-                            && userDto.accountType == "APPLICANT">checked</#if>>
-                            <label class="role-label" for="applicantRadio">
-                                <@spring.message "register.role.applicant"/></label>
-                        </div>
-                        <div class="role-option">
-                            <input type="radio" name="accountType" id="employerRadio"
-                                   value="EMPLOYER" <#if (userDto.accountType)??
-                            && userDto.accountType == "EMPLOYER">checked</#if>>
-                            <label class="role-label" for="employerRadio">
-                                <@spring.message "register.role.employer"/></label>
-                        </div>
+<div class="register-container">
+    <div class="register-card">
+        <div class="register-header">
+            <h1><@spring.message "register.page.title"/></h1>
+            <p><@spring.message "register.page.subtitle"/></p>
+        </div>
+        <form action="/auth/register" method="post" novalidate>
+            <#if _csrf??>
+                <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
+            </#if>
+            <div class="form-group">
+                <label><@spring.message "register.label.role"/></label>
+                <div class="role-selector">
+                    <div class="role-option">
+                        <input type="radio" name="accountType" id="applicantRadio" value="APPLICANT"
+                               <#if (userDto.accountType)?? && userDto.accountType == "APPLICANT">checked</#if>>
+                        <label class="role-label" for="applicantRadio">
+                            <@spring.message "register.role.applicant"/>
+                        </label>
+                    </div>
+                    <div class="role-option">
+                        <input type="radio" name="accountType" id="employerRadio" value="EMPLOYER"
+                               <#if (userDto.accountType)?? && userDto.accountType == "EMPLOYER">checked</#if>>
+                        <label class="role-label" for="employerRadio">
+                            <@spring.message "register.role.employer"/>
+                        </label>
                     </div>
                 </div>
-                <div class="form-group">
-                    <label for="name" id="nameLabel"><@spring.message "register.label.name"/></label>
-                    <@spring.formInput "userDto.name"
-                    'placeholder="${springMacroRequestContext.getMessage
-                    (\"register.placeholder.name\")}"' />
-                    <#if spring.status??><span class="error-text">
-                        <@spring.showErrors "<br>" "error-text" /></span></#if>
-                </div>
-                <div class="form-group" id="surnameBlock">
-                    <label for="surname"><@spring.message "register.label.surname"/></label>
-                    <@spring.formInput "userDto.surname"
-                    'placeholder="${springMacroRequestContext.getMessage
-                    (\"register.placeholder.surname\")}"' />
-                    <#if spring.status??><span class="error-text">
-                        <@spring.showErrors "<br>" "error-text" /></span></#if>
-                </div>
-                <div class="form-group">
-                    <label for="age"><@spring.message "register.label.age"/></label>
-                    <@spring.formInput "userDto.age" 'type="number"
-                    placeholder="${springMacroRequestContext.getMessage
-                    (\"register.placeholder.age\")}"' />
-                    <#if spring.status??><span class="error-text">
-                        <@spring.showErrors "<br>" "error-text" /></span></#if>
-                </div>
-                <div class="form-group">
-                    <label for="email"><@spring.message "register.label.email"/></label>
-                    <@spring.formInput "userDto.email"
-                    'placeholder="example@gmail.com" autocomplete="email"' />
-                    <#if spring.status??><span class="error-text">
-                        <@spring.showErrors "<br>" "error-text" /></span></#if>
-                </div>
-                <div class="form-group">
-                    <label for="phone"><@spring.message "register.label.phone"/></label>
-                    <@spring.formInput "userDto.phone"
-                    'placeholder="${springMacroRequestContext.getMessage
-                    (\"register.placeholder.phone\")}"' />
-                    <#if spring.status??><span class="error-text">
-                        <@spring.showErrors "<br>" "error-text" /></span></#if>
-                </div>
-                <div class="form-group">
-                    <label for="password"><@spring.message "register.label.password"/></label>
-                    <@spring.formInput "userDto.password" 'type="password"
-                    placeholder="${springMacroRequestContext.getMessage
-                    (\"register.placeholder.password\")}"' />
-                    <#if spring.status??><span class="error-text">
-                        <@spring.showErrors "<br>" "error-text" /></span></#if>
-                </div>
-                <button type="submit" class="btn-submit">
-                    <@spring.message "register.btn.submit"/></button>
-            </form>
-            <div class="register-footer">
-                <@spring.message "register.footer.text"/>
-                <a href="/auth/login"><@spring.message "register.footer.link"/></a>
             </div>
+            <div class="form-group">
+                <label for="nameInput" id="applicantLabel" style="display: block;">
+                    <@spring.message "register.label.name"/>
+                </label>
+                <label for="nameInput" id="employerLabel" style="display: none;">
+                    <@spring.message "register.label.company_name"/>
+                </label>
+
+                <input type="text" name="name" id="nameInput" class="form-control"
+                       value="${(userDto.name)!''}"
+                       data-placeholder-applicant="<@spring.message 'register.placeholder.name'/>"
+                       data-placeholder-employer="<@spring.message 'register.label.company_name'/>"
+                       required>
+
+                <@spring.bind "userDto.name"/>
+                <#if spring.status.error>
+                    <span class="error-text">${spring.status.errorMessage}</span>
+                </#if>
+            </div>
+            <div class="form-group" id="surnameBlock">
+                <label for="surnameInput"><@spring.message "register.label.surname"/></label>
+                <input type="text" name="surname" id="surnameInput" class="form-control"
+                       value="${(userDto.surname)!''}"
+                       placeholder="<@spring.message 'register.placeholder.surname'/>">
+                <@spring.bind "userDto.surname"/>
+                <#if spring.status.error><span class="error-text">${spring.status.errorMessage}</span></#if>
+            </div>
+            <div class="form-group" id="ageBlock">
+                <label for="ageInput"><@spring.message "register.label.age"/></label>
+                <input type="number" name="age" id="ageInput" class="form-control"
+                       value="${(userDto.age)!''}"
+                       placeholder="<@spring.message 'register.placeholder.age'/>">
+                <@spring.bind "userDto.age"/>
+                <#if spring.status.error><span class="error-text">${spring.status.errorMessage}</span></#if>
+            </div>
+            <div class="form-group">
+                <label for="emailInput"><@spring.message "register.label.email"/></label>
+                <input type="email" name="email" id="emailInput" class="form-control"
+                       value="${(userDto.email)!''}"
+                       placeholder="example@gmail.com" autocomplete="email">
+                <@spring.bind "userDto.email"/>
+                <#if spring.status.error><span class="error-text">${spring.status.errorMessage}</span></#if>
+            </div>
+            <div class="form-group">
+                <label for="phoneInput"><@spring.message "register.label.phone"/></label>
+                <input type="text" name="phone" id="phoneInput" class="form-control"
+                       value="${(userDto.phone)!''}"
+                       placeholder="<@spring.message 'register.placeholder.phone'/>">
+                <@spring.bind "userDto.phone"/>
+                <#if spring.status.error><span class="error-text">${spring.status.errorMessage}</span></#if>
+            </div>
+            <div class="form-group">
+                <label for="passwordInput"><@spring.message "register.label.password"/></label>
+                <input type="password" name="password" id="passwordInput" class="form-control"
+                       placeholder="<@spring.message 'register.placeholder.password'/>">
+                <@spring.bind "userDto.password"/>
+                <#if spring.status.error><span class="error-text">${spring.status.errorMessage}</span></#if>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <@spring.message "register.btn.submit"/>
+            </button>
+        </form>
+
+        <div class="register-footer">
+            <@spring.message "register.footer.text"/>
+            <a href="/auth/login"><@spring.message "register.footer.link"/></a>
         </div>
     </div>
+</div>
+
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const applicantRadio = document.getElementById("applicantRadio");
-            const employerRadio = document.getElementById("employerRadio");
-            const surnameBlock = document.getElementById("surnameBlock");
-            const surnameInput = document.getElementById("surname");
-            const nameLabel = document.getElementById("nameLabel");
-            const labelName = "<@spring.message 'register.label.name'/>";
-            const labelCompany = "<@spring.message 'register.label.company_name'/>";
-            function toggleFields() {
-                if (employerRadio.checked) {
-                    surnameBlock.style.display = "none";
-                    surnameInput.value = "Company";
-                    nameLabel.textContent = labelCompany;
+        document.addEventListener("DOMContentLoaded", function () {
+            const applicantRadio = document.getElementById('applicantRadio');
+            const employerRadio = document.getElementById('employerRadio');
+
+            const applicantLabel = document.getElementById('applicantLabel');
+            const employerLabel = document.getElementById('employerLabel');
+            const nameInput = document.getElementById('nameInput');
+            const surnameBlock = document.getElementById('surnameBlock');
+            const surnameInput = document.getElementById('surnameInput');
+            const ageBlock = document.getElementById('ageBlock');
+            const ageInput = document.getElementById('ageInput');
+
+            let savedSurname = surnameInput ? surnameInput.value : '';
+            let savedAge = ageInput ? ageInput.value : '';
+
+            function toggleRoleFields() {
+                if (employerRadio && employerRadio.checked) {
+                    if (applicantLabel) applicantLabel.style.display = 'none';
+                    if (employerLabel) employerLabel.style.display = 'block';
+                    if (nameInput) nameInput.placeholder = nameInput.dataset.placeholderEmployer || '';
+                    if (surnameBlock) surnameBlock.style.display = 'none';
+                    if (ageBlock) ageBlock.style.display = 'none';
+                    if (surnameInput && surnameInput.value !== '—') savedSurname = surnameInput.value;
+                    if (ageInput && ageInput.value !== '0') savedAge = ageInput.value;
+                    if (surnameInput) surnameInput.value = '—';
+                    if (ageInput) ageInput.value = '25';
                 } else {
-                    surnameBlock.style.display = "block";
-                    if (surnameInput.value === "Company") {
-                        surnameInput.value = "";
-                    }
-                    nameLabel.textContent = labelName;
+                    if (applicantLabel) applicantLabel.style.display = 'block';
+                    if (employerLabel) employerLabel.style.display = 'none';
+                    if (nameInput) nameInput.placeholder = nameInput.dataset.placeholderApplicant || '';
+                    if (surnameBlock) surnameBlock.style.display = '';
+                    if (ageBlock) ageBlock.style.display = '';
+                    if (surnameInput) surnameInput.value = (savedSurname === '—') ? '' : savedSurname;
+                    if (ageInput) ageInput.value = (savedAge === '25' || savedAge === '0') ? '' : savedAge;
                 }
             }
-            applicantRadio.addEventListener("change", toggleFields);
-            employerRadio.addEventListener("change", toggleFields);
-            toggleFields();
+
+            if (applicantRadio) applicantRadio.addEventListener('change', toggleRoleFields);
+            if (employerRadio) employerRadio.addEventListener('change', toggleRoleFields);
+
+            toggleRoleFields();
         });
     </script>
 </@layout.layout>

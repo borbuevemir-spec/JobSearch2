@@ -50,4 +50,15 @@ public interface VacancyRepository extends JpaRepository<Vacancy, Long> {
             nativeQuery = true)
     Page<Vacancy> findByIsActiveTrueOrderByResponsesCountDesc(Pageable pageable);
 
+    @Query("SELECT v FROM Vacancy v WHERE v.isActive = true " +
+            "AND (LOWER(v.title) LIKE LOWER(CONCAT('%', :search, '%')) " +
+            "OR LOWER(v.description) LIKE LOWER(CONCAT('%', :search, '%')))")
+    Page<Vacancy> searchGlobal(@Param("search") String search, Pageable pageable);
+
+    @Query("SELECT v FROM Vacancy v WHERE v.isActive = true " +
+            "AND v.category.id = :catId AND (LOWER(v.title) " +
+            "LIKE LOWER(CONCAT('%', :search, '%')) OR LOWER(v.description) " +
+            "LIKE LOWER(CONCAT('%', :search, '%')))")
+    Page<Vacancy> searchByCategory(@Param("search") String search, @Param("catId") Long catId, Pageable pageable);
+
 }

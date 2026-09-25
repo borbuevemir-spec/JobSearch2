@@ -6,10 +6,10 @@ import kg.borbuev.jobsearch2.dto.VacancyDto;
 import kg.borbuev.jobsearch2.exception.ResourceNotFoundException;
 import kg.borbuev.jobsearch2.model.RespondedApplicant;
 import kg.borbuev.jobsearch2.model.Resume;
+import kg.borbuev.jobsearch2.model.User;
 import kg.borbuev.jobsearch2.model.Vacancy;
 import kg.borbuev.jobsearch2.repository.ResponseRepository;
 import kg.borbuev.jobsearch2.repository.ResumeRepository;
-import kg.borbuev.jobsearch2.repository.UserRepository;
 import kg.borbuev.jobsearch2.repository.VacancyRepository;
 import kg.borbuev.jobsearch2.service.ResponseService;
 import kg.borbuev.jobsearch2.service.VacancyService;
@@ -18,13 +18,13 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
 public class ResponseServiceImpl implements ResponseService {
 
     private final VacancyRepository vacancyRepository;
-    private final UserRepository userRepository;
     private final ResponseRepository responseRepository;
     private final ResumeRepository resumeRepository;
     private final VacancyService vacancyService;
@@ -47,37 +47,45 @@ public class ResponseServiceImpl implements ResponseService {
 
     @Override
     public List<UserDto> getApplicantsByVacancyId(Long vacancyId) {
-        return userRepository.findApplicantsByVacancyId(vacancyId).stream()
-                .map(e -> UserDto.builder()
-                        .id(e.getId())
-                        .name(e.getName())
-                        .surname(e.getSurname())
-                        .email(e.getEmail())
-                        .phone(e.getPhoneNumber())
-                        .accountType(e.getAccountType())
-                        .avatarUrl(e.getAvatar())
-                        .build()
-                )
-                .toList();
+        List<RespondedApplicant> responses = responseRepository.findByVacancyId(vacancyId);
+
+        return responses.stream()
+                .map(response -> {
+                    User applicant = response.getResume().getApplicant();
+
+                    return UserDto.builder()
+                            .id(applicant.getId())
+                            .name(applicant.getName())
+                            .surname(applicant.getSurname())
+                            .age(applicant.getAge())
+                            .email(applicant.getEmail())
+                            .phone(applicant.getPhoneNumber())
+                            .accountType(applicant.getAccountType())
+                            .build();
+                })
+                .collect(Collectors.toList());
     }
 
     @Override
     public ResponseDto respondToVacancy(ResponseDto responseDto) {
         RespondedApplicant respondedApplicant = new RespondedApplicant();
 
-        Resume resume = resumeRepository.getReferenceById(responseDto.getResumeId());
-        Vacancy vacancy = vacancyRepository.getReferenceById(responseDto.getVacancyId());
+        Resume resume = resumeRepository.findById(responseDto.getResumeId())
+                .orElseThrow(ResourceNotFoundException::new);
+        Vacancy vacancy = vacancyRepository.findById(responseDto.getVacancyId())
+                .orElseThrow(ResourceNotFoundException::new);
 
         respondedApplicant.setResume(resume);
         respondedApplicant.setVacancy(vacancy);
-        respondedApplicant.setConfirmation(null);
+        respondedApplicant.setConfirmation(false);
 
         responseRepository.save(respondedApplicant);
 
         return ResponseDto.builder()
                 .id(respondedApplicant.getId())
-                .resumeId(respondedApplicant.getResume().getId())
-                .vacancyId(respondedApplicant.getVacancy().getId())
+                .resumeId(resume.getId())
+                .vacancyId(vacancy.getId())
+                .confirmation(respondedApplicant.getConfirmation())
                 .build();
     }
 

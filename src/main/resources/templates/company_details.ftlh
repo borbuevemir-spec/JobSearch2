@@ -6,7 +6,7 @@
         <div class="row bg-white p-4 rounded shadow-sm border mb-5 align-items-center">
             <div class="col-md-8 d-flex align-items-center">
                 <div class="me-4">
-                    <img src="${company.avatarUrl!'https://dicebear.com' + company.name}"
+                    <img src="${company.avatarUrl!'https://api.dicebear.com/10.x/lorelei/svg?seed=' + company.name}"
                          alt="<@spring.message 'company.profile.avatar.alt'/>"
                          class="rounded-circle shadow-sm"
                          style="width: 100px; height: 100px; object-fit: cover;">

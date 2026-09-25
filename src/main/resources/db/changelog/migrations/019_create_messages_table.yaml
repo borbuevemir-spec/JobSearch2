@@ -21,6 +21,13 @@ databaseChangeLog:
                     foreignKeyName: fk_messages_responded_applicant_id
                     references: responded_applicants(id)
               - column:
+                  name: sender_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_messages_sender
+                    references: users(id)
+              - column:
                   name: content
                   type: text
                   constraints:

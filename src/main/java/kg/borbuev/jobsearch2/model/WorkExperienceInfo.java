@@ -6,7 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-
 @Entity
 @Table(name = "work_experience_infos")
 @Getter
@@ -31,4 +30,5 @@ public class WorkExperienceInfo {
     private String position;
 
     private String responsibilities;
+
 }

@@ -33,4 +33,5 @@ public class RespondedApplicant {
 
     @OneToMany(mappedBy = "respondedApplicant", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Message> messages;
+
 }

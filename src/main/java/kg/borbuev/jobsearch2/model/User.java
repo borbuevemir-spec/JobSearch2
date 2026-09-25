@@ -99,4 +99,5 @@ public class User implements UserDetails {
 
     @Column(name = "language")
     private String language = "ru";
+
 }
