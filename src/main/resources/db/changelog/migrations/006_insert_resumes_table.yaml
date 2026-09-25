@@ -125,8 +125,8 @@ databaseChangeLog:
             columns:
               - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Java development')" }
               - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'nurbek@mail.ru')" }
-              - column: { name: title, value: 'Стюардесса / Бортпроводник' }
-              - column: { name: description, value: 'Опыт работы в сфере обслуживания. Свободный разговорный английский язык, действующая медкнижка.' }
+              - column: { name: title, value: 'Java Senior' }
+              - column: { name: description, value: 'Большой опыт работы, готов пройти любые тесты.' }
               - column: { name: city, value: 'Бишкек' }
               - column: { name: salary_from, valueNumeric: '40000' }
               - column: { name: salary_to, valueNumeric: '70000' }
@@ -190,8 +190,8 @@ databaseChangeLog:
             columns:
               - column: { name: category_id, valueComputed: "(SELECT id FROM categories WHERE name = 'Java development')" }
               - column: { name: applicant_id, valueComputed: "(SELECT id FROM users WHERE email = 'ulan@mail.ru')" }
-              - column: { name: title, value: 'Копирайтер / Content creator' }
-              - column: { name: description, value: 'Написание текстов для соцсетей, блогов и продающих лендингов. Базовые навыки SEO-оптимизации.' }
+              - column: { name: title, value: 'Java стажер' }
+              - column: { name: description, value: 'Недавно окончил курсы Java, ищу стажировку.' }
               - column: { name: city, value: 'Бишкек' }
               - column: { name: salary_from, valueNumeric: '35000' }
               - column: { name: salary_to, valueNumeric: '60000' }
