@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import kg.borbuev.jobsearch2.dto.ResumeDto;
 import kg.borbuev.jobsearch2.dto.UserDto;
+import kg.borbuev.jobsearch2.repository.CategoryRepository;
 import kg.borbuev.jobsearch2.service.ResumeService;
 import kg.borbuev.jobsearch2.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +23,7 @@ public class ResumeViewController {
 
     private final ResumeService resumeService;
     private final UserService userService;
+    private final CategoryRepository categoryRepository;
 
     @GetMapping("/create")
     public String showCreateForm(Model model, HttpServletRequest request) {
@@ -105,6 +107,7 @@ public class ResumeViewController {
                 resumeService.getResumesList(page, size, sortBy, direction);
 
         model.addAttribute("resumes", resumePage.getContent());
+        model.addAttribute("categories", categoryRepository.findAll());
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", resumePage.getTotalPages());
         model.addAttribute("sortBy", sortBy);
@@ -121,5 +124,11 @@ public class ResumeViewController {
             return userService.getByEmail(authentication.getName());
         }
         return null;
+    }
+
+    @PostMapping("/{id}/toggle-status")
+    public String toggleResumeStatus(@PathVariable Long id) {
+        resumeService.toggleResumeStatus(id);
+        return "redirect:/profile";
     }
 }
