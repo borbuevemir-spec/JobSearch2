@@ -19,4 +19,5 @@ public interface ResponseService {
     List<ResponseDto> getByVacancyId(Long vacancyId);
 
     void deleteResponse(Long id);
+
 }

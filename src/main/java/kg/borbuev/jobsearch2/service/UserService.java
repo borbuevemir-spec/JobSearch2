@@ -41,5 +41,7 @@ public interface UserService {
 
     void updatePassword(User user, String newPassword);
 
-    void makeResetPasswordLink(HttpServletRequest request) throws UsernameNotFoundException, MessagingException, UnsupportedEncodingException;
+    void makeResetPasswordLink(HttpServletRequest request)
+            throws UsernameNotFoundException, MessagingException, UnsupportedEncodingException;
+
 }
