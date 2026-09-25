@@ -3,6 +3,7 @@ package kg.borbuev.jobsearch2.controller;
 import jakarta.validation.Valid;
 import kg.borbuev.jobsearch2.dto.UserDto;
 import kg.borbuev.jobsearch2.dto.VacancyDto;
+import kg.borbuev.jobsearch2.repository.CategoryRepository;
 import kg.borbuev.jobsearch2.service.UserService;
 import kg.borbuev.jobsearch2.service.VacancyService;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +21,7 @@ public class VacancyViewController {
 
     private final VacancyService vacancyService;
     private final UserService userService;
+    private final CategoryRepository categoryRepository;
 
     @GetMapping("/create")
     public String showCreateForm(Model model) {
@@ -94,6 +96,7 @@ public class VacancyViewController {
                 vacancyService.getActiveVacancies(page, size, sortBy, direction);
 
         model.addAttribute("vacancies", vacancyPage.getContent());
+        model.addAttribute("categories", categoryRepository.findAll());
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", vacancyPage.getTotalPages());
         model.addAttribute("sortBy", sortBy);
@@ -117,5 +120,11 @@ public class VacancyViewController {
             return userService.getByEmail(authentication.getName());
         }
         return null;
+    }
+
+    @PostMapping("/{id}/toggle-status")
+    public String toggleVacancyStatus(@PathVariable Long id) {
+        vacancyService.toggleVacancyStatus(id);
+        return "redirect:/profile";
     }
 }

@@ -57,22 +57,39 @@
         <div class="row row-cols-1 row-cols-md-3 g-4">
             <#list vacancies as vacancy>
                 <div class="col">
-                    <div class="card h-100 shadow-sm border-2">
+                    <div class="card h-100 shadow-sm border-2 ${(vacancy.isActive)?string('', 'border-secondary opacity-75')}">
                         <div class="card-body">
-                            <h5 class="card-title fw-bold text-truncate">${vacancy.title}</h5>
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold text-truncate m-0" style="max-width: 70%;">${vacancy.title}</h5>
+                                <#if vacancy.isActive>
+                                    <span class="badge bg-success small"><@spring.message "profile.badge.active"/></span>
+                                <#else>
+                                    <span class="badge bg-secondary small"><@spring.message "profile.badge.archive"/></span>
+                                </#if>
+                            </div>
                             <p class="card-text text-muted mt-3 mb-1 small"><@spring.message "profile.card.updated"/></p>
                             <p class="fw-semibold text-secondary small">
                                 ${vacancy.updatedTimeFormatted!"—"}
                             </p>
                         </div>
-                        <div class="card-footer bg-white border-0 d-flex gap-2 pb-3">
-                            <form action="/vacancies/${vacancy.id}/refresh" method="POST" class="w-50">
-                                <#if _csrf??>
-                                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
-                                </#if>
-                                <button type="submit" class="btn btn-primary btn-sm w-100 shadow-sm"><@spring.message "profile.btn.refresh"/></button>
+                        <div class="card-footer bg-white border-0 d-flex flex-column gap-2 pb-3">
+                            <form action="/vacancies/${vacancy.id}/refresh" method="POST" class="w-100 m-0">
+                                <#if _csrf??><input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" /></#if>
+                                <button type="submit" class="btn btn-primary btn-sm w-100 shadow-sm" ${(vacancy.isActive)?string('', 'disabled')}>
+                                    <@spring.message "profile.btn.refresh"/>
+                                </button>
                             </form>
-                            <a href="/vacancies/${vacancy.id}/edit" class="btn btn-outline-success btn-sm w-50 shadow-sm"><@spring.message "profile.btn.modify"/></a>
+                            <div class="d-flex gap-2 w-100">
+                                <form action="/vacancies/${vacancy.id}/toggle-status" method="POST" class="w-50 m-0">
+                                    <#if _csrf??><input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" /></#if>
+                                    <button type="submit" class="btn ${vacancy.isActive?string('btn-outline-warning', 'btn-outline-success')} btn-sm w-100 shadow-sm text-truncate">
+                                        <@spring.message vacancy.isActive?string('profile.btn.deactivate', 'profile.btn.activate')/>
+                                    </button>
+                                </form>
+                                <a href="/vacancies/${vacancy.id}/edit" class="btn btn-outline-success btn-sm w-50 shadow-sm d-flex align-items-center justify-content-center text-truncate">
+                                    <@spring.message "profile.btn.modify"/>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -106,22 +123,39 @@
         <div class="row row-cols-1 row-cols-md-3 g-4">
             <#list resumes as resume>
                 <div class="col">
-                    <div class="card h-100 shadow-sm border-2">
+                    <div class="card h-100 shadow-sm border-2 ${(resume.isActive)?string('', 'border-secondary opacity-75')}">
                         <div class="card-body">
-                            <h5 class="card-title fw-bold text-truncate">${resume.title}</h5>
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold text-truncate m-0" style="max-width: 70%;">${resume.title}</h5>
+                                <#if resume.isActive>
+                                    <span class="badge bg-success small"><@spring.message "profile.badge.active"/></span>
+                                <#else>
+                                    <span class="badge bg-secondary small"><@spring.message "profile.badge.archive"/></span>
+                                </#if>
+                            </div>
                             <p class="card-text text-muted mt-3 mb-1 small"><@spring.message "profile.card.updated"/></p>
                             <p class="fw-semibold text-secondary small">
                                 ${resume.updatedTimeFormatted!"—"}
                             </p>
                         </div>
-                        <div class="card-footer bg-white border-0 d-flex gap-2 pb-3">
-                            <form action="/resumes/${resume.id}/refresh" method="POST" class="w-50">
-                                <#if _csrf??>
-                                    <input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" />
-                                </#if>
-                                <button type="submit" class="btn btn-primary btn-sm w-100 shadow-sm"><@spring.message "profile.btn.refresh"/></button>
+                        <div class="card-footer bg-white border-0 d-flex flex-column gap-2 pb-3">
+                            <form action="/resumes/${resume.id}/refresh" method="POST" class="w-100 m-0">
+                                <#if _csrf??><input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" /></#if>
+                                <button type="submit" class="btn btn-primary btn-sm w-100 shadow-sm" ${(resume.isActive)?string('', 'disabled')}>
+                                    <@spring.message "profile.btn.refresh"/>
+                                </button>
                             </form>
-                            <a href="/resumes/${resume.id}/edit" class="btn btn-outline-success btn-sm w-50 shadow-sm"><@spring.message "profile.btn.modify"/></a>
+                            <div class="d-flex gap-2 w-100">
+                                <form action="/resumes/${resume.id}/toggle-status" method="POST" class="w-50 m-0">
+                                    <#if _csrf??><input type="hidden" name="${(_csrf.parameterName)!'_csrf'}" value="${(_csrf.token)!''}" /></#if>
+                                    <button type="submit" class="btn ${resume.isActive?string('btn-outline-warning', 'btn-outline-success')} btn-sm w-100 shadow-sm text-truncate">
+                                        <@spring.message resume.isActive?string('profile.btn.deactivate', 'profile.btn.activate')/>
+                                    </button>
+                                </form>
+                                <a href="/resumes/${resume.id}/edit" class="btn btn-outline-success btn-sm w-50 shadow-sm d-flex align-items-center justify-content-center text-truncate">
+                                    <@spring.message "profile.btn.modify"/>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>

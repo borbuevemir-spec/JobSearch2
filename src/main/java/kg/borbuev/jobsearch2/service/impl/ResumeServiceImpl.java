@@ -142,6 +142,15 @@ public class ResumeServiceImpl implements ResumeService {
         resumeRepository.deleteById(id);
     }
 
+    @Override
+    public void toggleResumeStatus(Long id) {
+        Resume resume = resumeRepository.findById(id)
+                .orElseThrow(ResourceNotFoundException::new);
+        resume.setIsActive(!resume.getIsActive());
+        resume.setUpdatedTime(LocalDateTime.now());
+        resumeRepository.save(resume);
+    }
+
     private ResumeDto mapToDto(Resume resume) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
@@ -162,6 +171,7 @@ public class ResumeServiceImpl implements ResumeService {
                 .contacts(resume.getContacts() != null ? resume.getContacts() : List.of())
                 .updatedTime(resume.getUpdatedTime())
                 .updatedTimeFormatted(formattedDate)
+                .categoryId(resume.getCategory() != null ? resume.getCategory().getId() : null)
                 .build();
     }
 
