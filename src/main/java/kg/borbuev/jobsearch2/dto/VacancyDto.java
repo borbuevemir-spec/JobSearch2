@@ -17,6 +17,8 @@ import java.time.LocalDateTime;
 public class VacancyDto {
     private Long id;
 
+    private Long categoryId;
+
     @NotBlank(message = "{resume.vacancy.title.required}")
     @Size(max = 100, message = "{resume.vacancy.title.max}")
     private String title;

@@ -71,6 +71,16 @@ public class VacancyServiceImpl implements VacancyService {
         return mapToDto(vacancy);
     }
 
+    @Override
+    public void toggleVacancyStatus(Long id) {
+        Vacancy vacancy = vacancyRepository.findById(id)
+                .orElseThrow(ResourceNotFoundException::new);
+
+        vacancy.setIsActive(!vacancy.getIsActive());
+        vacancy.setUpdatedTime(LocalDateTime.now());
+        vacancyRepository.save(vacancy);
+    }
+
     private static @NonNull Vacancy getVacancy(VacancyDto vacancyDto, Category category, User author) {
         Vacancy vacancy = new Vacancy();
 
@@ -134,6 +144,7 @@ public class VacancyServiceImpl implements VacancyService {
                 .experience(formatExperience(vacancy.getExpFrom(), vacancy.getExpTo()))
                 .updatedTime(vacancy.getUpdatedTime())
                 .updatedTimeFormatted(formattedDate)
+                .categoryId(vacancy.getCategory() != null ? vacancy.getCategory().getId() : null)
                 .build();
     }
 
