@@ -45,10 +45,12 @@ public class ResumeController {
             @RequestParam(value = "page", defaultValue = "0") int page,
             @RequestParam(value = "size", defaultValue = "10") int size,
             @RequestParam(value = "sortBy", defaultValue = "updatedTime") String sortBy,
-            @RequestParam(value = "direction", defaultValue = "desc") String direction) {
+            @RequestParam(value = "direction", defaultValue = "desc") String direction,
+            @RequestParam(value = "search", required = false) String search,
+            @RequestParam(value = "categoryId", required = false) Long categoryId) {
 
         Page<ResumeDto> resumesPage =
-                resumeService.getResumesList(page, size, sortBy, direction);
+                resumeService.getResumesList(page, size, sortBy, direction, search, categoryId);
 
         return ResponseEntity.ok(resumesPage);
     }
