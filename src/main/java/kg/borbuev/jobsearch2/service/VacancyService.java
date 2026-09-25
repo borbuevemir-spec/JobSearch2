@@ -25,4 +25,6 @@ public interface VacancyService {
 
     Page<VacancyDto> getByAuthorId(Long authorId, int page, int size);
 
+    void toggleVacancyStatus(Long id);
+
 }

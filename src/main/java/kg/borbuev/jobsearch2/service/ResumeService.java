@@ -21,4 +21,6 @@ public interface ResumeService {
 
     Page<ResumeDto> getByApplicant(Long applicantId, int page, int size);
 
+    void toggleResumeStatus(Long id);
+
 }
