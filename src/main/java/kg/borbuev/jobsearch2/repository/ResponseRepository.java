@@ -12,4 +12,8 @@ public interface ResponseRepository extends JpaRepository<RespondedApplicant, Lo
 
     List<RespondedApplicant> findByVacancy(Vacancy vacancy);
 
+    boolean existsByVacancyIdAndResumeId(Long vacancyId, Long resumeId);
+
+    List<RespondedApplicant> findByVacancyId(Long vacancyId);
+
 }

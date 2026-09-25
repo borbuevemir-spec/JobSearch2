@@ -145,6 +145,7 @@ public class VacancyServiceImpl implements VacancyService {
                 .updatedTime(vacancy.getUpdatedTime())
                 .updatedTimeFormatted(formattedDate)
                 .categoryId(vacancy.getCategory() != null ? vacancy.getCategory().getId() : null)
+                .authorId(vacancy.getAuthor() != null ? vacancy.getAuthor().getId() : null)
                 .build();
     }
 
@@ -166,15 +167,32 @@ public class VacancyServiceImpl implements VacancyService {
     }
 
     @Override
-    public Page<VacancyDto> getActiveVacancies(int page, int size, String sortBy, String direction) {
+    public Page<VacancyDto> getActiveVacancies(int page, int size, String sortBy, String direction, String search, Long categoryId) {
         Sort.Direction sortDirection = "asc".equalsIgnoreCase(direction) ? Sort.Direction.ASC : Sort.Direction.DESC;
+        Pageable pageable = "responses".equals(sortBy)
+                ? PageRequest.of(page, size)
+                : PageRequest.of(page, size, Sort.by(sortDirection, sortBy));
 
         if ("responses".equals(sortBy)) {
-            Pageable pageable = PageRequest.of(page, size);
             return vacancyRepository.findByIsActiveTrueOrderByResponsesCountDesc(pageable).map(this::mapToDto);
         }
 
-        Pageable pageable = PageRequest.of(page, size, Sort.by(sortDirection, sortBy));
+        String searchKeyword = (search != null) ? search.trim() : "";
+
+        if (!searchKeyword.isEmpty()) {
+            if (categoryId != null) {
+                return vacancyRepository.searchByCategory(searchKeyword, categoryId, pageable).map(this::mapToDto);
+            } else {
+                return vacancyRepository.searchGlobal(searchKeyword, pageable).map(this::mapToDto);
+            }
+        }
+
+        if (categoryId != null) {
+            Category category = new Category();
+            category.setId(categoryId);
+            return vacancyRepository.findByCategory(category, pageable).map(this::mapToDto);
+        }
+
         return vacancyRepository.findByIsActiveTrue(pageable).map(this::mapToDto);
     }
 
@@ -193,7 +211,7 @@ public class VacancyServiceImpl implements VacancyService {
 
         if (author.getAccountType() != AccountType.EMPLOYER) {
             throw new BusinessValidationException
-                    ("authorId", "Only users with EMPLOYER account type can create vacancies");
+                    ("vacancy.author.role.invalid", "authorId");
         }
     }
 
@@ -201,13 +219,13 @@ public class VacancyServiceImpl implements VacancyService {
         if (dto.getSalaryTo() != null && dto.getSalaryFrom() != null
                 && dto.getSalaryTo() < dto.getSalaryFrom()) {
             throw new BusinessValidationException
-                    ("salaryTo", "Salary to must be greater than or equal to salary from");
+                    ("vacancy.salary.range.invalid", "salaryTo");
         }
 
         if (dto.getExpTo() != null && dto.getExpFrom() != null
                 && dto.getExpTo() < dto.getExpFrom()) {
             throw new BusinessValidationException
-                    ("expTo", "Experience to must be greater than or equal to experience from");
+                    ("vacancy.experience.range.invalid", "expTo");
         }
     }
 }
