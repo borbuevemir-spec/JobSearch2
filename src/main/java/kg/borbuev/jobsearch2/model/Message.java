@@ -24,9 +24,14 @@ public class Message {
     @JoinColumn(name = "responded_applicant_id", nullable = false)
     private RespondedApplicant respondedApplicant;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sender_id", nullable = false)
+    private User sender;
+
     @Column(name = "content", columnDefinition = "TEXT", nullable = false)
     private String content;
 
     @Column(name = "sent_at", nullable = false)
-    private LocalDateTime sentAt;
+    private LocalDateTime sentAt = LocalDateTime.now();
+
 }

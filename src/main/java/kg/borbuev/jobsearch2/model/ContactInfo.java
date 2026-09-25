@@ -28,4 +28,5 @@ public class ContactInfo {
 
     @Column(name = "contact_value")
     private String contactValue;
+
 }

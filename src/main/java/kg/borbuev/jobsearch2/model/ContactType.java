@@ -25,4 +25,5 @@ public class ContactType {
 
     @OneToMany(mappedBy = "type", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ContactInfo> contacts;
+
 }
