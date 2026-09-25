@@ -15,6 +15,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 
 import javax.sql.DataSource;
+import java.util.Set;
 
 @Configuration
 @EnableWebSecurity
@@ -41,7 +42,7 @@ public class SecurityConfig {
     @Bean
     public AuthenticationSuccessHandler customSuccessHandler() {
         return (request, response, authentication) -> {
-            java.util.Set<String> roles = AuthorityUtils
+            Set<String> roles = AuthorityUtils
                     .authorityListToSet(authentication.getAuthorities());
 
             if (roles.contains("ROLE_APPLICANT")) {
@@ -79,6 +80,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/vacancies/**").permitAll()
                         .requestMatchers("/profile", "/profile/edit").authenticated()
                         .requestMatchers("/api/responses/**").authenticated()
+                        .requestMatchers("/responses/**").authenticated()
                         .requestMatchers("/api/users/**").authenticated()
                         .requestMatchers("/vacancies/create", "/vacancies/*/edit", "/vacancies/*/refresh").hasRole("EMPLOYER")
                         .requestMatchers("/resumes/list").hasAnyRole("EMPLOYER", "ADMIN")

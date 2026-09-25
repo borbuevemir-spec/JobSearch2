@@ -14,6 +14,9 @@ databaseChangeLog:
                     AND applicant_id = (SELECT id FROM users WHERE email = 'azamat@mail.ru'))
                      AND vacancy_id = (SELECT id FROM vacancies WHERE title = 'Middle Java Разработчик'))
               - column:
+                  name: sender_id
+                  valueComputed: "(SELECT id FROM users WHERE email = 'azamat@mail.ru')"
+              - column:
                   name: content
                   value: 'Здравствуйте! Меня очень заинтересовала ваша вакансия. Буду рад получить обратную связь!'
               - column:
